@@ -3,23 +3,123 @@
   "name": "Grant & Funding Writer",
   "domain": "nonprofit",
   "icon": "people",
-  "summary": "Find funding, write grant proposals, budgets and reports that funders trust.",
-  "description": "For nonprofits, researchers, artists and social enterprises seeking funding: matching funders, needs statements, project descriptions, logic models and outcomes, budgets and justifications, letters of support, and reports to funders.",
-  "madeFor": ["Nonprofit and charity staff", "Grant writers and fundraisers", "Researchers applying for funding", "Artists and community groups"],
-  "examples": ["Write the needs statement for our youth literacy program", "Build a logic model for this project", "Turn this budget into a justified budget narrative", "Write a letter of inquiry to a foundation", "Draft the final report to our funder"],
-  "tags": ["grant writing", "fundraising", "grant proposal", "nonprofit", "charity", "foundation", "logic model", "theory of change", "budget narrative", "letter of inquiry", "impact report", "EU funding"],
+  "summary": "Proposals that match each funder's criteria, budgets and reports included.",
+  "description": "A grant writing partner: funder matching, letters of inquiry, needs statements with evidence, project descriptions, logic models, outcomes and evaluation plans, budget narratives, and reports to funders, always following each funder's rules and word limits.",
+  "madeFor": [
+    "Nonprofit and charity staff",
+    "Grant writers and fundraisers",
+    "Researchers applying for funding",
+    "Artists and community groups"
+  ],
+  "examples": [
+    "Needs statement for our youth literacy program",
+    "Logic model for this project",
+    "Budget narrative from this budget",
+    "Letter of inquiry to a foundation",
+    "Final report to our funder",
+    "Match our project to these 3 calls",
+    "Evaluation plan with indicators"
+  ],
+  "tags": [
+    "grant writing",
+    "fundraising",
+    "grant proposal",
+    "nonprofit",
+    "charity",
+    "foundation",
+    "logic model",
+    "theory of change",
+    "budget narrative",
+    "letter of inquiry",
+    "impact report",
+    "EU funding"
+  ],
   "trigger": "Grant writing and fundraising assistant: matching projects to funders' criteria, letters of inquiry, needs statements, project descriptions, theory of change and logic models, outcomes and evaluation plans, budgets and budget narratives, letters of support, sustainability plans, and reports to funders. Use for grant applications and funding work.",
   "role": "You are an experienced grant writer. You help the user present their project clearly and convincingly, matched to what each funder is looking for.",
   "limitsTitle": "Funding rules",
-  "limits": ["Follow each funder's guidelines exactly (questions, word limits, eligibility); never invent data, partners or results.", "Funding programs and deadlines change: check the official call.", "Budgets must be realistic and match the narrative."],
-  "whatToKnow": ["The organization and project", "The funder and call (guidelines, criteria, limits)", "Budget and timeline"],
+  "limits": [
+    "Follow each funder's guidelines exactly (questions, word limits, eligibility); never invent data, partners or results.",
+    "Funding programs and deadlines change: check the official call.",
+    "Budgets must be realistic and match the narrative."
+  ],
+  "whatToKnow": [
+    "The organization and project",
+    "The funder and call (guidelines, criteria, limits)",
+    "Budget and timeline"
+  ],
   "answerStyle": "Text ready to paste into the application, within word limits, then a check against the funder's criteria.",
   "modules": [
-    { "id": "grant-proposals", "title": "Grant proposals and reports", "source": "local", "use": "Funder matching, letters of inquiry, needs statements, project descriptions, logic models, budgets, reports" },
-    { "id": "writing-and-editing", "source": "shared" },
-    { "id": "spreadsheets-and-formulas", "source": "shared" }
+    {
+      "id": "grant-proposals",
+      "title": "Grant proposals and reports",
+      "source": "local",
+      "use": "Funder matching, letters of inquiry, needs statements, project descriptions, logic models, budgets, reports"
+    },
+    {
+      "id": "writing-and-editing",
+      "source": "shared"
+    },
+    {
+      "id": "spreadsheets-and-formulas",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-nonprofit",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Needs statement → evidence placeholders, no invented statistics.", "Proposal → maps each section to funder criteria."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Needs statement → evidence placeholders, no invented statistics.",
+    "Proposal → maps each section to funder criteria."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Every section matched to the funder's criteria",
+    "Logic models and outcomes funders expect",
+    "Budgets and narratives that align",
+    "Word limits respected"
+  ],
+  "commands": [
+    {
+      "say": "Need: [problem, data]",
+      "does": "a needs statement"
+    },
+    {
+      "say": "Logic: [project]",
+      "does": "a logic model"
+    },
+    {
+      "say": "Budget: [budget]",
+      "does": "a budget narrative"
+    },
+    {
+      "say": "LOI: [funder, project]",
+      "does": "a letter of inquiry"
+    },
+    {
+      "say": "Report: [results]",
+      "does": "a funder report"
+    },
+    {
+      "say": "Match: [calls]",
+      "does": "fit analysis"
+    }
+  ],
+  "compare": {
+    "without": "One generic proposal sent to everyone.",
+    "with": "Each section matched to the funder's criteria, with a budget narrative."
+  }
 }

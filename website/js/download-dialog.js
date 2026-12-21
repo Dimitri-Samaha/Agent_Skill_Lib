@@ -1,7 +1,7 @@
 // The Download window: choose the AI, the way you use it and the edition (all pre-selected),
 // download exactly one file, then see the install steps for that choice.
 
-import { AI_APPS } from "./config.js";
+import { AI_APPS, EDITIONS, EDITIONS_FREE } from "./config.js";
 import { getEditionChoices, getAppChoices, resolveEdition, getTarget, getTutorialUrl, dataUrl, getText } from "./data.js";
 import { aiPicker, choiceOption } from "./ai-picker.js";
 import { loadTutorialSteps, enableScreenshotPlaceholders } from "./tutorial.js";
@@ -9,12 +9,12 @@ import { h, startDownload, fileName, formatSize, copyButton, copyText, isLikelyP
 
 /**
  * Open the window. preset: { appId, variantId, editionId } chosen earlier on the page (optional);
- * anything missing gets the default (Claude, its first way of using it, Economic).
+ * anything missing gets the default (Claude, its first way of using it, Full).
  * onDelivered({ appId, variantId, editionId }) runs after a download, so the page can follow.
  */
 export function openDownloadDialog(skill, { preset = {}, onDelivered } = {}) {
   const state = {
-    editionId: resolveEdition(skill, preset.editionId || "economic"),
+    editionId: resolveEdition(skill, preset.editionId || EDITIONS[0].id),
     appId: preset.appId || null,
     variantId: preset.variantId || null,
   };
@@ -62,14 +62,16 @@ export function openDownloadDialog(skill, { preset = {}, onDelivered } = {}) {
       "fieldset",
       { class: "choice-group" },
       h("legend", {}, "Which edition?"),
+      h("p", { class: "editions-free" }, EDITIONS_FREE),
       h(
         "div",
         { class: "choice-grid" },
         getEditionChoices(skill).map((e) =>
-          choiceOption({ name: "edition", item: e, checked: e.id === state.editionId, tag: e.recommended ? "Recommended" : null })
+          choiceOption({ name: "edition", item: e, checked: e.id === state.editionId, tag: e.recommended ? "Recommended" : null, tooltip: e.adds })
         )
       ),
-      h("p", { class: "muted small" }, "Not sure? Choose Economic. You can always come back and download the other one.")
+      h("p", { class: "muted small" }, EDITIONS.find((e) => e.adds)?.adds),
+      h("p", { class: "muted small" }, "Not sure? Choose Full. You can always come back and download the other one.")
     );
     editionGroup.addEventListener("change", (e) => {
       state.editionId = e.target.value;

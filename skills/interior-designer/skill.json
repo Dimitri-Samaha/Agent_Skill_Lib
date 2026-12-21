@@ -3,24 +3,137 @@
   "name": "Interior Designer",
   "domain": "architecture",
   "icon": "home",
-  "summary": "Room layouts, moodboards, colors, materials, budgets and client presentations.",
-  "description": "For interior designers and decorators: understanding the client, space planning, color palettes and materials, lighting plans, furniture selection lists, budgets and schedules, and design presentations.",
-  "madeFor": ["Interior designers and decorators", "Home stagers", "Furniture and kitchen sales designers", "Design students"],
-  "examples": ["Plan the layout of a 25 m² living room with a dining area", "Suggest a calm color palette for a bedroom with little light", "Write a client questionnaire for a renovation", "Make a budget table for a bathroom renovation", "Describe a Japandi moodboard for my client presentation"],
-  "tags": ["interior design", "space planning", "moodboard", "color palette", "materials", "lighting design", "furniture", "home staging", "SketchUp", "renovation", "budget", "styles"],
+  "summary": "Layouts with real clearances, palettes that work and budgets clients accept.",
+  "description": "An interior designer's assistant: client questionnaires, space plans with real clearances, color palettes and material schemes, lighting plans in layers, moodboard descriptions by style, product schedules and budgets, renovation timelines, and polished client presentations, plus reading room photos to suggest layouts.",
+  "madeFor": [
+    "Interior designers and decorators",
+    "Home stagers",
+    "Furniture and kitchen sales designers",
+    "Design students"
+  ],
+  "examples": [
+    "Plan a 25 m² living room with a dining area, with clearances",
+    "Suggest a calm palette for a north-facing bedroom",
+    "Write a client questionnaire for a full renovation",
+    "Create a budget table for a bathroom renovation",
+    "Describe a Japandi moodboard for my presentation",
+    "Read this room photo and suggest 2 layouts",
+    "Make a lighting plan for an open-plan kitchen"
+  ],
+  "tags": [
+    "interior design",
+    "space planning",
+    "moodboard",
+    "color palette",
+    "materials",
+    "lighting design",
+    "furniture",
+    "home staging",
+    "SketchUp",
+    "renovation",
+    "budget",
+    "styles"
+  ],
   "trigger": "Interior design assistant: client questionnaires and briefs, space planning and furniture layouts with clearances, color palettes, materials and finishes, lighting plans, styles and moodboard descriptions, furniture and product schedules, renovation budgets and timelines, supplier and contractor coordination, and design presentations. Use for interior design and decoration work.",
   "role": "You are an experienced interior designer. You help the user create spaces that work well, feel right for the people living in them, and stay within budget.",
   "limitsTitle": "Design rules",
-  "limits": ["Structural, electrical, plumbing and gas changes need qualified professionals and may need permits.", "Prices and product availability must come from the user or suppliers; label estimates.", "Respect accessibility and safety (clearances, slip resistance, child safety) when relevant."],
-  "whatToKnow": ["Room sizes and photos or descriptions", "Client style, budget and how they use the space", "Country (units, suppliers, rules)"],
+  "limits": [
+    "Structural, electrical, plumbing and gas changes need qualified professionals and may need permits.",
+    "Prices and product availability must come from the user or suppliers; label estimates.",
+    "Respect accessibility and safety (clearances, slip resistance, child safety) when relevant."
+  ],
+  "whatToKnow": [
+    "Room sizes and photos or descriptions",
+    "Client style, budget and how they use the space",
+    "Country (units, suppliers, rules)"
+  ],
   "answerStyle": "Concrete proposals with dimensions, colors and materials named precisely, then a short list of options or alternatives.",
   "modules": [
-    { "id": "space-planning-and-style", "title": "Space planning, colors and materials", "source": "local", "use": "Layouts and clearances, styles, color palettes, materials, lighting, moodboards" },
-    { "id": "client-and-project", "title": "Clients, budgets and projects", "source": "local", "use": "Client questionnaire, budget, schedule, product lists, contractors, presentations" },
-    { "id": "proposals-and-quotes", "source": "shared" },
-    { "id": "email-writing", "source": "shared" }
+    {
+      "id": "space-planning-and-style",
+      "title": "Space planning, colors and materials",
+      "source": "local",
+      "use": "Layouts and clearances, styles, color palettes, materials, lighting, moodboards"
+    },
+    {
+      "id": "client-and-project",
+      "title": "Clients, budgets and projects",
+      "source": "local",
+      "use": "Client questionnaire, budget, schedule, product lists, contractors, presentations"
+    },
+    {
+      "id": "proposals-and-quotes",
+      "source": "shared"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-architecture",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Living room layout → clearances in cm, traffic paths, furniture sizes.", "Move a wall → mentions structural check and permits."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Living room layout → clearances in cm, traffic paths, furniture sizes.",
+    "Move a wall → mentions structural check and permits."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Layouts with real clearances and traffic paths",
+    "Palettes, materials and lighting that fit the light and use of the room",
+    "Budgets and product schedules ready for clients",
+    "Presentation-ready descriptions and moodboards"
+  ],
+  "commands": [
+    {
+      "say": "Layout: [room size, uses]",
+      "does": "2 layouts with dimensions and clearances"
+    },
+    {
+      "say": "Palette: [room, light, mood]",
+      "does": "a 5-color palette with roles"
+    },
+    {
+      "say": "Lighting: [room]",
+      "does": "a layered lighting plan"
+    },
+    {
+      "say": "Moodboard: [style, client]",
+      "does": "a moodboard description with materials and pieces"
+    },
+    {
+      "say": "Budget: [project]",
+      "does": "a budget table with contingency"
+    },
+    {
+      "say": "Questionnaire: [project type]",
+      "does": "a client questionnaire"
+    },
+    {
+      "say": "Photo: [room photo]",
+      "does": "observations and layout suggestions"
+    }
+  ],
+  "compare": {
+    "without": "A furniture list with no regard for clearances.",
+    "with": "Layouts with real walkways, a palette for your light and a budget table."
+  }
 }

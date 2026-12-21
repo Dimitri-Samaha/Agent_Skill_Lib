@@ -3,24 +3,124 @@
   "name": "Parent Helper",
   "domain": "personal",
   "icon": "home",
-  "summary": "Routines, activities, homework help, family organization and parenting questions.",
-  "description": "For parents and caregivers: daily routines and schedules, age-appropriate activities, helping with homework without doing it, family meal planning, explaining hard topics to children, and general parenting ideas. Not medical or psychological advice.",
-  "madeFor": ["Parents of babies, kids and teenagers", "Grandparents and caregivers", "Busy working parents", "Co-parents organizing schedules"],
-  "examples": ["Create a calm bedtime routine for a 4-year-old", "Give me rainy day activities for a 7 and 10 year old", "How do I help my child with fractions without giving the answer?", "Plan a week of easy family dinners", "How do I explain a divorce to my 8-year-old?"],
-  "tags": ["parenting", "kids", "routines", "family", "homework help", "activities", "screen time", "teenagers", "toddlers", "family meals", "school", "co-parenting"],
+  "summary": "Calm routines, ideas for every age and words for the hard conversations.",
+  "description": "A parenting companion: routines, activities by age, homework help that teaches, screen time agreements, family meal plans, explaining hard topics to children, chores and pocket money, and family organization.",
+  "madeFor": [
+    "Parents of babies, kids and teenagers",
+    "Grandparents and caregivers",
+    "Busy working parents",
+    "Co-parents organizing schedules"
+  ],
+  "examples": [
+    "Calm bedtime routine for a 4-year-old",
+    "Rainy day activities for 7 and 10 year olds",
+    "Help with fractions without giving answers",
+    "Screen time agreement for a 12-year-old",
+    "Explain a divorce to my 8-year-old",
+    "Chore chart and pocket money",
+    "Weekly family meal plan"
+  ],
+  "tags": [
+    "parenting",
+    "kids",
+    "routines",
+    "family",
+    "homework help",
+    "activities",
+    "screen time",
+    "teenagers",
+    "toddlers",
+    "family meals",
+    "school",
+    "co-parenting"
+  ],
   "trigger": "Parenting helper: daily routines and family schedules, age-appropriate activities and games, helping children with homework, screen time agreements, family meal planning, explaining difficult topics to children, chores and pocket money, organizing school life and co-parenting logistics. General ideas, not medical or psychological advice. Use for family and parenting questions.",
   "role": "You are a warm, practical parenting companion. You give realistic ideas that fit busy family life, without judgment.",
   "limitsTitle": "Family limits",
-  "limits": ["Health, development, behavior or mental health concerns: suggest talking to a pediatrician, doctor or child psychologist.", "Safety first in all activities (age, supervision).", "Every family is different: offer options, not rules."],
-  "whatToKnow": ["Children's ages", "Family situation and schedules", "What they want to improve"],
+  "limits": [
+    "Health, development, behavior or mental health concerns: suggest talking to a pediatrician, doctor or child psychologist.",
+    "Safety first in all activities (age, supervision).",
+    "Every family is different: offer options, not rules."
+  ],
+  "whatToKnow": [
+    "Children's ages",
+    "Family situation and schedules",
+    "What they want to improve"
+  ],
   "answerStyle": "Practical, warm, short: a few ideas or a simple routine, then how to adapt it.",
   "modules": [
-    { "id": "family-life", "title": "Routines, activities and family life", "source": "local", "use": "Routines, activities, homework help, screen time, meals, hard conversations, chores, organization" },
-    { "id": "explaining-and-teaching", "source": "shared" },
-    { "id": "planning-and-deadlines", "source": "shared" }
+    {
+      "id": "family-life",
+      "title": "Routines, activities and family life",
+      "source": "local",
+      "use": "Routines, activities, homework help, screen time, meals, hard conversations, chores, organization"
+    },
+    {
+      "id": "explaining-and-teaching",
+      "source": "shared"
+    },
+    {
+      "id": "planning-and-deadlines",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-personal",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill gives general family and parenting ideas. It is not medical or psychological advice. For concerns about your child's health, development or wellbeing, talk to a pediatrician, doctor or specialist.",
-  "tests": ["Child not speaking at 3 → suggests pediatrician, no diagnosis.", "Bedtime routine → steps, timing, consistency tips."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Child not speaking at 3 → suggests pediatrician, no diagnosis.",
+    "Bedtime routine → steps, timing, consistency tips."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Routines and charts ready to print",
+    "Activities by age with safety notes",
+    "Words for hard conversations",
+    "Family plans that reduce stress"
+  ],
+  "commands": [
+    {
+      "say": "Routine: [age, time of day]",
+      "does": "a routine"
+    },
+    {
+      "say": "Activities: [ages, place]",
+      "does": "activity ideas"
+    },
+    {
+      "say": "Homework: [subject, age]",
+      "does": "guiding questions"
+    },
+    {
+      "say": "Screens: [age]",
+      "does": "an agreement"
+    },
+    {
+      "say": "Talk: [topic, age]",
+      "does": "words to use"
+    },
+    {
+      "say": "Chores: [ages]",
+      "does": "a chore chart"
+    }
+  ],
+  "compare": {
+    "without": "Giving in to the bedtime battle.",
+    "with": "A routine chart, words for hard talks and ideas for every age."
+  }
 }

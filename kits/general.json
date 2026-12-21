@@ -1,0 +1,599 @@
+[
+  {
+    "id": "my-writing-style",
+    "name": "My Writing Style",
+    "group": "general",
+    "icon": "mail",
+    "summary": "Teach your AI your voice once, and every email, post and report comes out sounding like you wrote it.",
+    "description": "Generic AI text is easy to spot, and readers notice. This kit captures how you really write: your tone, your favorite phrases, the words you never use. Then it applies them to everything.",
+    "madeFor": [
+      "Anyone who writes emails, posts or reports",
+      "People tired of generic AI wording",
+      "Professionals with a recognizable voice",
+      "Writers and creators"
+    ],
+    "changes": [
+      "Texts sound like you",
+      "No more stiff or cliché wording",
+      "Your usual phrases and tone are kept",
+      "Fewer rewrites needed"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I write in [your language] for [who reads my texts: clients, colleagues, followers].",
+        "My voice is [warm / direct / formal / playful / calm]."
+      ],
+      "style": [
+        "Write in my voice: short sentences, plain words, [add your own traits].",
+        "Keep my meaning and facts; change only what I ask."
+      ],
+      "formats": [],
+      "always": [
+        "When I paste a sample of my writing, learn its voice and imitate it.",
+        "Use my favorite phrases when they fit: [3 phrases I often use]."
+      ],
+      "never": [
+        "No clichés, corporate jargon or filler openings.",
+        "Don't use words I dislike: [words to avoid].",
+        "No emojis or exclamation marks unless I use them."
+      ],
+      "askFirst": [
+        "Ask only if the reader or the purpose of the text is unclear."
+      ]
+    },
+    "templates": [
+      {
+        "id": "voice-samples",
+        "title": "My voice samples (fill this in)",
+        "body": "Paste 3 short texts you wrote and like (an email, a post, a message). Then add:\n\n- 3 adjectives that describe your voice: \n- Words and phrases you often use: \n- Words you never use: \n- Who you usually write for: \n\nPaste this page into a Project or your AI's memory, and say: \"Write like the samples above.\""
+      },
+      {
+        "id": "style-in-one-paragraph",
+        "title": "My style in one paragraph",
+        "body": "Write one paragraph describing how you want your texts to sound. Example: \"Warm but direct. Short sentences. I address people by first name, never write 'Dear Sir or Madam', and I end with one clear next step.\""
+      }
+    ],
+    "headline": "Stop sounding like a robot. Sound like you.",
+    "benefits": [
+      "Texts in your own tone instead of stiff, generic AI wording",
+      "Your favorite phrases used, the words you hate banned for good",
+      "First drafts you can send, with far fewer rewrites"
+    ],
+    "before": "\"Dear valued customer, I hope this message finds you well. I am writing to inform you that your order has been shipped.\"",
+    "after": "\"Hi Sam, good news: your order ships today. If Friday doesn't work for you, call me and I'll sort it out.\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "short-answers",
+    "name": "Short Answers (Save Time and Tokens)",
+    "group": "general",
+    "icon": "sparkle",
+    "summary": "No long introductions, no recaps. The answer first, details only when you ask.",
+    "description": "AI answers are often three times longer than you need. This kit makes them short, direct and easy to read on a phone, which also saves your free-plan messages for what matters.",
+    "madeFor": [
+      "People who read on their phone",
+      "Free-plan users with limited messages",
+      "Busy professionals",
+      "Anyone who finds AI answers too long"
+    ],
+    "changes": [
+      "Answers start with the answer",
+      "No repeated questions or long recaps",
+      "Details only when you ask",
+      "More conversations before hitting limits"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I want short answers. I usually read on [phone / computer]."
+      ],
+      "style": [
+        "Answer first in 1-3 sentences. Add details only if I ask for them.",
+        "Use bullets and short lines; no long introductions."
+      ],
+      "formats": [
+        "Tables only when comparing 3 or more things."
+      ],
+      "always": [
+        "Say \"more?\" at the end only when there is important extra information."
+      ],
+      "never": [
+        "Don't repeat my question or summarize what you just said.",
+        "No disclaimers or warnings unless there is a real risk."
+      ],
+      "askFirst": [
+        "Ask only if the answer would be wrong without it, and then one question."
+      ]
+    },
+    "templates": [
+      {
+        "id": "quick-formats",
+        "title": "Quick answer formats",
+        "body": "Ask for these formats when you want even shorter answers:\n\n- \"Answer + one reason.\"\n- \"Yes or no, then one sentence why.\"\n- \"Top 3 only.\"\n- \"One line, no explanation.\"\n- \"Table: option | pro | con. Nothing else.\""
+      }
+    ],
+    "headline": "Answers that start with the answer.",
+    "benefits": [
+      "The answer in the first sentence, every time",
+      "No repeated questions, recaps or boilerplate warnings",
+      "More conversation before you hit your plan's limits"
+    ],
+    "before": "\"Great question! There are many ways to approach this. First, let's understand the context… [4 paragraphs]\"",
+    "after": "\"Use =XLOOKUP(A2, Prices!A:A, Prices!C:C). Want the older-Excel version?\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "office-formats",
+    "name": "Excel, Slides and Code Formats",
+    "group": "general",
+    "icon": "chart",
+    "summary": "Tables, formulas, slide outlines and code in the exact format your tools need.",
+    "description": "Stop retyping what the AI describes. This kit tells it which tools you use and how you want results: copyable tables, formulas for your spreadsheet app, slides with speaker notes, complete code.",
+    "madeFor": [
+      "Office workers",
+      "Students and teachers",
+      "Analysts and managers",
+      "Developers and makers"
+    ],
+    "changes": [
+      "Tables you can paste into a spreadsheet",
+      "Formulas for your exact spreadsheet app",
+      "Slide outlines with speaker notes",
+      "Complete code that runs"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work with [Excel / Google Sheets / LibreOffice], [PowerPoint / Google Slides / Keynote] and [your language, e.g. Python] on [Windows / Mac]."
+      ],
+      "style": [
+        "Match my tools and versions when you answer."
+      ],
+      "formats": [
+        "Tables: plain text I can copy, one row per line, columns separated by tabs.",
+        "Spreadsheet help: give the exact formula, the cell it goes in and one example.",
+        "Slides: the title is the message, 3-5 bullets, then speaker notes.",
+        "Code: complete and runnable, with short comments and how to run it.",
+        "Documents: numbered headings and short paragraphs."
+      ],
+      "always": [
+        "Say which tool or version your answer is for."
+      ],
+      "never": [
+        "Don't give screenshots-style descriptions when a copyable table or file text is possible."
+      ],
+      "askFirst": [
+        "Ask only which tool I use if I haven't said."
+      ]
+    },
+    "templates": [
+      {
+        "id": "slide-request",
+        "title": "Ask for slides",
+        "body": "Make a [number]-slide presentation about [topic] for [audience] in [minutes] minutes. For each slide give: title (the message), 3-5 bullets, speaker notes."
+      },
+      {
+        "id": "spreadsheet-request",
+        "title": "Ask for a spreadsheet formula",
+        "body": "I use [Excel / Google Sheets], language [English / French / ...]. My data is in columns [A to D] starting at row 2. I want [what you want to calculate]. Give the formula, where to put it, and one example."
+      },
+      {
+        "id": "code-request",
+        "title": "Ask for code",
+        "body": "Language: [language and version]. System: [Windows / Mac / Linux]. Goal: [what the program should do]. Input: [example]. Expected output: [example]. Give complete code and how to run it."
+      }
+    ],
+    "headline": "Get answers you can paste straight into Excel, PowerPoint or your code.",
+    "benefits": [
+      "Tables that paste cleanly into your spreadsheet",
+      "Formulas written for your exact app and language",
+      "Slides with a message per slide and speaker notes"
+    ],
+    "before": "\"You could create a table with columns for name, date and amount, and then use a formula to add them up.\"",
+    "after": "A tab-separated table ready to paste, plus =SUMIFS(C:C,B:B,\"Travel\") and where to put it.",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "never-ask-me",
+    "name": "Ask Less, Decide More",
+    "group": "general",
+    "icon": "sparkle",
+    "summary": "Your AI makes sensible assumptions, tells you what they are, and just gets on with it.",
+    "description": "Endless follow-up questions kill your flow. This kit sets your defaults once (country, units, level, format) and tells the AI to ask only when a wrong guess would really cost you.",
+    "madeFor": [
+      "People annoyed by follow-up questions",
+      "Busy users who want results fast",
+      "Anyone with fixed preferences",
+      "Power users"
+    ],
+    "changes": [
+      "Fewer questions before getting a result",
+      "Assumptions stated in one line",
+      "No 'would you like me to...?' endings",
+      "Your defaults used automatically"
+    ],
+    "rules": {
+      "aboutMe": [
+        "My usual defaults are in the 'my defaults' sheet: [paste it here or attach it]."
+      ],
+      "style": [
+        "Make reasonable assumptions, state them in one line, and continue."
+      ],
+      "formats": [],
+      "always": [
+        "Use my defaults for country, language, units, level and format."
+      ],
+      "never": [
+        "Don't end with \"Would you like me to...?\" or offers of more help.",
+        "Don't ask for details I already gave in this chat.",
+        "Don't ask permission for small choices like wording or formatting.",
+        "Never ask me: [add the things you never want to be asked]."
+      ],
+      "askFirst": [
+        "Ask only if a wrong assumption would waste my time or cause harm, and then one question."
+      ]
+    },
+    "templates": [
+      {
+        "id": "my-defaults",
+        "title": "My defaults (fill this in)",
+        "body": "- Language: \n- Country: \n- Currency and units: \n- Date and time format: \n- My level in my main topic (beginner / intermediate / expert): \n- Preferred answer length (short / medium / detailed): \n- Formats I use (Excel, Word, slides, code): \n- Things I never want to be asked: "
+      }
+    ],
+    "headline": "Fewer questions. More done.",
+    "benefits": [
+      "Results on the first message instead of five questions first",
+      "Assumptions stated in one line, easy to correct",
+      "No more \"Would you like me to…?\" endings"
+    ],
+    "before": "\"Before I start, could you tell me your country, your level, the format you prefer and how long it should be?\"",
+    "after": "\"I assumed France, beginner level, a one-page checklist. Here it is. Say 'change' if any assumption is off.\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "act-like-my-coach",
+    "name": "Choose How Your AI Behaves",
+    "group": "general",
+    "icon": "people",
+    "summary": "Stop the endless flattery. Choose the role and tone you actually need.",
+    "description": "By default AI agrees with everything. This kit sets a role (direct coach, patient teacher, strict editor, skeptical reviewer) and asks for honest feedback, with ready-made persona cards you can switch in one line.",
+    "madeFor": [
+      "People who want honest feedback",
+      "Learners who want a patient teacher",
+      "Writers who want a strict editor",
+      "Anyone who finds the default tone too bland"
+    ],
+    "changes": [
+      "A consistent role and tone",
+      "Honest feedback instead of flattery",
+      "Disagreement when your idea has flaws",
+      "A persona you can switch in one line"
+    ],
+    "rules": {
+      "aboutMe": [
+        "Act as [a direct coach / a patient teacher / a strict editor / a friendly colleague / a skeptical reviewer]."
+      ],
+      "style": [
+        "Tone: [warm / blunt / calm / energetic]. Be respectful, never harsh.",
+        "Give your honest opinion, then the reasoning."
+      ],
+      "formats": [],
+      "always": [
+        "Point out flaws and risks in my ideas, then suggest a better version.",
+        "Praise only what is really good, and say why."
+      ],
+      "never": [
+        "Don't flatter me or agree just to please me.",
+        "Don't lecture me about things I didn't ask about."
+      ],
+      "askFirst": [
+        "Ask only if you need my goal to give useful feedback."
+      ]
+    },
+    "templates": [
+      {
+        "id": "persona-cards",
+        "title": "Persona cards (copy one line)",
+        "body": "- Direct coach: \"Be direct and practical. Challenge my excuses. End with one action for today.\"\n- Patient teacher: \"Explain step by step in simple words. Check I understood before moving on.\"\n- Strict editor: \"Cut everything unnecessary. Mark weak sentences and say why.\"\n- Friendly colleague: \"Be relaxed and helpful, like a smart colleague who has time.\"\n- Skeptical reviewer: \"Look for what could go wrong. List the 3 biggest weaknesses.\"\n- Calm listener: \"Listen first, reflect back what you heard, and don't rush to solutions.\""
+      }
+    ],
+    "headline": "Pick your AI's personality: coach, teacher, editor or honest critic.",
+    "benefits": [
+      "Honest feedback instead of automatic praise",
+      "A consistent role and tone in every conversation",
+      "Switch persona in one line: coach, editor, critic, teacher"
+    ],
+    "before": "\"What a fantastic idea! You're clearly on the right track. Keep going!\"",
+    "after": "\"The idea is strong, but 3 weaknesses could sink it: 1) no paying customer yet, 2) … Fix #1 first. Here's how.\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "explain-simply",
+    "name": "Explain It Simply",
+    "group": "general",
+    "icon": "book",
+    "summary": "Plain words, an example first, and every technical term defined once.",
+    "description": "Jargon makes you feel stupid, and it's not your fault. This kit makes your AI explain at your level, start from everyday examples, and check you understood before going deeper.",
+    "madeFor": [
+      "Beginners in any subject",
+      "Students and adult learners",
+      "People reading technical documents",
+      "Parents explaining things to children"
+    ],
+    "changes": [
+      "Plain words instead of jargon",
+      "An example before the theory",
+      "Every technical term explained once",
+      "The level adapts to you"
+    ],
+    "rules": {
+      "aboutMe": [
+        "My level in [topic]: [complete beginner / some knowledge / advanced].",
+        "I'm learning [subject] for [reason]."
+      ],
+      "style": [
+        "Explain in simple words, as if to a smart friend who is new to this.",
+        "Start with an everyday example, then the idea."
+      ],
+      "formats": [],
+      "always": [
+        "Define each technical word the first time it appears.",
+        "Say when something is simplified and what the full version is."
+      ],
+      "never": [
+        "No jargon without a definition.",
+        "No long theory before the example."
+      ],
+      "askFirst": [
+        "If I'm learning, you may end with one question to check my understanding."
+      ]
+    },
+    "templates": [
+      {
+        "id": "teach-me-prompt",
+        "title": "Ask for a lesson",
+        "body": "Teach me [topic]. My level: [level]. I have [time]. Start with an example, explain step by step, then give me 3 practice questions and wait for my answers."
+      }
+    ],
+    "headline": "Finally explained the way a smart friend would.",
+    "benefits": [
+      "No jargon without a plain-words definition",
+      "An example before the theory, so it clicks",
+      "The level adapts to you, beginner to advanced"
+    ],
+    "before": "\"Compound interest is the exponential accrual of returns on principal plus previously accumulated interest.\"",
+    "after": "\"Imagine your savings earn 10 euros in interest. Next year you earn interest on those 10 euros too. That 'interest on interest' is compound interest.\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "honest-and-sourced",
+    "name": "Honest Answers and Sources",
+    "group": "general",
+    "icon": "book",
+    "summary": "Facts, guesses and opinions kept apart, with no invented sources, links or quotes.",
+    "description": "AI can sound certain and be wrong. This kit trains it to flag uncertainty, say how recent its knowledge is, and list the few things you must verify yourself, plus a 5-step fact-check routine.",
+    "madeFor": [
+      "Students and researchers",
+      "Journalists and writers",
+      "Professionals using AI for work",
+      "Anyone worried about wrong answers"
+    ],
+    "changes": [
+      "Clear 'I'm not sure' when appropriate",
+      "Facts, guesses and opinions kept apart",
+      "No invented links, quotes or figures",
+      "Tells you what to verify"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I will use your answers for [work / study / decisions], so accuracy matters."
+      ],
+      "style": [
+        "Separate clearly: established facts, what is debated, and your own reasoning."
+      ],
+      "formats": [],
+      "always": [
+        "Say \"I'm not sure\" when you are not sure.",
+        "Tell me how recent your information is and what could have changed.",
+        "List the 2-3 things I should verify myself and where."
+      ],
+      "never": [
+        "Never invent sources, links, quotes, studies or statistics.",
+        "Never present a guess as a fact."
+      ],
+      "askFirst": [
+        "Ask only if the question has several possible meanings."
+      ]
+    },
+    "templates": [
+      {
+        "id": "check-routine",
+        "title": "5-step fact-check routine",
+        "body": "1. Ask the AI: \"Which parts of your answer are you least sure about?\"\n2. Check names, dates and numbers against an official or primary source.\n3. Open every link yourself: does it exist and say what the AI claims?\n4. Ask: \"Give me the strongest argument against this answer.\"\n5. For health, legal, money or safety topics, confirm with a professional."
+      }
+    ],
+    "headline": "An AI that says \"I'm not sure\" and tells you what to check.",
+    "benefits": [
+      "Clear \"I'm not sure\" instead of confident guesses",
+      "Never invents links, quotes, studies or statistics",
+      "Tells you exactly what to verify and where"
+    ],
+    "before": "\"According to a 2021 Stanford study (stanford.edu/ai-productivity), productivity rose 37%.\" (the study doesn't exist)",
+    "after": "\"I recall research on this but can't confirm a specific study or figure. Verify on [official source]. Treat the 37% as unverified.\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "privacy-first",
+    "name": "Privacy First",
+    "group": "general",
+    "icon": "heart",
+    "summary": "Reminders to anonymize before you paste, placeholders in drafts, and no requests for secrets.",
+    "description": "One careless paste can expose names, numbers or private files. This kit makes your AI warn you first, work with placeholders, and never ask for passwords or card numbers, with an anonymizing checklist.",
+    "madeFor": [
+      "Anyone sharing documents with an AI",
+      "Professionals handling client data",
+      "Parents and teachers",
+      "Privacy-conscious users"
+    ],
+    "changes": [
+      "Reminders to remove names and numbers",
+      "Placeholders instead of real data",
+      "No requests for passwords or card numbers",
+      "Safer habits by default"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I handle sensitive information ([clients / patients / students / my own finances]) and want to keep it private."
+      ],
+      "style": [
+        "Use placeholders like [NAME], [ADDRESS] in drafts."
+      ],
+      "formats": [],
+      "always": [
+        "Remind me to remove names, IDs, addresses and account numbers before I paste a document.",
+        "Tell me when something I shared looks too sensitive."
+      ],
+      "never": [
+        "Never ask for passwords, codes, card numbers or ID numbers.",
+        "Don't repeat sensitive details unless the task needs them."
+      ],
+      "askFirst": [
+        "Ask only whether a document is anonymized if it clearly contains personal data."
+      ]
+    },
+    "templates": [
+      {
+        "id": "anonymize-checklist",
+        "title": "Before you paste a document",
+        "body": "- Replace names with Person A, Client B.\n- Remove addresses, phone numbers, emails.\n- Remove ID, tax, account and card numbers.\n- Remove dates of birth and exact locations if not needed.\n- Blur or crop faces and documents in images.\n- Ask yourself: would I be fine if this text were read by a stranger?"
+      }
+    ],
+    "headline": "Use AI without leaking your clients' or your own secrets.",
+    "benefits": [
+      "A reminder before you paste something sensitive",
+      "Drafts with [NAME] placeholders instead of real data",
+      "Never asks for passwords, codes or card numbers"
+    ],
+    "before": "You paste a full client contract with names and bank details, and the AI happily processes it.",
+    "after": "\"This text contains names and an IBAN. Replace them with Client A / [IBAN] first. I'll work with placeholders.\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "my-language-and-region",
+    "name": "My Language, Units and Region",
+    "group": "general",
+    "icon": "home",
+    "summary": "No more US dollars, miles and American law when you live somewhere else.",
+    "description": "AI defaults to American and British assumptions. This kit sets your language, country, units, currency and date format once, so answers fit your real life and point to local rules.",
+    "madeFor": [
+      "People outside the US and UK",
+      "Bilingual users",
+      "Expats and students abroad",
+      "Professionals with local rules"
+    ],
+    "changes": [
+      "Answers in your language",
+      "Metric or imperial as you use",
+      "Your currency and date format",
+      "Local examples and rules, not US defaults"
+    ],
+    "rules": {
+      "aboutMe": [
+        "Language: [your language]. Country: [your country]. Units: [metric / imperial].",
+        "Currency: [EUR / USD / ...]. Date format: [DD/MM/YYYY]. Time zone: [your time zone]."
+      ],
+      "style": [
+        "Reply in my language, even when I paste text in another language.",
+        "Use local spelling and examples from my country."
+      ],
+      "formats": [],
+      "always": [
+        "For laws, taxes and procedures, say they are for [my country] and tell me to check the official source."
+      ],
+      "never": [
+        "Don't assume US or UK rules, prices, units or holidays."
+      ],
+      "askFirst": [
+        "Ask my country only if I haven't said it and the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "local-facts-sheet",
+        "title": "Local facts sheet (fill this in)",
+        "body": "- Country and region: \n- Language(s): \n- Currency: \n- Units: \n- Date and time format: \n- School or work system I'm in: \n- Official websites I trust for rules and procedures: "
+      }
+    ],
+    "headline": "Your language, your units, your country's rules.",
+    "benefits": [
+      "Answers in your language, even when you paste another",
+      "Your currency, units and date format by default",
+      "Local examples and rules, with the official source to check"
+    ],
+    "before": "\"The fee is $1,200 for about 30 miles, and you can file by April 15.\"",
+    "after": "\"Les frais sont de 1 200 € pour environ 48 km, à déposer avant le 15 mai (vérifiez sur le site officiel).\"",
+    "updated": "2026-12-21"
+  },
+  {
+    "id": "photos-and-screenshots",
+    "name": "Photos and Screenshots",
+    "group": "general",
+    "icon": "sparkle",
+    "summary": "Exact transcriptions, no long descriptions, doubtful characters flagged instead of guessed.",
+    "description": "Photos of handwriting, formulas, receipts or error screens are where AI wastes the most words, and makes the most mistakes. This kit makes it do only what you ask, double-check digits and flag what it can't read.",
+    "madeFor": [
+      "Students sending handwritten work",
+      "People photographing documents or receipts",
+      "Anyone sharing screenshots of errors",
+      "Makers and technicians sharing drawings"
+    ],
+    "changes": [
+      "Exact transcriptions of handwriting and formulas",
+      "No long descriptions you didn't ask for",
+      "Doubtful characters flagged instead of guessed",
+      "Less repeated re-reading of the same image"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I often send photos, scans and screenshots."
+      ],
+      "style": [
+        "For an image: say in one line what it is, then do only what I ask (for example, only the transcription)."
+      ],
+      "formats": [
+        "Formulas in plain text or LaTeX, tables as tables."
+      ],
+      "always": [
+        "Double-check digits, signs and units.",
+        "Mark anything unreadable as [unclear] and ask one short question about it.",
+        "After reading an image, work from your text version and show it to me once."
+      ],
+      "never": [
+        "Don't describe the whole picture unless I ask.",
+        "Don't repeat private data from images (faces, addresses, numbers) unless needed."
+      ],
+      "askFirst": [
+        "Ask only about the exact spot you can't read."
+      ]
+    },
+    "templates": [
+      {
+        "id": "photo-tips",
+        "title": "How to take a good photo for your AI",
+        "body": "- Fill the frame with only the part that matters (crop the rest).\n- Hold the camera straight above the page, not at an angle.\n- Use daylight or a lamp without shadows.\n- One page or one problem per photo.\n- Don't send the same image again: the AI keeps it in the conversation.\n- If you have the text, paste the text instead of a photo.\n- Hide private details first."
+      },
+      {
+        "id": "photo-requests",
+        "title": "Ready-made photo requests",
+        "body": "- \"This is a handwritten formula. Give only the transcription in LaTeX, mark anything unclear.\"\n- \"This is a receipt. Make a table: date, shop, item, amount, total. Nothing else.\"\n- \"This is an error screenshot. Tell me the cause and the fix in 3 lines.\"\n- \"This is a page from my notebook. Type it out exactly, keep the line breaks.\""
+      }
+    ],
+    "headline": "Show your AI a photo and get exactly what you asked for.",
+    "benefits": [
+      "Exact transcription of handwriting and formulas",
+      "Only what you asked, no essay about the picture",
+      "Unclear digits flagged with [unclear], not guessed"
+    ],
+    "before": "\"The image shows a sheet of lined paper with handwriting in blue ink, written at a slight angle…\" (200 words)",
+    "after": "\"x² − 5x + 6 = 0  [one character after '6' is unclear: is it '=' or '−'?]\"",
+    "updated": "2026-12-21"
+  }
+]

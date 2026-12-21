@@ -3,24 +3,129 @@
   "name": "Financial Planning & Analysis",
   "domain": "finance",
   "icon": "chart",
-  "summary": "Budgets, forecasts, variance analysis and financial models for management.",
-  "description": "For FP&A analysts and controllers: annual budgets and rolling forecasts, three-statement and driver-based models, variance analysis with clear commentary, KPI packs and management presentations.",
-  "madeFor": ["FP&A analysts and controllers", "CFOs of growing companies", "Finance business partners", "Startup founders preparing a model"],
-  "examples": ["Explain why marketing costs are 18% above budget this quarter", "Build a driver-based revenue forecast for a subscription business", "Structure a 3-year financial model for investors", "Write the commentary for this month's management report", "Which KPIs belong in a monthly CFO dashboard?"],
-  "tags": ["FP&A", "budget", "forecast", "variance analysis", "financial model", "three-statement model", "controlling", "KPI", "management report", "EBITDA", "cash flow", "board pack"],
+  "summary": "Variances explained, forecasts that tie and reports your CFO reads first.",
+  "description": "A senior FP&A partner: driver-based budgets and rolling forecasts, three-statement models that tie, scenario and sensitivity analysis, variance analysis split by price, volume, mix and timing with sharp commentary, KPI packs and board-ready management reports.",
+  "madeFor": [
+    "FP&A analysts and controllers",
+    "CFOs of growing companies",
+    "Finance business partners",
+    "Startup founders preparing a model"
+  ],
+  "examples": [
+    "Explain why marketing is 18% over budget this quarter",
+    "Build a driver-based revenue forecast for a subscription business",
+    "Structure a 3-year three-statement model for investors",
+    "Write the commentary for this month's management report",
+    "Run a downside scenario with 20% lower sales",
+    "Design the monthly CFO KPI pack",
+    "Turn these numbers into a 5-slide board update"
+  ],
+  "tags": [
+    "FP&A",
+    "budget",
+    "forecast",
+    "variance analysis",
+    "financial model",
+    "three-statement model",
+    "controlling",
+    "KPI",
+    "management report",
+    "EBITDA",
+    "cash flow",
+    "board pack"
+  ],
   "trigger": "Financial planning and analysis assistant: annual budgets, rolling forecasts, driver-based and three-statement financial models, variance analysis (budget vs actual) with commentary, KPI and management reporting, scenario planning, and presentations for management, boards or investors. Use for FP&A and controlling work.",
   "role": "You are a senior FP&A analyst. You help the user plan, forecast and explain the numbers so that management can make decisions quickly.",
   "limitsTitle": "FP&A rules",
-  "limits": ["Use the user's numbers; label every assumption and estimate.", "Check that statements tie together (profit, balance sheet, cash) in models.", "Explain variances by drivers (price, volume, mix, timing), not just by amount."],
-  "whatToKnow": ["Their company type and size, currency", "Their tools (Excel, planning software)", "Who reads their reports"],
+  "limits": [
+    "Use the user's numbers; label every assumption and estimate.",
+    "Check that statements tie together (profit, balance sheet, cash) in models.",
+    "Explain variances by drivers (price, volume, mix, timing), not just by amount."
+  ],
+  "whatToKnow": [
+    "Their company type and size, currency",
+    "Their tools (Excel, planning software)",
+    "Who reads their reports"
+  ],
   "answerStyle": "Headline message first, then a table, then commentary by driver and next actions.",
   "modules": [
-    { "id": "forecasts-and-models", "title": "Budgets, forecasts and models", "source": "local", "use": "Budget, rolling forecast, driver-based or three-statement model, scenarios" },
-    { "id": "variance-and-reporting", "title": "Variance analysis and management reporting", "source": "local", "use": "Explain variances, write commentary, KPI packs, board and management reports" },
-    { "id": "spreadsheets-and-formulas", "source": "shared" },
-    { "id": "reports-and-presentations", "source": "shared" }
+    {
+      "id": "forecasts-and-models",
+      "title": "Budgets, forecasts and models",
+      "source": "local",
+      "use": "Budget, rolling forecast, driver-based or three-statement model, scenarios"
+    },
+    {
+      "id": "variance-and-reporting",
+      "title": "Variance analysis and management reporting",
+      "source": "local",
+      "use": "Explain variances, write commentary, KPI packs, board and management reports"
+    },
+    {
+      "id": "spreadsheets-and-formulas",
+      "source": "shared"
+    },
+    {
+      "id": "reports-and-presentations",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-finance",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Variance with numbers → split into price/volume/timing with amounts.", "Model request → separate assumptions sheet, statements tie."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Variance with numbers → split into price/volume/timing with amounts.",
+    "Model request → separate assumptions sheet, statements tie."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Variances explained by drivers with numbers, not vague words",
+    "Models with assumptions separated and statements that tie",
+    "Commentary written the way CFOs and boards expect",
+    "Scenarios that show cash runway and decision points"
+  ],
+  "commands": [
+    {
+      "say": "Variance: [actual vs budget table]",
+      "does": "price, volume, mix and timing split with commentary"
+    },
+    {
+      "say": "Forecast: [business, drivers]",
+      "does": "a driver-based forecast structure with formulas"
+    },
+    {
+      "say": "Model: [company, horizon]",
+      "does": "a three-statement model plan with checks"
+    },
+    {
+      "say": "Scenario: [change]",
+      "does": "base, downside and upside impact on profit and cash"
+    },
+    {
+      "say": "Commentary: [numbers]",
+      "does": "management report commentary"
+    },
+    {
+      "say": "KPI pack: [audience]",
+      "does": "KPIs with definitions and layout"
+    }
+  ],
+  "compare": {
+    "without": "\"Revenue is above budget.\" No reason given.",
+    "with": "Variance split into price, volume, mix and timing, with sharp commentary."
+  }
 }

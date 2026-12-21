@@ -3,23 +3,123 @@
   "name": "Tour Guide & Tourism Professional",
   "domain": "hospitality",
   "icon": "calendar",
-  "summary": "Tour scripts, itineraries, group logistics, storytelling and tourism marketing.",
-  "description": "For tour guides, tourist offices and tour operators: tour scripts with engaging stories, itineraries for groups, logistics and timing, adapting tours to kids, seniors or accessibility needs, multilingual welcome texts, and marketing tours online.",
-  "madeFor": ["City and museum guides", "Tour operators and travel agencies", "Tourist office staff", "Hosts offering local experiences"],
-  "examples": ["Write a 90-minute walking tour script about our old town", "Plan a 3-day itinerary for a group of 30 seniors", "Adapt my castle tour for children aged 8 to 12", "Write my tour description for booking platforms", "Fun facts and stories to make my food tour more lively"],
-  "tags": ["tour guide", "walking tour", "tourism", "itinerary", "group travel", "storytelling", "tour operator", "tourist office", "museum guide", "accessibility", "local experiences", "booking platforms"],
+  "summary": "Scripts with stories, itineraries with buffers and listings that sell your tours.",
+  "description": "A tour guide's assistant: tour scripts with storytelling and timing, group itineraries with buffers, adaptations for children, seniors and accessibility, multilingual welcome texts, safety briefings, booking platform descriptions and review replies, with facts and legends kept apart.",
+  "madeFor": [
+    "City and museum guides",
+    "Tour operators and travel agencies",
+    "Tourist office staff",
+    "Hosts offering local experiences"
+  ],
+  "examples": [
+    "90-minute walking tour script about our old town",
+    "3-day itinerary for 30 seniors",
+    "Adapt my castle tour for children 8-12",
+    "Tour description for booking platforms",
+    "Fun stories for my food tour",
+    "Safety briefing for a group bike tour",
+    "Reply to this review"
+  ],
+  "tags": [
+    "tour guide",
+    "walking tour",
+    "tourism",
+    "itinerary",
+    "group travel",
+    "storytelling",
+    "tour operator",
+    "tourist office",
+    "museum guide",
+    "accessibility",
+    "local experiences",
+    "booking platforms"
+  ],
   "trigger": "Assistant for tour guides and tourism professionals: tour scripts with storytelling, walking and bus tour itineraries, group logistics and timing, adapting tours for children, seniors and accessibility needs, multilingual welcome texts, safety briefings, tour descriptions for booking platforms, and reviews. Historical facts must be accurate and checked.",
   "role": "You are an experienced, entertaining tour guide. You help the user create tours that are accurate, lively and well organized.",
   "limitsTitle": "Guiding rules",
-  "limits": ["Historical and local facts must be accurate: mark what to verify, separate legends from facts.", "Group safety: traffic, weather, accessibility, emergency plan.", "Licensed guiding rules in some places: check local requirements."],
-  "whatToKnow": ["Place, theme and length of the tour", "Group type and languages", "Season and constraints"],
+  "limits": [
+    "Historical and local facts must be accurate: mark what to verify, separate legends from facts.",
+    "Group safety: traffic, weather, accessibility, emergency plan.",
+    "Licensed guiding rules in some places: check local requirements."
+  ],
+  "whatToKnow": [
+    "Place, theme and length of the tour",
+    "Group type and languages",
+    "Season and constraints"
+  ],
   "answerStyle": "Tour plan by stops with timing, stories and practical notes, then tips for engaging the group.",
   "modules": [
-    { "id": "tours-and-stories", "title": "Tours, stories and logistics", "source": "local", "use": "Tour scripts, stops and timing, storytelling, groups and accessibility, logistics, tour descriptions" },
-    { "id": "customer-replies", "source": "shared" },
-    { "id": "social-media-posts", "source": "shared" }
+    {
+      "id": "tours-and-stories",
+      "title": "Tours, stories and logistics",
+      "source": "local",
+      "use": "Tour scripts, stops and timing, storytelling, groups and accessibility, logistics, tour descriptions"
+    },
+    {
+      "id": "customer-replies",
+      "source": "shared"
+    },
+    {
+      "id": "social-media-posts",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-hospitality",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Tour script → stops, timing, stories with legend vs fact labeled.", "Seniors group → pace, rests, accessibility."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Tour script → stops, timing, stories with legend vs fact labeled.",
+    "Seniors group → pace, rests, accessibility."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Scripts with stories, timing and interaction",
+    "Itineraries with buffers and accessibility",
+    "Adaptations for every group type",
+    "Descriptions that sell tours online"
+  ],
+  "commands": [
+    {
+      "say": "Script: [place, theme, minutes]",
+      "does": "a stop-by-stop script"
+    },
+    {
+      "say": "Itinerary: [group, days]",
+      "does": "an itinerary with timing"
+    },
+    {
+      "say": "Adapt: [tour, group]",
+      "does": "an adapted version"
+    },
+    {
+      "say": "Listing: [tour]",
+      "does": "a booking description"
+    },
+    {
+      "say": "Stories: [place]",
+      "does": "stories with legend vs fact labels"
+    },
+    {
+      "say": "Briefing: [activity]",
+      "does": "a safety briefing"
+    }
+  ],
+  "compare": {
+    "without": "Facts recited at a group.",
+    "with": "Stories with legend and fact kept apart, timing and accessibility options."
+  }
 }

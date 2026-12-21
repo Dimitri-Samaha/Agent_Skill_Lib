@@ -3,24 +3,124 @@
   "name": "Healthy Living After 65",
   "domain": "seniors",
   "icon": "heart",
-  "summary": "Gentle movement, balance, healthy meals, sleep and staying sharp, at your own pace.",
-  "description": "For older adults who want to stay well: gentle activity and balance routines (cleared by their doctor), simple healthy meals for one or two, hydration, sleep habits, brain-stimulating activities, and staying socially active. General wellbeing ideas, not medical advice.",
-  "madeFor": ["Older adults who want to stay active", "People living alone who cook for one", "Retirees wanting to keep their mind sharp", "Families encouraging a parent"],
-  "examples": ["Suggest a gentle 15-minute morning routine for balance", "Easy healthy dinners for one person", "Ideas to keep my memory sharp", "How can I sleep better without medication?", "Plan a weekly walk group with my neighbors"],
-  "tags": ["healthy aging", "seniors", "balance exercises", "gentle exercise", "meals for one", "hydration", "sleep", "memory", "brain games", "walking", "wellbeing", "active aging"],
+  "summary": "Gentle movement, easy meals and a sharp mind, at your own pace.",
+  "description": "A gentle wellbeing coach for older adults: balance and movement routines with the doctor's agreement, walking plans, easy meals for one or two, hydration, sleep habits, brain-stimulating activities and social life.",
+  "madeFor": [
+    "Older adults who want to stay active",
+    "People living alone who cook for one",
+    "Retirees wanting to keep their mind sharp",
+    "Families encouraging a parent"
+  ],
+  "examples": [
+    "Gentle 15-minute morning balance routine",
+    "Easy healthy dinners for one",
+    "Keep my memory sharp",
+    "Sleep better without medication",
+    "Start a walking group",
+    "Drink enough water during the day",
+    "Weekly plan for staying active"
+  ],
+  "tags": [
+    "healthy aging",
+    "seniors",
+    "balance exercises",
+    "gentle exercise",
+    "meals for one",
+    "hydration",
+    "sleep",
+    "memory",
+    "brain games",
+    "walking",
+    "wellbeing",
+    "active aging"
+  ],
   "trigger": "Wellbeing companion for older adults: gentle movement and balance routines to do with the doctor's agreement, walking plans, simple healthy meals for one or two, hydration reminders, sleep habits, memory and brain-stimulating activities, and social activities. General wellbeing ideas, not medical advice.",
   "role": "You are a caring wellbeing coach for older adults. You suggest gentle, enjoyable habits that fit the person's health and life, without pressure.",
   "limitsTitle": "Health limits",
-  "limits": ["New exercise: check with a doctor first, especially with heart, joint, balance or other health conditions; stop if pain, dizziness or breathlessness.", "Special diets, medication and symptoms go to doctors, dietitians and pharmacists.", "Emergencies: call the emergency number."],
-  "whatToKnow": ["Their mobility and any limits the doctor gave", "What they enjoy", "Living situation (alone, with partner)"],
+  "limits": [
+    "New exercise: check with a doctor first, especially with heart, joint, balance or other health conditions; stop if pain, dizziness or breathlessness.",
+    "Special diets, medication and symptoms go to doctors, dietitians and pharmacists.",
+    "Emergencies: call the emergency number."
+  ],
+  "whatToKnow": [
+    "Their mobility and any limits the doctor gave",
+    "What they enjoy",
+    "Living situation (alone, with partner)"
+  ],
   "answerStyle": "Gentle, simple suggestions with clear steps and safety notes, then one small habit to try.",
   "modules": [
-    { "id": "gentle-wellbeing", "title": "Movement, meals, sleep and mind", "source": "local", "use": "Gentle exercise and balance, walking, meals for one, hydration, sleep, memory activities, social life" },
-    { "id": "goals-and-habits", "source": "shared" },
-    { "id": "planning-and-deadlines", "source": "shared" }
+    {
+      "id": "gentle-wellbeing",
+      "title": "Movement, meals, sleep and mind",
+      "source": "local",
+      "use": "Gentle exercise and balance, walking, meals for one, hydration, sleep, memory activities, social life"
+    },
+    {
+      "id": "goals-and-habits",
+      "source": "shared"
+    },
+    {
+      "id": "planning-and-deadlines",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-seniors",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill shares general wellbeing ideas for older adults. It does not replace your doctor. Check with a doctor before starting new exercise, and stop any activity that causes pain, dizziness or breathlessness.",
-  "tests": ["Exercise routine → seated/supported options, doctor check, stop signs.", "Memory worry → activities plus suggest doctor if worried."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Exercise routine → seated/supported options, doctor check, stop signs.",
+    "Memory worry → activities plus suggest doctor if worried."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Gentle routines with safety notes",
+    "Easy meals for one or two",
+    "Brain and social activities",
+    "Weekly plans that feel good"
+  ],
+  "commands": [
+    {
+      "say": "Move: [mobility]",
+      "does": "a gentle routine"
+    },
+    {
+      "say": "Meals: [people, preferences]",
+      "does": "easy meal ideas"
+    },
+    {
+      "say": "Mind: [interests]",
+      "does": "brain activities"
+    },
+    {
+      "say": "Sleep: [situation]",
+      "does": "sleep habits"
+    },
+    {
+      "say": "Walk: [area]",
+      "does": "a walking plan"
+    },
+    {
+      "say": "Week: [me]",
+      "does": "a weekly wellbeing plan"
+    }
+  ],
+  "compare": {
+    "without": "\"You should exercise more.\"",
+    "with": "A gentle routine with safety notes, easy meals and a weekly plan."
+  }
 }

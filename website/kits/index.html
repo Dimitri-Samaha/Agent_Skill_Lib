@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starter kits</title>
+  <meta name="description" content="Free, ready-made rules that shape how your AI answers you. Paste them once, and every chat starts closer to what you need.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" class="container">
+    <h1>Starter kits</h1>
+    <p class="lead">
+      Ready-made rules that shape how your AI answers you: your style, short answers, your usual formats, what it should never do.
+      Paste them once into your AI, and every chat starts closer to what you need.
+    </p>
+
+    <form class="search" role="search" id="search-form">
+      <label for="search-input" class="search-label">Find a kit</label>
+      <div class="search-row">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" autocomplete="off" placeholder="Try “short”, “Excel” or “teacher”">
+      </div>
+    </form>
+
+    <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+    <div id="kit-groups">
+      <p class="muted">Loading the kits…</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/kits.js"></script>
+</body>
+</html>

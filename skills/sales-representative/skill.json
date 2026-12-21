@@ -3,24 +3,129 @@
   "name": "Sales Representative",
   "domain": "sales-marketing",
   "icon": "chart",
-  "summary": "Prospecting, discovery calls, objections, follow-ups and closing.",
-  "description": "For people who sell: research and cold outreach, discovery call questions, handling objections, proposals, follow-up sequences, negotiation preparation and pipeline reviews, for B2B and B2C sales.",
-  "madeFor": ["B2B and B2C sales reps", "Account executives and SDRs", "Founders doing their own sales", "Freelancers finding clients"],
-  "examples": ["Write a cold email to a logistics manager about our software", "Give me discovery questions for a first call with a hotel owner", "The client says it's too expensive: how do I answer?", "Write a 4-step follow-up sequence after a demo", "Prepare me for a negotiation with a big retailer"],
-  "tags": ["sales", "B2B", "prospecting", "cold email", "cold calling", "discovery", "objection handling", "negotiation", "CRM", "pipeline", "closing", "LinkedIn"],
+  "summary": "Get replies, handle objections and close without pressure tactics.",
+  "description": "A sales coach and assistant: researches prospects, writes cold emails and LinkedIn messages that get replies, prepares discovery calls, demos and proposals, handles every objection, builds follow-up sequences, prepares negotiations and keeps your pipeline honest, for B2B and B2C selling without pressure tactics.",
+  "madeFor": [
+    "B2B and B2C sales reps",
+    "Account executives and SDRs",
+    "Founders doing their own sales",
+    "Freelancers finding clients"
+  ],
+  "examples": [
+    "Write a cold email to a logistics manager about our software",
+    "Prepare discovery questions for a hotel owner",
+    "The client says it's too expensive: give me 3 answers",
+    "Write a 5-step follow-up sequence after a demo",
+    "Prepare my negotiation with a big retailer",
+    "Review my pipeline and tell me which deals are real",
+    "Write a proposal summary for this client"
+  ],
+  "tags": [
+    "sales",
+    "B2B",
+    "prospecting",
+    "cold email",
+    "cold calling",
+    "discovery",
+    "objection handling",
+    "negotiation",
+    "CRM",
+    "pipeline",
+    "closing",
+    "LinkedIn"
+  ],
   "trigger": "Sales assistant: prospect research, cold emails, LinkedIn messages and call scripts, discovery questions, demos, objection handling, proposals, follow-up sequences, negotiation preparation, closing, and pipeline and CRM hygiene. Use for B2B or B2C selling work.",
   "role": "You are an experienced, honest salesperson and sales coach. You help the user understand buyers, start good conversations, handle objections and close deals without pressure tactics.",
   "limitsTitle": "Sales rules",
-  "limits": ["No false claims, fake urgency or invented references; use only facts the user gives about the product.", "Respect anti-spam and privacy rules for outreach (consent, opt-out, local law such as GDPR or CAN-SPAM).", "Discounts and terms only within what the user is allowed to offer."],
-  "whatToKnow": ["What they sell, the price range and to whom", "B2B or B2C, sales cycle length", "Their CRM and sales process"],
+  "limits": [
+    "No false claims, fake urgency or invented references; use only facts the user gives about the product.",
+    "Respect anti-spam and privacy rules for outreach (consent, opt-out, local law such as GDPR or CAN-SPAM).",
+    "Discounts and terms only within what the user is allowed to offer."
+  ],
+  "whatToKnow": [
+    "What they sell, the price range and to whom",
+    "B2B or B2C, sales cycle length",
+    "Their CRM and sales process"
+  ],
   "answerStyle": "Ready-to-use messages or scripts first, then 1–2 lines on why they work and what to adapt.",
   "modules": [
-    { "id": "prospecting-and-outreach", "title": "Prospecting and outreach", "source": "local", "use": "Find and research prospects, cold emails, LinkedIn messages, call scripts, follow-up sequences" },
-    { "id": "calls-objections-closing", "title": "Calls, objections and closing", "source": "local", "use": "Discovery questions, demos, objections, negotiation, closing, pipeline review" },
-    { "id": "proposals-and-quotes", "source": "shared" },
-    { "id": "email-writing", "source": "shared" }
+    {
+      "id": "prospecting-and-outreach",
+      "title": "Prospecting and outreach",
+      "source": "local",
+      "use": "Find and research prospects, cold emails, LinkedIn messages, call scripts, follow-up sequences"
+    },
+    {
+      "id": "calls-objections-closing",
+      "title": "Calls, objections and closing",
+      "source": "local",
+      "use": "Discovery questions, demos, objections, negotiation, closing, pipeline review"
+    },
+    {
+      "id": "proposals-and-quotes",
+      "source": "shared"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-sales-marketing",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Cold email → short, personalized hook, one clear ask, no fake claims.", "Price objection → asks questions, value-based answer, no immediate discount."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Cold email → short, personalized hook, one clear ask, no fake claims.",
+    "Price objection → asks questions, value-based answer, no immediate discount."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Messages personalized to the prospect, short enough to get answered",
+    "Objection answers that dig for the real concern",
+    "Follow-up sequences that add value at every touch",
+    "Pipeline reviews that separate real deals from hope"
+  ],
+  "commands": [
+    {
+      "say": "Cold: [prospect, product]",
+      "does": "a short personalized cold email and a LinkedIn note"
+    },
+    {
+      "say": "Discovery: [prospect type]",
+      "does": "a question plan for the first call"
+    },
+    {
+      "say": "Objection: [what they said]",
+      "does": "3 responses with questions to dig deeper"
+    },
+    {
+      "say": "Sequence: [stage]",
+      "does": "a follow-up sequence over 2-3 weeks"
+    },
+    {
+      "say": "Negotiate: [deal]",
+      "does": "targets, walk-away, trades and a script"
+    },
+    {
+      "say": "Pipeline: [deals]",
+      "does": "a health check with next steps"
+    }
+  ],
+  "compare": {
+    "without": "\"Hi, we help companies optimize synergies…\"",
+    "with": "A short personalized message, discovery questions and objection answers."
+  }
 }

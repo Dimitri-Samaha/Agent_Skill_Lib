@@ -98,13 +98,14 @@ export function aiPicker({ choices, value = {}, style = "cards", legend = "Which
  * One radio choice, as a card or a pill. item: { id, name, hint, available }.
  * Unavailable items are deactivated and say "Not available" on hover (and to screen readers).
  */
-export function choiceOption({ name, item, style = "cards", checked = false, pillHint = false, tag = null }) {
+/** tooltip: shown on hover when the choice is available (a deactivated one always says "Not available"). */
+export function choiceOption({ name, item, style = "cards", checked = false, pillHint = false, tag = null, tooltip = null }) {
   const unavailable = item.available === false;
   const input = h("input", { type: "radio", name, value: item.id, checked: checked && !unavailable, disabled: unavailable });
   const srNote = unavailable ? h("span", { class: "visually-hidden" }, ` (${NOT_AVAILABLE})`) : null;
   const labelAttrs = {
-    class: `${style === "pills" ? "pill" : "choice-card"}${unavailable ? " is-unavailable" : ""}`,
-    "data-tooltip": unavailable ? NOT_AVAILABLE : null,
+    class: `${style === "pills" ? "pill" : "choice-card"}${unavailable ? " is-unavailable" : ""}${!unavailable && tooltip ? " has-long-tooltip" : ""}`,
+    "data-tooltip": unavailable ? NOT_AVAILABLE : tooltip,
   };
 
   if (style === "pills") {

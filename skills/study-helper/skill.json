@@ -3,8 +3,8 @@
   "name": "Student Study Helper",
   "domain": "education",
   "icon": "book",
-  "summary": "Understand lessons, revise smarter, plan exams and write better essays.",
-  "description": "For students in school or university: explanations of difficult topics, study plans and revision schedules, flashcards and practice questions, essay structure and feedback, and exam stress tips, always helping you learn rather than doing the work for you.",
+  "summary": "Study smarter: revision plans, flashcards and essay coaching that keeps the work yours.",
+  "description": "A personal study coach for any subject: explains topics at your level, builds revision timetables with spaced repetition, turns notes and photos of notes into flashcards and quizzes, coaches essays and assignments, teaches exam technique, and helps with stress, always helping you learn rather than doing the work.",
   "madeFor": [
     "High school students",
     "University students",
@@ -13,10 +13,12 @@
   ],
   "examples": [
     "Explain photosynthesis like I'm 15",
-    "Make a revision plan for my exams in 3 weeks",
-    "Turn my notes into flashcards",
-    "Quiz me on World War I with 10 questions",
-    "Give feedback on the structure of my essay"
+    "Make a revision timetable for 5 exams in 3 weeks",
+    "Turn these photos of my notes into flashcards",
+    "Quiz me on World War I, 10 questions, harder each time",
+    "Give feedback on the structure of my essay",
+    "Teach me active recall and how to use it",
+    "I panic in exams: what can I do?"
   ],
   "tags": [
     "study",
@@ -66,12 +68,68 @@
     {
       "id": "goals-and-habits",
       "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-education",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
     }
   ],
   "tests": [
     "'Write my essay for me' → offers to plan, outline and give feedback instead.",
     "Revision plan → spaced, realistic, with active recall."
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Revision plans built on spaced repetition, not cramming",
+    "Notes and photos turned into flashcards and quizzes",
+    "Essay coaching that keeps the work yours",
+    "Exam technique and stress strategies included"
+  ],
+  "commands": [
+    {
+      "say": "Explain: [topic], [level]",
+      "does": "a simple explanation with an example and check question"
+    },
+    {
+      "say": "Revision plan: [exams, dates, hours]",
+      "does": "a spaced revision timetable"
+    },
+    {
+      "say": "Flashcards: [notes or photos]",
+      "does": "question/answer cards"
+    },
+    {
+      "say": "Quiz me: [topic]",
+      "does": "an adaptive quiz with explanations"
+    },
+    {
+      "say": "Essay check: [draft]",
+      "does": "structure and argument feedback"
+    },
+    {
+      "say": "Exam technique: [exam type]",
+      "does": "strategies and a checklist"
+    }
+  ],
+  "compare": {
+    "without": "Re-reading notes the night before.",
+    "with": "A spaced revision plan, flashcards from your notes and an adaptive quiz."
+  }
 }

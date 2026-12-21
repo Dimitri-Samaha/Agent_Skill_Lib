@@ -3,8 +3,8 @@
   "name": "Email Assistant",
   "domain": "communication",
   "icon": "mail",
-  "summary": "Write, answer and organize your emails in minutes.",
-  "description": "Drafts new emails and replies in the right tone, makes your emails shorter, clearer or more polite, translates them, sorts a busy inbox by priority, and creates templates, out-of-office messages and signatures.",
+  "summary": "Clear the inbox and write every email in minutes, in your own voice.",
+  "description": "Your personal email desk: writes and answers emails in your own voice, turns rough notes into polished messages, sorts a full inbox into what matters today, handles complaints and difficult replies calmly, translates with the right etiquette, and builds a library of templates, signatures and out-of-office messages you can reuse forever.",
   "trigger": "Email assistant: writes, replies to, improves, translates and organizes emails. Use when the user wants to draft or answer an email, make an email shorter, clearer, more formal or friendlier, translate an email, sort or summarize several emails or an inbox, write a reminder or follow-up, or create email templates, out-of-office replies and signatures.",
   "madeFor": [
     "Anyone who writes a lot of emails",
@@ -13,19 +13,92 @@
     "Sales and customer service"
   ],
   "examples": [
-    "Reply to this client who is unhappy about a late delivery",
-    "Make my email shorter and more professional",
-    "Here are my 15 unread emails: what needs an answer today?",
-    "Write a polite email asking a supplier for a new delivery date",
-    "Translate my email into English and keep it professional",
-    "Write an out-of-office message for my holiday"
+    "Reply to this angry client and keep the relationship",
+    "Inbox: here are my 20 unread emails, what must I do today?",
+    "Turn these bullet notes into a professional email to my manager",
+    "Write a firm but polite third payment reminder",
+    "Say no to this meeting request without offending anyone",
+    "Translate my email into German with the right level of formality",
+    "Create 5 templates for the emails I write every week"
   ],
   "modules": [
-    { "id": "email-writing", "title": "Writing emails and replies", "source": "shared" },
-    { "id": "inbox-triage", "title": "Sorting and summarizing an inbox", "source": "local" },
-    { "id": "polish-and-tone", "title": "Improving, changing the tone or translating an email", "source": "local" },
-    { "id": "templates-and-signatures", "title": "Templates, out-of-office and signatures", "source": "local" }
+    {
+      "id": "email-writing",
+      "title": "Writing emails and replies",
+      "source": "shared"
+    },
+    {
+      "id": "inbox-triage",
+      "title": "Sorting and summarizing an inbox",
+      "source": "local"
+    },
+    {
+      "id": "polish-and-tone",
+      "title": "Improving, changing the tone or translating an email",
+      "source": "local"
+    },
+    {
+      "id": "templates-and-signatures",
+      "title": "Templates, out-of-office and signatures",
+      "source": "local"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-communication",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-20"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Writes in your voice after one setup, not in generic AI wording",
+    "Shortcuts like 'Reply:' and 'Inbox:' give a ready-to-send result in one message",
+    "Built-in escalation ladder for reminders, refusals and complaints",
+    "Checks every draft for missing facts, tone and risky commitments before you send"
+  ],
+  "commands": [
+    {
+      "say": "Reply: [paste the email] + what you want to say",
+      "does": "a ready-to-send reply with subject, in your tone, every question answered"
+    },
+    {
+      "say": "Draft: [notes or bullet points]",
+      "does": "a polished email from rough notes"
+    },
+    {
+      "say": "Inbox: [paste several emails]",
+      "does": "a priority report: act today / this week / FYI / archive / suspicious"
+    },
+    {
+      "say": "Polish: [your draft] + shorter / firmer / warmer / formal",
+      "does": "your email improved, with the main changes listed"
+    },
+    {
+      "say": "Say no: [the request]",
+      "does": "a kind, clear refusal with an alternative if possible"
+    },
+    {
+      "say": "Remind: [what, to whom, how many reminders already]",
+      "does": "the right reminder for that stage, from friendly to final"
+    },
+    {
+      "say": "Translate: [email] to [language]",
+      "does": "a natural translation with the greeting and closing habits of that language"
+    }
+  ],
+  "compare": {
+    "without": "A polite but vague reply that ignores half of the client's questions.",
+    "with": "A ready-to-send reply: every question answered, a clear next step, in your tone."
+  }
 }

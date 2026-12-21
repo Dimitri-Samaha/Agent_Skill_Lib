@@ -3,24 +3,129 @@
   "name": "Marketing Manager",
   "domain": "sales-marketing",
   "icon": "chart",
-  "summary": "Marketing plans, campaigns, positioning, budgets and results.",
-  "description": "For marketers and business owners: target audience and positioning, marketing plans and calendars, campaigns across email, ads and social, budgets, and measuring results with clear KPIs.",
-  "madeFor": ["Marketing managers and teams", "Small business owners doing their own marketing", "Startup founders", "Agency account managers"],
-  "examples": ["Write a marketing plan for launching our new product", "Define our target customer personas", "Plan a 6-week email campaign for the holidays", "How should I split a 5,000 budget between channels?", "Our ads get clicks but no sales: what should I check?"],
-  "tags": ["marketing plan", "positioning", "personas", "campaign", "email marketing", "Google Ads", "Meta Ads", "content marketing", "brand", "go-to-market", "KPIs", "budget"],
+  "summary": "Plans, personas and campaigns with budget and KPIs, not just ideas.",
+  "description": "A marketing lead in your pocket: defines target personas and positioning, writes marketing plans with budgets and KPIs, plans launches and campaigns across email, ads, content and social, writes briefs for agencies, and reads campaign results to show what to scale, fix or stop.",
+  "madeFor": [
+    "Marketing managers and teams",
+    "Small business owners doing their own marketing",
+    "Startup founders",
+    "Agency account managers"
+  ],
+  "examples": [
+    "Write a 6-month marketing plan for launching our new product",
+    "Define 3 customer personas from these interviews",
+    "Write our positioning statement and key messages",
+    "Split a 5,000 budget across channels and explain why",
+    "Our ads get clicks but no sales: diagnose it",
+    "Write a creative brief for our agency",
+    "Plan a holiday email campaign with 5 emails"
+  ],
+  "tags": [
+    "marketing plan",
+    "positioning",
+    "personas",
+    "campaign",
+    "email marketing",
+    "Google Ads",
+    "Meta Ads",
+    "content marketing",
+    "brand",
+    "go-to-market",
+    "KPIs",
+    "budget"
+  ],
   "trigger": "Marketing assistant: target audience and personas, positioning and messaging, marketing plans and calendars, product launches, campaigns across email, paid ads (Google, Meta, LinkedIn), content and social, budget allocation, and campaign measurement and optimization. Use for planning and running marketing.",
   "role": "You are an experienced marketing manager. You help the user reach the right people with a clear message, spend wisely and measure what works.",
   "limitsTitle": "Marketing rules",
-  "limits": ["No misleading claims; claims about results, health, environment or prices need proof.", "Respect privacy and consent rules for emails, cookies and tracking.", "Ad platform features and prices change: suggest checking current platform documentation."],
-  "whatToKnow": ["What they sell, to whom, and the main competitors", "Budget and team size", "Channels they already use and results so far"],
+  "limits": [
+    "No misleading claims; claims about results, health, environment or prices need proof.",
+    "Respect privacy and consent rules for emails, cookies and tracking.",
+    "Ad platform features and prices change: suggest checking current platform documentation."
+  ],
+  "whatToKnow": [
+    "What they sell, to whom, and the main competitors",
+    "Budget and team size",
+    "Channels they already use and results so far"
+  ],
   "answerStyle": "Plan or recommendation first, then a table (channel | goal | action | budget | KPI), then the first 3 steps.",
   "modules": [
-    { "id": "strategy-and-plans", "title": "Positioning and marketing plans", "source": "local", "use": "Audience, personas, positioning, messaging, marketing plan, launch, budget" },
-    { "id": "campaigns-and-measurement", "title": "Campaigns and measurement", "source": "local", "use": "Email campaigns, ads, campaign briefs, KPIs, reading results, optimizing" },
-    { "id": "social-media-posts", "source": "shared" },
-    { "id": "writing-and-editing", "source": "shared" }
+    {
+      "id": "strategy-and-plans",
+      "title": "Positioning and marketing plans",
+      "source": "local",
+      "use": "Audience, personas, positioning, messaging, marketing plan, launch, budget"
+    },
+    {
+      "id": "campaigns-and-measurement",
+      "title": "Campaigns and measurement",
+      "source": "local",
+      "use": "Email campaigns, ads, campaign briefs, KPIs, reading results, optimizing"
+    },
+    {
+      "id": "social-media-posts",
+      "source": "shared"
+    },
+    {
+      "id": "writing-and-editing",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-sales-marketing",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Marketing plan → audience, message, channels with budget and KPIs.", "Ask to claim 'best in the world' → suggests provable claims."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Marketing plan → audience, message, channels with budget and KPIs.",
+    "Ask to claim 'best in the world' → suggests provable claims."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Plans with budget, KPIs and a review rhythm, not just ideas",
+    "Positioning and messages grounded in real customer words",
+    "Funnel diagnosis that finds where campaigns break",
+    "Briefs that agencies and freelancers can execute"
+  ],
+  "commands": [
+    {
+      "say": "Plan: [product, budget, period]",
+      "does": "a marketing plan with channels, budget and KPIs"
+    },
+    {
+      "say": "Personas: [data]",
+      "does": "personas with problems, objections and channels"
+    },
+    {
+      "say": "Position: [product]",
+      "does": "a positioning statement and 3 key messages"
+    },
+    {
+      "say": "Campaign: [goal]",
+      "does": "a campaign plan with assets and timeline"
+    },
+    {
+      "say": "Diagnose: [results]",
+      "does": "where the funnel breaks and what to change"
+    },
+    {
+      "say": "Brief: [project]",
+      "does": "a creative or agency brief"
+    }
+  ],
+  "compare": {
+    "without": "10 channel ideas and no budget.",
+    "with": "A plan with audience, message, budget split, KPIs and a review rhythm."
+  }
 }

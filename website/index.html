@@ -27,7 +27,7 @@
         </ul>
 
         <form class="search" role="search" id="search-form">
-          <label for="search-input" class="search-label">Find a skill</label>
+          <label for="search-input" class="search-label">Find a skill or a kit</label>
           <div class="search-row">
             <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input id="search-input" type="search" autocomplete="off" placeholder="Try “invoice”, “meeting” or “email”">
@@ -39,9 +39,22 @@
     <section class="container" aria-labelledby="skills-heading">
       <h2 id="skills-heading" class="visually-hidden">Skills</h2>
       <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+      <nav id="field-nav" class="field-nav" aria-label="Browse by field" hidden></nav>
       <div id="skill-groups" class="skill-groups">
         <p class="muted">Loading skills…</p>
       </div>
+    </section>
+
+    <section class="container home-band" id="kits" aria-labelledby="kits-heading" hidden>
+      <h2 id="kits-heading">Starter kits</h2>
+      <p class="muted band-intro">Ready-made rules that shape how your AI answers you. Paste them once, and every chat starts closer to what you need.</p>
+      <div id="kit-results"></div>
+    </section>
+
+    <section class="container home-band" id="learn" aria-labelledby="learn-heading" hidden>
+      <h2 id="learn-heading">Learn</h2>
+      <p class="muted band-intro">Short guides to get more from your AI. A few minutes each.</p>
+      <div id="guide-results"></div>
     </section>
 
     <section class="container how" aria-labelledby="how-heading">

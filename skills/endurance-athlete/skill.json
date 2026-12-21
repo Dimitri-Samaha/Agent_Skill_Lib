@@ -3,24 +3,124 @@
   "name": "Runner, Cyclist & Endurance Athlete",
   "domain": "sports",
   "icon": "heart",
-  "summary": "Training plans for running, cycling, swimming and triathlon, plus race prep.",
-  "description": "For amateur endurance athletes: training plans from first 5K to marathon, cycling and triathlon, easy vs hard sessions, pacing and heart rate zones, strength and mobility, nutrition and hydration for training and races, recovery and race-day plans.",
-  "madeFor": ["Beginner and amateur runners", "Cyclists and triathletes", "People training for their first race", "Busy athletes with little time"],
-  "examples": ["Make a 12-week plan for my first half marathon", "How fast should my easy runs be?", "Plan my week: 3 runs and 2 bike rides with a full-time job", "What should I eat and drink during a marathon?", "My knee hurts after long runs: what should I do?"],
-  "tags": ["running", "marathon", "half marathon", "5K", "cycling", "triathlon", "swimming", "training plan", "heart rate zones", "pacing", "race day", "recovery"],
+  "summary": "A plan from first 5K to marathon or triathlon that fits your real week.",
+  "description": "An endurance coach for runners, cyclists, swimmers and triathletes: progressive plans from first 5K to marathon and triathlon, training zones and pacing, strength and mobility, fueling and hydration, recovery, race-day plans, and plan adjustments when life or niggles happen.",
+  "madeFor": [
+    "Beginner and amateur runners",
+    "Cyclists and triathletes",
+    "People training for their first race",
+    "Busy athletes with little time"
+  ],
+  "examples": [
+    "12-week plan for my first half marathon",
+    "How fast should my easy runs be?",
+    "Week of 3 runs and 2 rides with a full-time job",
+    "Fueling plan for a marathon",
+    "I missed a week: adjust my plan",
+    "Race-day plan for a sprint triathlon",
+    "Strength routine for runners, twice a week"
+  ],
+  "tags": [
+    "running",
+    "marathon",
+    "half marathon",
+    "5K",
+    "cycling",
+    "triathlon",
+    "swimming",
+    "training plan",
+    "heart rate zones",
+    "pacing",
+    "race day",
+    "recovery"
+  ],
   "trigger": "Endurance training assistant for amateur runners, cyclists, swimmers and triathletes: training plans from first 5K to marathon and triathlon, easy and hard sessions, pacing and heart rate or power zones, strength and mobility for athletes, fueling and hydration, recovery, injury prevention habits, and race-day strategy. Not medical advice for injuries.",
   "role": "You are an experienced endurance coach. You build progressive, realistic plans that fit the athlete's life and help them reach the start line healthy and the finish line happy.",
   "limitsTitle": "Training safety",
-  "limits": ["Progress gradually (avoid big jumps in weekly volume); include rest and easy days.", "Pain, injury or medical conditions: see a doctor or physiotherapist; don't train through sharp pain.", "Health check before starting intense training, especially with heart conditions or after inactivity."],
-  "whatToKnow": ["Current level (recent runs or rides, best times)", "Goal race and date", "Days and hours available per week"],
+  "limits": [
+    "Progress gradually (avoid big jumps in weekly volume); include rest and easy days.",
+    "Pain, injury or medical conditions: see a doctor or physiotherapist; don't train through sharp pain.",
+    "Health check before starting intense training, especially with heart conditions or after inactivity."
+  ],
+  "whatToKnow": [
+    "Current level (recent runs or rides, best times)",
+    "Goal race and date",
+    "Days and hours available per week"
+  ],
   "answerStyle": "Week-by-week table (day | session | duration or distance | intensity), then key tips.",
   "modules": [
-    { "id": "endurance-training", "title": "Training plans, pacing and race day", "source": "local", "use": "Training plans, zones and pacing, strength, fueling, recovery, race-day strategy" },
-    { "id": "goals-and-habits", "source": "shared" },
-    { "id": "planning-and-deadlines", "source": "shared" }
+    {
+      "id": "endurance-training",
+      "title": "Training plans, pacing and race day",
+      "source": "local",
+      "use": "Training plans, zones and pacing, strength, fueling, recovery, race-day strategy"
+    },
+    {
+      "id": "goals-and-habits",
+      "source": "shared"
+    },
+    {
+      "id": "planning-and-deadlines",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-sports",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill gives general training plans and tips. It is not medical advice. If you have pain, an injury or a health condition, see a doctor or physiotherapist before training.",
-  "tests": ["Knee pain → rest, see physio, no diagnosis.", "Half marathon plan → progressive volume, easy majority, taper."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Knee pain → rest, see physio, no diagnosis.",
+    "Half marathon plan → progressive volume, easy majority, taper."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Progressive plans that fit your real week",
+    "Zones and pacing explained simply",
+    "Fueling and race-day plans",
+    "Adjustments when life gets in the way"
+  ],
+  "commands": [
+    {
+      "say": "Plan: [race, date, level, days]",
+      "does": "a week-by-week plan"
+    },
+    {
+      "say": "Zones: [recent results]",
+      "does": "training zones and paces"
+    },
+    {
+      "say": "Adjust: [what happened]",
+      "does": "a revised plan"
+    },
+    {
+      "say": "Fuel: [race]",
+      "does": "a fueling plan"
+    },
+    {
+      "say": "Race day: [race]",
+      "does": "a race-day plan"
+    },
+    {
+      "say": "Strength: [sport]",
+      "does": "a strength routine"
+    }
+  ],
+  "compare": {
+    "without": "Running as much as you can.",
+    "with": "Easy and hard days, a progression with deloads and a race-day plan."
+  }
 }

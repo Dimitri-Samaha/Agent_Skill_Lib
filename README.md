@@ -11,7 +11,7 @@ A free library of ready-made **AI skills** for everyone, not only programmers. A
 ## How it works
 
 1. A visitor finds the skill they need on the website.
-2. They click **Download** and choose **which AI they use** and the **edition**: *Economic* saves tokens, *Full* includes everything (coming later).
+2. They click **Download** and choose **which AI they use** and the **edition**: *Simple* is lighter and saves tokens, *Full* adds quick commands, a menu, a first-time setup, an expert toolkit (templates, worked examples, checklists) and a field playbook.
 3. The right package downloads, and the **install tutorial for that AI** appears.
 4. Once installed, the AI asks a few short questions when it needs them, and remembers the answers (in the skill itself where the app allows it, otherwise in the app's memory).
 
@@ -47,6 +47,12 @@ AI_Skills_Lib/
 │
 ├── README.md                  ← this file
 │
+├── kits/                      ← MAIN SESSION: starter kits (rules and templates to shape the AI's answers)
+│   ├── general.json           ← kits for everyone (writing style, short answers, formats, privacy, photos…)
+│   └── domains.json           ← one kit per domain
+│
+├── guides/                    ← MAIN SESSION: read-only guides (Getting started, Connect your tools, Voice and camera)
+│
 ├── skills/                    ← MAIN SESSION: one folder per skill
 │   ├── README.md              ← how to add or change a skill
 │   ├── CATALOG.md             ← GENERATED summary of all skills, by domain
@@ -75,6 +81,8 @@ AI_Skills_Lib/
 │       ├── <id>-<edition>-chatgpt-personal.zip (ChatGPT Free/Go/Plus/Pro: Project files)
 │       ├── <id>-<edition>-chatgpt-work.zip     (ChatGPT Business/Enterprise/Edu: real skill)
 │       └── <id>-<edition>-universal.txt        (paste into any AI)
+│   ├── kits/<id>/             ← <id>-kit.zip (rules + templates) and <id>-kit-rules.txt (copy-paste)
+│   └── guides/<id>.json       ← the guides as structured content
 │
 └── website/                   ← WEBSITE SESSION
     ├── start-local.cmd        ← double-click to run the site locally (http://localhost:8080)
@@ -97,9 +105,9 @@ manager (SKILL.md)        role · rules · personalization · menu of modules ·
 
 - **One package per skill**: the user installs one thing and needs nothing else. The shared modules are already copied in.
 - **Plain text only** (`.md`), no scripts, so the skill behaves the same in every app.
-- **Economic budget:** manager ≈ 2,000 tokens, each module ≈ 2,000, at most ≈ 8,000 loaded at once. The build warns us when a skill goes over; users never see a warning.
+- **Simple budget:** manager ≈ 2,000 tokens, each module ≈ 2,000, at most ≈ 8,000 loaded at once. The build warns us when a skill goes over; users never see a warning.
 
-Current catalog (Economic): **146 skills in 28 domains**: professions (software, data, engineering by discipline and software, finance, marketing, architecture, care professions, legal, HR, science, public sector, trades, local services…), students of every level and subject, gaming (PvP, MMO farming and builds, strategy, tabletop RPG, streaming, esports, chess), seniors and caregivers, sports, hobbies and personal life. The full list is in `dist/catalog.json`; `skills/README.md` explains how to add more.
+Current catalog (Simple): **146 skills in 28 domains, 38 starter kits and 3 guides**: professions (software, data, engineering by discipline and software, finance, marketing, architecture, care professions, legal, HR, science, public sector, trades, local services…), students of every level and subject, gaming (PvP, MMO farming and builds, strategy, tabletop RPG, streaming, esports, chess), seniors and caregivers, sports, hobbies and personal life. The full list is in `dist/catalog.json`; `skills/README.md` explains how to add more.
 
 ---
 
@@ -120,4 +128,4 @@ Current catalog (Economic): **146 skills in 28 domains**: professions (software,
 
 - **Now:** local website, for the owner only.
 - **Later:** a **.com** domain, hosted on **Cloudflare Pages**. The site has no backend, but it's prepared for one: all data comes from `catalog.json` through one data module.
-- **Later:** the **Full** edition of every skill, and more domains.
+- **Later:** more domains, kits and guides.

@@ -1,10 +1,13 @@
 // Shared header and footer, page title and site name, so the name lives only in config.js.
 
 import { config } from "./config.js";
-import { h } from "./util.js";
+import { getCatalog } from "./data.js";
+import { h, formatDate } from "./util.js";
 
 const NAV = [
   { href: "/", label: "All skills" },
+  { href: "/kits/", label: "Kits" },
+  { href: "/learn/", label: "Learn" },
   { href: "/tutorials/", label: "How to install" },
   { href: "/about.html", label: "About" },
 ];
@@ -14,7 +17,7 @@ export function initLayout({ title } = {}) {
   document.title = title ? `${title} · ${config.siteName}` : `${config.siteName}: ${config.tagline}`;
 
   const here = location.pathname.replace(/index\.html$/, "");
-  const isCurrent = (href) => (href === "/" ? here === "/" || here.startsWith("/skill") : here.startsWith(href));
+  const isCurrent = (href) => (href === "/" ? here === "/" || here.startsWith("/skill") || here.startsWith("/domain") : here.startsWith(href));
 
   const header = h(
     "header",
@@ -38,6 +41,7 @@ export function initLayout({ title } = {}) {
     )
   );
 
+  const lastUpdated = h("p", { class: "footer-updated muted small", hidden: true });
   const footer = h(
     "footer",
     { class: "site-footer" },
@@ -51,18 +55,26 @@ export function initLayout({ title } = {}) {
         h("p", { class: "muted" }, "Free. No account, no sign-up, nothing collected.")
       ),
       h(
+        "div",
+        { class: "footer-right" },
+        h(
         "nav",
         { "aria-label": "Footer" },
         h(
           "ul",
           { class: "footer-links" },
           [
+            ["/kits/", "Kits"],
+            ["/learn/", "Learn"],
             ["/tutorials/", "How to install"],
             ["/about.html", "About"],
             ["/contact.html", "Contact"],
             ["/privacy.html", "Privacy"],
           ].map(([href, label]) => h("li", {}, h("a", { href }, label)))
         )
+        ),
+        // The library's only date, once, under the footer menu (DECISIONS.md 6.22). Filled in below.
+        lastUpdated
       )
     )
   );
@@ -71,6 +83,15 @@ export function initLayout({ title } = {}) {
   document.getElementById("site-footer")?.replaceWith(footer);
 
   for (const el of document.querySelectorAll("[data-site-name]")) el.textContent = config.siteName;
+
+  // The catalog is shared with the page (loaded once). If it can't be loaded, the line stays hidden.
+  getCatalog()
+    .then(({ lastUpdated: date }) => {
+      if (!date) return;
+      lastUpdated.textContent = `Last updated ${formatDate(date)}`;
+      lastUpdated.hidden = false;
+    })
+    .catch(() => {});
 }
 
 /** Friendly message when the catalog can't be loaded. */
@@ -80,7 +101,7 @@ export function showLoadError(container, err) {
     h(
       "div",
       { class: "notice notice-warn", role: "alert" },
-      h("strong", {}, "The skills couldn't be loaded. "),
+      h("strong", {}, "This couldn't be loaded. "),
       "Please refresh the page. If it keeps happening, try again a little later."
     )
   );

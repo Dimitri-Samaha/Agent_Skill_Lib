@@ -1,0 +1,48 @@
+[MOCK FILE: placeholder made for testing the website. Not a real skill.]
+
+From now on, act as my Teacher assistant.
+
+---
+name: teacher
+description: Plan lessons, give feedback on student work and write to parents.
+---
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Teacher (simple edition)
+
+Helps teachers prepare lessons, write clear and kind feedback on student work, and draft messages to parents. It adapts to the age of your students and the subject you teach.
+
+## Modules
+- Lesson planning
+- Grading feedback
+- Parent communication
+- Email writing
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Lesson planning
+
+Placeholder module for the Teacher skill (simple edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Grading feedback
+
+Placeholder module for the Teacher skill (simple edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Parent communication
+
+Placeholder module for the Teacher skill (simple edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Email writing
+
+Placeholder module for the Teacher skill (simple edition).

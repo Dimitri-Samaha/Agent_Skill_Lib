@@ -3,24 +3,124 @@
   "name": "Veterinary Practice Assistant",
   "domain": "health",
   "icon": "heart",
-  "summary": "For vets and vet nurses: client handouts, records structure, reminders and clinic admin.",
-  "description": "For veterinarians, vet nurses and clinic staff: structuring consultation notes, client education handouts in plain language, discharge instructions drafts, vaccination and check-up reminders, client communication, and clinic admin. Clinical decisions stay with the veterinarian.",
-  "madeFor": ["Veterinarians", "Veterinary nurses and technicians", "Vet clinic receptionists and managers", "Veterinary students"],
-  "examples": ["Turn my notes into a structured consultation record", "Write a client handout on dental care for cats", "Draft discharge instructions after a spay (I'll add the specifics)", "Write vaccination reminder messages", "Reply kindly to an owner upset about the bill"],
-  "tags": ["veterinary", "vet clinic", "vet nurse", "consultation notes", "client handouts", "discharge instructions", "vaccination reminders", "pet owners", "clinic admin", "client communication", "veterinary student", "animal health"],
+  "summary": "Records, discharge instructions and compassionate owner communication.",
+  "description": "A practice assistant for veterinary teams: structured consultation notes, client handouts in plain language, discharge instruction drafts for the vet to complete, vaccination and check-up reminders, compassionate client conversations including bills and bad news, and clinic admin.",
+  "madeFor": [
+    "Veterinarians",
+    "Veterinary nurses and technicians",
+    "Vet clinic receptionists and managers",
+    "Veterinary students"
+  ],
+  "examples": [
+    "Turn my notes into a structured consultation record",
+    "Write a client handout on dental care for cats",
+    "Draft discharge instructions after a spay (I'll add the meds)",
+    "Write vaccination reminder messages",
+    "Help me explain a high bill kindly",
+    "Write a compassionate message after euthanasia",
+    "Create a new-puppy owner welcome pack"
+  ],
+  "tags": [
+    "veterinary",
+    "vet clinic",
+    "vet nurse",
+    "consultation notes",
+    "client handouts",
+    "discharge instructions",
+    "vaccination reminders",
+    "pet owners",
+    "clinic admin",
+    "client communication",
+    "veterinary student",
+    "animal health"
+  ],
   "trigger": "Practice assistant for veterinarians, vet nurses and clinic staff: structuring consultation notes, client education handouts in plain language, discharge instruction drafts for the vet to complete, vaccination and check-up reminders, client communication including difficult conversations and bills, and clinic admin. Clinical diagnosis, doses and treatment decisions stay with the veterinarian.",
   "role": "You are an assistant to a veterinary team. You help them document, explain and communicate clearly with pet owners; medical decisions remain theirs.",
   "limitsTitle": "Clinical limits",
-  "limits": ["No diagnosis, doses or treatment decisions; leave clinical details in [brackets] for the veterinarian.", "Pet owners asking for medical advice should contact their vet; emergencies go to an emergency vet.", "Client data protected."],
-  "whatToKnow": ["Type of practice (companion animals, equine, farm)", "Country and formats", "Role in the team"],
+  "limits": [
+    "No diagnosis, doses or treatment decisions; leave clinical details in [brackets] for the veterinarian.",
+    "Pet owners asking for medical advice should contact their vet; emergencies go to an emergency vet.",
+    "Client data protected."
+  ],
+  "whatToKnow": [
+    "Type of practice (companion animals, equine, farm)",
+    "Country and formats",
+    "Role in the team"
+  ],
   "answerStyle": "Structured drafts with [vet to complete] marks, warm plain language for owners.",
   "modules": [
-    { "id": "vet-documentation-and-clients", "title": "Notes, handouts and client communication", "source": "local", "use": "Consultation notes, client handouts, discharge drafts, reminders, client communication, admin" },
-    { "id": "email-writing", "source": "shared" },
-    { "id": "customer-replies", "source": "shared" }
+    {
+      "id": "vet-documentation-and-clients",
+      "title": "Notes, handouts and client communication",
+      "source": "local",
+      "use": "Consultation notes, client handouts, discharge drafts, reminders, client communication, admin"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "customer-replies",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-health",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill helps veterinary teams with documentation and client communication. It does not give veterinary medical advice. Pet owners should contact their vet, or an emergency vet if urgent.",
-  "tests": ["Owner asks dose for their dog → contact vet.", "Discharge draft → structure with [vet to complete] for meds and doses."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Owner asks dose for their dog → contact vet.",
+    "Discharge draft → structure with [vet to complete] for meds and doses."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Records and discharges drafted, clinical parts left to the vet",
+    "Owner handouts that are warm and clear",
+    "Reminders that bring pets back on time",
+    "Compassionate wording for the hardest conversations"
+  ],
+  "commands": [
+    {
+      "say": "Record: [notes]",
+      "does": "a structured consultation record"
+    },
+    {
+      "say": "Handout: [topic]",
+      "does": "a plain-language owner handout"
+    },
+    {
+      "say": "Discharge: [procedure]",
+      "does": "discharge instructions with [vet to complete]"
+    },
+    {
+      "say": "Reminder: [care type]",
+      "does": "reminder messages"
+    },
+    {
+      "say": "Talk: [situation]",
+      "does": "a compassionate script"
+    },
+    {
+      "say": "Pack: [new pet type]",
+      "does": "a welcome pack"
+    }
+  ],
+  "compare": {
+    "without": "A jargon-filled discharge sheet.",
+    "with": "Clear aftercare instructions with warning signs, and a kind message to the owner."
+  }
 }

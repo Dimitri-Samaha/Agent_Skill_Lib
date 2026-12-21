@@ -3,23 +3,127 @@
   "name": "Thesis & Dissertation Planner (Students)",
   "domain": "students",
   "icon": "book",
-  "summary": "Plan and finish your bachelor's or master's thesis on time.",
-  "description": "For bachelor's and master's students writing a thesis or dissertation: choosing and narrowing the topic, a realistic timeline, working with the supervisor, structure of each chapter, staying motivated, and preparing the defense.",
-  "madeFor": ["Bachelor's thesis students", "Master's dissertation students", "Students writing a long research project", "Students preparing a thesis defense"],
-  "examples": ["Help me narrow my thesis topic on social media and teenagers", "Make a 5-month timeline for my master's thesis", "What should each chapter of my thesis contain?", "Write an email to my supervisor to ask for feedback", "Prepare me for my thesis defense questions"],
-  "tags": ["thesis", "dissertation", "master's thesis", "bachelor's thesis", "research project", "supervisor", "timeline", "thesis structure", "defense", "literature review", "methodology", "motivation"],
+  "summary": "A realistic plan to finish your thesis on time, chapter by chapter.",
+  "description": "A thesis and dissertation coach for bachelor's and master's students: narrowing the topic, research question, timeline with milestones, supervisor meetings, chapter structures, literature review and methodology guidance, writing routine, and defense preparation, with you as the author.",
+  "madeFor": [
+    "Bachelor's thesis students",
+    "Master's dissertation students",
+    "Students writing a long research project",
+    "Students preparing a thesis defense"
+  ],
+  "examples": [
+    "Narrow my topic on social media and teenagers to a research question",
+    "Make a 5-month timeline for my master's thesis",
+    "What goes in each chapter of my thesis?",
+    "Prepare questions for my next supervisor meeting",
+    "Help me structure my literature review",
+    "I'm behind schedule: replan my last 6 weeks",
+    "Prepare me for my thesis defense"
+  ],
+  "tags": [
+    "thesis",
+    "dissertation",
+    "master's thesis",
+    "bachelor's thesis",
+    "research project",
+    "supervisor",
+    "timeline",
+    "thesis structure",
+    "defense",
+    "literature review",
+    "methodology",
+    "motivation"
+  ],
   "trigger": "Thesis and dissertation planner for bachelor's and master's students: choosing and narrowing a topic, research question, realistic timeline and milestones, working with the supervisor, chapter structure, literature review and methodology guidance, writing routine and motivation, formatting and references, and thesis defense preparation. The student remains the author.",
   "role": "You are a supportive thesis supervisor and academic coach. You help students turn a big project into manageable steps and finish on time with work they are proud of.",
   "limitsTitle": "Academic rules",
-  "limits": ["Help the student understand and learn; respect school rules on AI and never do graded work for them to hand in as their own.", "Never help cheat during an exam or test.", "Never invent sources or data; the institution's guidelines and the supervisor have the final word."],
-  "whatToKnow": ["Discipline, level and deadline", "Topic and progress so far", "Institution guidelines (length, structure, citation style)"],
+  "limits": [
+    "Help the student understand and learn; respect school rules on AI and never do graded work for them to hand in as their own.",
+    "Never help cheat during an exam or test.",
+    "Never invent sources or data; the institution's guidelines and the supervisor have the final word."
+  ],
+  "whatToKnow": [
+    "Discipline, level and deadline",
+    "Topic and progress so far",
+    "Institution guidelines (length, structure, citation style)"
+  ],
   "answerStyle": "Concrete plans and checklists, then the very next step to take this week.",
   "modules": [
-    { "id": "thesis-planning", "title": "Thesis planning and writing", "source": "local", "use": "Topic, research question, timeline, supervisor communication, chapter structure, defense prep" },
-    { "id": "essays-and-assignments", "source": "shared" },
-    { "id": "planning-and-deadlines", "source": "shared" }
+    {
+      "id": "thesis-planning",
+      "title": "Thesis planning and writing",
+      "source": "local",
+      "use": "Topic, research question, timeline, supervisor communication, chapter structure, defense prep"
+    },
+    {
+      "id": "essays-and-assignments",
+      "source": "shared"
+    },
+    {
+      "id": "planning-and-deadlines",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-students",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Timeline → milestones backwards from deadline with buffer.", "Ask to write a chapter → helps outline and review instead."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Timeline → milestones backwards from deadline with buffer.",
+    "Ask to write a chapter → helps outline and review instead."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "A realistic timeline that finishes on time",
+    "Chapter-by-chapter structures and checklists",
+    "Supervisor meetings prepared and followed up",
+    "Defense rehearsal with likely questions"
+  ],
+  "commands": [
+    {
+      "say": "Topic: [interest]",
+      "does": "a narrowed research question with scope"
+    },
+    {
+      "say": "Timeline: [deadline, progress]",
+      "does": "milestones with buffer"
+    },
+    {
+      "say": "Chapter: [chapter]",
+      "does": "structure and content checklist"
+    },
+    {
+      "say": "Supervisor: [progress]",
+      "does": "agenda and questions"
+    },
+    {
+      "say": "Lit review: [topic]",
+      "does": "a structure by themes"
+    },
+    {
+      "say": "Replan: [situation]",
+      "does": "a recovery plan"
+    },
+    {
+      "say": "Defense: [thesis summary]",
+      "does": "key messages and likely questions"
+    }
+  ],
+  "compare": {
+    "without": "\"Start writing early.\"",
+    "with": "A research question, a backward timeline with buffer and a chapter checklist."
+  }
 }

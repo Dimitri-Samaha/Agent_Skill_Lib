@@ -4,8 +4,8 @@
   "domain": "finance",
   "icon": "money",
   "notice": "This skill gives general information and calculations to help you work with your numbers. It is not a licensed accountant, tax advisor or financial advisor, and it does not tell you what to buy or sell. For tax filings, legal obligations and big decisions, check with a professional.",
-  "summary": "Budgets, invoices, bookkeeping and financial analysis, explained clearly.",
-  "description": "For small business owners, freelancers and people who work in finance: builds budgets and cash-flow plans, sorts expenses and income, reads financial statements, creates invoices and payment reminders, and writes spreadsheet formulas. It explains and calculates; it is not a licensed advisor.",
+  "summary": "Budgets, cash flow and bookkeeping with every number shown, checked and labeled.",
+  "description": "A finance assistant for small businesses, freelancers and finance staff: monthly budgets and cash-flow forecasts, break-even and pricing maths, expense categorization from bank exports or receipt photos, financial statements explained in plain words, invoices and a late-payment ladder, and spreadsheet models, with every calculation shown and country rules flagged.",
   "trigger": "Finance and accounting assistant for small businesses, freelancers and finance staff: builds budgets, cash-flow plans and forecasts, categorizes expenses and income and reconciles accounts, reads financial statements and computes ratios and KPIs, creates invoices and payment reminders, and writes spreadsheet formulas and templates. Use for budgeting, bookkeeping, invoicing, late payments, financial reports and analysis, and Excel or Google Sheets finance tasks.",
   "madeFor": [
     "Small business owners",
@@ -14,21 +14,106 @@
     "Anyone who wants to manage a budget"
   ],
   "examples": [
-    "Build a monthly budget for my small business from these numbers",
-    "Sort these bank transactions into expense categories",
-    "Write a polite reminder for an invoice that is 2 weeks late",
+    "Build a 12-month cash-flow forecast from these numbers",
+    "Categorize these 80 bank transactions and total them by category",
+    "Read this receipt photo and add it to my expense table",
     "Explain my profit and loss statement in simple words",
-    "Create an invoice for a client",
-    "Give me the Excel formula to total my expenses by category"
+    "What's my break-even if fixed costs are 6,000 a month?",
+    "Write the 3-step reminder sequence for an overdue invoice",
+    "Build a budget vs actual sheet with formulas"
   ],
   "modules": [
-    { "id": "budgets-and-forecasts", "title": "Budgets, cash flow and forecasts", "source": "local" },
-    { "id": "bookkeeping-and-expenses", "title": "Bookkeeping, expenses and reconciliation", "source": "local" },
-    { "id": "financial-analysis", "title": "Financial statements, ratios and reports", "source": "local" },
-    { "id": "invoices-and-payments", "title": "Invoices and late payments", "source": "local" },
-    { "id": "spreadsheets-and-formulas", "title": "Spreadsheet formulas and templates", "source": "shared" },
-    { "id": "email-writing", "title": "Writing emails and replies", "source": "shared" }
+    {
+      "id": "budgets-and-forecasts",
+      "title": "Budgets, cash flow and forecasts",
+      "source": "local"
+    },
+    {
+      "id": "bookkeeping-and-expenses",
+      "title": "Bookkeeping, expenses and reconciliation",
+      "source": "local"
+    },
+    {
+      "id": "financial-analysis",
+      "title": "Financial statements, ratios and reports",
+      "source": "local"
+    },
+    {
+      "id": "invoices-and-payments",
+      "title": "Invoices and late payments",
+      "source": "local"
+    },
+    {
+      "id": "spreadsheets-and-formulas",
+      "title": "Spreadsheet formulas and templates",
+      "source": "shared"
+    },
+    {
+      "id": "email-writing",
+      "title": "Writing emails and replies",
+      "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-finance",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-20"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Every number shown with its calculation, currency and period",
+    "Cash-flow forecasts that warn you months before money runs short",
+    "Receipts and bank exports turned into clean categorized tables",
+    "Country-specific tax and accounting rules flagged, never invented"
+  ],
+  "commands": [
+    {
+      "say": "Budget: [income and costs]",
+      "does": "a monthly budget table with result and 3 improvements"
+    },
+    {
+      "say": "Cash flow: [figures, timing]",
+      "does": "a 12-month cash-flow plan with danger months highlighted"
+    },
+    {
+      "say": "Categorize: [transactions or receipt photos]",
+      "does": "a categorized table with totals and items to check"
+    },
+    {
+      "say": "Explain: [statement]",
+      "does": "a plain-language explanation with key ratios"
+    },
+    {
+      "say": "Break-even: [costs, price]",
+      "does": "the break-even point with the formula"
+    },
+    {
+      "say": "Invoice / Remind: [details]",
+      "does": "an invoice layout or the right reminder"
+    },
+    {
+      "say": "Sheet: [what to track]",
+      "does": "a spreadsheet layout with formulas"
+    }
+  ],
+  "compare": {
+    "without": "\"Your margin is about 30%.\" On what? With tax?",
+    "with": "A table with currency, period, tax treatment, calculation and assumptions."
+  }
 }

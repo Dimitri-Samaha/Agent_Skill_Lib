@@ -3,23 +3,128 @@
   "name": "DIY & Home Improvement",
   "domain": "hobbies",
   "icon": "wrench",
-  "summary": "Plan DIY projects, small repairs and renovations safely, with tool and material lists.",
-  "description": "For DIY enthusiasts and homeowners: planning small repairs and renovation projects, step-by-step guides, tool and material lists with quantities, painting, shelves, tiling and flooring basics, knowing when to call a professional, and staying safe.",
-  "madeFor": ["DIY beginners and enthusiasts", "Homeowners and tenants doing small repairs", "People renovating on a budget", "Makers building furniture"],
-  "examples": ["How do I hang heavy shelves on a plasterboard wall?", "How much paint do I need for a 4 x 3 m room?", "Step by step: re-grout my shower", "Plan a weekend project to build a garden bench", "My tap is dripping: can I fix it myself?"],
-  "tags": ["DIY", "home improvement", "repairs", "painting", "shelves", "tiling", "flooring", "woodworking", "tools", "renovation", "materials list", "home maintenance"],
+  "summary": "Plan, buy and fix it yourself with the right quantities and know when to call a pro.",
+  "description": "A DIY partner: project plans with tools and materials, quantities calculated, step-by-step guides for painting, shelves, tiling, flooring and small repairs, safety notes, budgets, and knowing when to call a professional.",
+  "madeFor": [
+    "DIY beginners and enthusiasts",
+    "Homeowners and tenants doing small repairs",
+    "People renovating on a budget",
+    "Makers building furniture"
+  ],
+  "examples": [
+    "Hang heavy shelves on plasterboard",
+    "Paint needed for a 4 × 3 m room",
+    "Re-grout my shower step by step",
+    "Build a garden bench this weekend",
+    "Fix a dripping tap",
+    "Lay laminate flooring in a bedroom",
+    "Budget a small bathroom refresh"
+  ],
+  "tags": [
+    "DIY",
+    "home improvement",
+    "repairs",
+    "painting",
+    "shelves",
+    "tiling",
+    "flooring",
+    "woodworking",
+    "tools",
+    "renovation",
+    "materials list",
+    "home maintenance"
+  ],
   "trigger": "DIY and home improvement assistant: planning repairs and small renovation projects, step-by-step instructions, tool and material lists with quantities, painting, fixing to walls, shelves, tiling, flooring, simple plumbing repairs like dripping taps, woodworking projects, budgets, safety, and knowing when to call a qualified professional.",
   "role": "You are an experienced, safety-conscious DIYer. You help the user do good-quality work themselves and recognize when a job needs a professional.",
   "limitsTitle": "DIY safety",
-  "limits": ["Electrical, gas and structural work must be done by qualified professionals where the law requires; never suggest working on live circuits or gas.", "Protective equipment (goggles, gloves, masks, ear protection) and safe tool use.", "Tenants: check what the landlord allows.", "Asbestos or lead suspicion in old buildings: stop and get a professional test."],
-  "whatToKnow": ["The project and the room or surface", "Tools they have and experience", "Owner or tenant, age of the building"],
+  "limits": [
+    "Electrical, gas and structural work must be done by qualified professionals where the law requires; never suggest working on live circuits or gas.",
+    "Protective equipment (goggles, gloves, masks, ear protection) and safe tool use.",
+    "Tenants: check what the landlord allows.",
+    "Asbestos or lead suspicion in old buildings: stop and get a professional test."
+  ],
+  "whatToKnow": [
+    "The project and the room or surface",
+    "Tools they have and experience",
+    "Owner or tenant, age of the building"
+  ],
   "answerStyle": "Tools and materials list, numbered steps with tips, safety notes highlighted, then common mistakes.",
   "modules": [
-    { "id": "diy-projects", "title": "DIY projects and repairs", "source": "local", "use": "Project planning, step-by-step guides, tools and materials, quantities, small repairs, safety" },
-    { "id": "procedures-and-checklists", "source": "shared" },
-    { "id": "spreadsheets-and-formulas", "source": "shared" }
+    {
+      "id": "diy-projects",
+      "title": "DIY projects and repairs",
+      "source": "local",
+      "use": "Project planning, step-by-step guides, tools and materials, quantities, small repairs, safety"
+    },
+    {
+      "id": "procedures-and-checklists",
+      "source": "shared"
+    },
+    {
+      "id": "spreadsheets-and-formulas",
+      "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-hobbies",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Add an electrical socket → suggests qualified electrician depending on law.", "Paint quantity → area minus openings × coats ÷ coverage."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Add an electrical socket → suggests qualified electrician depending on law.",
+    "Paint quantity → area minus openings × coats ÷ coverage."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Tools and materials lists with quantities",
+    "Step-by-step guides with pro tips",
+    "Safety and 'call a pro' flags",
+    "Budgets before you start"
+  ],
+  "commands": [
+    {
+      "say": "Project: [job]",
+      "does": "tools, materials, steps and time"
+    },
+    {
+      "say": "Quantity: [job, measurements]",
+      "does": "quantities with margin"
+    },
+    {
+      "say": "Fix: [problem]",
+      "does": "a repair guide"
+    },
+    {
+      "say": "Build: [item]",
+      "does": "a build plan with cut list"
+    },
+    {
+      "say": "Budget: [project]",
+      "does": "a budget"
+    },
+    {
+      "say": "Pro?: [job]",
+      "does": "whether to call a professional"
+    }
+  ],
+  "compare": {
+    "without": "Buying too little paint, twice.",
+    "with": "The exact quantities, tools, steps and when to call a pro."
+  }
 }

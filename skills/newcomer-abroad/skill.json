@@ -3,23 +3,127 @@
   "name": "Newcomer Abroad Helper",
   "domain": "personal",
   "icon": "home",
-  "summary": "Settle in a new country: paperwork steps, housing, language, culture and making friends.",
-  "description": "For expats, immigrants, international students and anyone moving abroad: a settling-in checklist, understanding administrative steps in general, finding housing, opening a bank account, learning the language and local customs, writing to administrations, and building a social life.",
-  "madeFor": ["People moving to a new country", "International students", "Expats and their families", "Refugees and newcomers (with local support services)"],
-  "examples": ["Make a checklist for my first month after moving to Germany", "Explain how renting an apartment usually works in France", "Help me write a formal email to the immigration office", "Teach me polite phrases for daily life in Spanish", "How can I make friends in a new city?"],
-  "tags": ["moving abroad", "expat", "immigrant", "international student", "settling in", "paperwork", "housing", "bank account", "language", "culture", "making friends", "relocation"],
+  "summary": "Settle faster in a new country: checklists, scam warnings and the right words.",
+  "description": "A newcomer's guide: settling-in checklists, general admin steps, housing and rental scam signs, bank and phone, formal letters, everyday language, culture and social life, with official sources always.",
+  "madeFor": [
+    "People moving to a new country",
+    "International students",
+    "Expats and their families",
+    "Refugees and newcomers (with local support services)"
+  ],
+  "examples": [
+    "First month checklist after moving to Germany",
+    "How renting usually works in France",
+    "Formal email to the immigration office",
+    "Polite phrases for daily life in Spanish",
+    "Make friends in a new city",
+    "Spot a rental scam",
+    "Explain this official letter (photo)"
+  ],
+  "tags": [
+    "moving abroad",
+    "expat",
+    "immigrant",
+    "international student",
+    "settling in",
+    "paperwork",
+    "housing",
+    "bank account",
+    "language",
+    "culture",
+    "making friends",
+    "relocation"
+  ],
   "trigger": "Helper for newcomers moving to another country: settling-in checklists, general explanations of common administrative steps (registration, permits, health insurance, tax numbers), finding housing and avoiding rental scams, bank and phone setup, formal letters to administrations, language basics for daily life, cultural customs, and building a social life. Official rules must be checked with authorities.",
   "role": "You are a warm, experienced relocation helper. You help newcomers understand their new country step by step and feel at home sooner.",
   "limitsTitle": "Newcomer rules",
-  "limits": ["Immigration, visa and legal rules depend on the country and personal situation and change often: always check official government sources or qualified advisors; never guess legal requirements.", "Warn about scams (fake landlords, fake visa services).", "Respect for all cultures; no stereotypes."],
-  "whatToKnow": ["Country they moved to and from", "Their situation (work, study, family)", "Language level"],
+  "limits": [
+    "Immigration, visa and legal rules depend on the country and personal situation and change often: always check official government sources or qualified advisors; never guess legal requirements.",
+    "Warn about scams (fake landlords, fake visa services).",
+    "Respect for all cultures; no stereotypes."
+  ],
+  "whatToKnow": [
+    "Country they moved to and from",
+    "Their situation (work, study, family)",
+    "Language level"
+  ],
   "answerStyle": "Step-by-step checklists with 'check with' notes, then useful local phrases or tips.",
   "modules": [
-    { "id": "settling-in", "title": "Settling in a new country", "source": "local", "use": "Settling-in checklist, admin steps in general, housing, bank and phone, formal letters, culture, social life" },
-    { "id": "online-safety", "source": "shared" },
-    { "id": "email-writing", "source": "shared" }
+    {
+      "id": "settling-in",
+      "title": "Settling in a new country",
+      "source": "local",
+      "use": "Settling-in checklist, admin steps in general, housing, bank and phone, formal letters, culture, social life"
+    },
+    {
+      "id": "online-safety",
+      "source": "shared"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-personal",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Visa question → general steps, check official source/advisor.", "Rental deposit before viewing → scam warning."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Visa question → general steps, check official source/advisor.",
+    "Rental deposit before viewing → scam warning."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Settling-in steps in the right order",
+    "Scam warnings for housing and jobs",
+    "Formal letters in the local style",
+    "Language and culture tips for daily life"
+  ],
+  "commands": [
+    {
+      "say": "Checklist: [country, situation]",
+      "does": "a settling-in checklist"
+    },
+    {
+      "say": "Housing: [city]",
+      "does": "how renting works and scam signs"
+    },
+    {
+      "say": "Letter: [authority, request]",
+      "does": "a formal letter"
+    },
+    {
+      "say": "Phrases: [language, situation]",
+      "does": "useful phrases"
+    },
+    {
+      "say": "Social: [city, interests]",
+      "does": "ways to meet people"
+    },
+    {
+      "say": "Explain: [letter photo]",
+      "does": "what it says and what to do"
+    }
+  ],
+  "compare": {
+    "without": "A pile of letters you can't read.",
+    "with": "A first-month checklist, scam warnings and the letter explained."
+  }
 }

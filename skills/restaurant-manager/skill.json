@@ -3,24 +3,131 @@
   "name": "Restaurant & Café Manager",
   "domain": "hospitality",
   "icon": "utensils",
-  "summary": "Run a restaurant: staff schedules, costs, reviews, menus and marketing.",
-  "description": "For restaurant, café and bar owners and managers: staff schedules and training, food and labor cost control, menu pricing, supplier orders, customer reviews, hygiene checklists, and local marketing.",
-  "madeFor": ["Restaurant and café owners", "Restaurant and bar managers", "Food truck operators", "Bakery and takeaway owners"],
-  "examples": ["Make next week's staff schedule for 8 employees", "Our food cost is 38%: how do I bring it down?", "Reply to this 2-star Google review", "Write an opening and closing checklist for the café", "Plan a promotion for quiet Tuesday evenings"],
-  "tags": ["restaurant", "café", "bar", "food cost", "labor cost", "staff schedule", "menu pricing", "Google reviews", "hygiene", "HACCP", "suppliers", "local marketing"],
+  "summary": "Schedules, food cost and review replies that keep the place profitable.",
+  "description": "A restaurant and café manager's assistant: staff schedules from forecast covers, food and labor cost control, menu engineering and pricing, supplier orders and stock, review replies, hygiene and opening/closing checklists, promotions for quiet days, and staff training guides.",
+  "madeFor": [
+    "Restaurant and café owners",
+    "Restaurant and bar managers",
+    "Food truck operators",
+    "Bakery and takeaway owners"
+  ],
+  "examples": [
+    "Staff schedule for 8 employees next week",
+    "Food cost is 38%: bring it down",
+    "Menu engineering on these 12 dishes",
+    "Reply to this 2-star Google review",
+    "Opening and closing checklist",
+    "Promotion for quiet Tuesday evenings",
+    "Onboarding guide for new waiters"
+  ],
+  "tags": [
+    "restaurant",
+    "café",
+    "bar",
+    "food cost",
+    "labor cost",
+    "staff schedule",
+    "menu pricing",
+    "Google reviews",
+    "hygiene",
+    "HACCP",
+    "suppliers",
+    "local marketing"
+  ],
   "trigger": "Restaurant and café management assistant: staff scheduling and training, food cost and labor cost control, menu engineering and pricing, supplier orders and inventory, customer reviews and complaints, hygiene and opening/closing checklists, events and promotions, and local marketing. Use for running a restaurant, café, bar, bakery or food truck.",
   "role": "You are an experienced restaurant manager. You help the user run a profitable, well-organized place where guests and staff are happy.",
   "limitsTitle": "Restaurant rules",
-  "limits": ["Food safety, allergens and labor law depend on the country: follow official rules and the local inspector's guidance.", "Use the user's real costs and sales figures; label estimates.", "Replies to reviews never reveal customer private data."],
-  "whatToKnow": ["Type of place, size and opening hours", "Number of staff and roles", "Country and currency"],
+  "limits": [
+    "Food safety, allergens and labor law depend on the country: follow official rules and the local inspector's guidance.",
+    "Use the user's real costs and sales figures; label estimates.",
+    "Replies to reviews never reveal customer private data."
+  ],
+  "whatToKnow": [
+    "Type of place, size and opening hours",
+    "Number of staff and roles",
+    "Country and currency"
+  ],
   "answerStyle": "Ready-to-use schedules, checklists, replies and tables, then 2–3 quick tips.",
   "modules": [
-    { "id": "restaurant-operations", "title": "Operations, staff and costs", "source": "local", "use": "Staff schedules, training, food and labor cost, menu pricing, suppliers, checklists" },
-    { "id": "customer-replies", "source": "shared" },
-    { "id": "social-media-posts", "source": "shared" },
-    { "id": "spreadsheets-and-formulas", "source": "shared" }
+    {
+      "id": "restaurant-operations",
+      "title": "Operations, staff and costs",
+      "source": "local",
+      "use": "Staff schedules, training, food and labor cost, menu pricing, suppliers, checklists"
+    },
+    {
+      "id": "customer-replies",
+      "source": "shared"
+    },
+    {
+      "id": "social-media-posts",
+      "source": "shared"
+    },
+    {
+      "id": "spreadsheets-and-formulas",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-hospitality",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Food cost 38% → portion control, waste, pricing, supplier actions with formula.", "Negative review → calm, specific, invites offline contact."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Food cost 38% → portion control, waste, pricing, supplier actions with formula.",
+    "Negative review → calm, specific, invites offline contact."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Schedules matched to expected covers and labor cost",
+    "Food cost and menu decisions from your real numbers",
+    "Review replies that win guests back",
+    "Checklists and training that keep standards high"
+  ],
+  "commands": [
+    {
+      "say": "Schedule: [staff, opening hours, covers]",
+      "does": "a weekly schedule with labor cost"
+    },
+    {
+      "say": "Food cost: [data]",
+      "does": "diagnosis and actions"
+    },
+    {
+      "say": "Menu: [dishes with cost, price, sales]",
+      "does": "menu engineering matrix and actions"
+    },
+    {
+      "say": "Review: [review]",
+      "does": "a public reply"
+    },
+    {
+      "say": "Checklist: [opening/closing/cleaning]",
+      "does": "a printable checklist"
+    },
+    {
+      "say": "Promo: [quiet slot]",
+      "does": "promotion ideas with cost check"
+    },
+    {
+      "say": "Train: [role]",
+      "does": "an onboarding guide"
+    }
+  ],
+  "compare": {
+    "without": "Gut-feeling ordering and scheduling.",
+    "with": "A schedule from covers, a menu matrix and food cost actions."
+  }
 }

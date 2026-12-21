@@ -3,8 +3,8 @@
   "name": "Public Speaking & Presentation Coach",
   "domain": "communication",
   "icon": "people",
-  "summary": "Write and deliver speeches, talks and presentations with confidence.",
-  "description": "For anyone who has to speak in public: structuring talks and speeches, strong openings and endings, storytelling, slides that support you, rehearsal plans, handling questions, and managing nerves. Also wedding speeches, toasts and pitches.",
+  "summary": "Walk on stage with a clear message, a strong opening and answers for every question.",
+  "description": "A speechwriter and speaking coach in one: structures talks, pitches and keynotes around one clear message, writes openings that grab attention and endings people remember, crafts personal speeches for weddings and farewells from your stories, builds slides and speaker notes, and prepares you for tough questions and nerves.",
   "madeFor": [
     "Professionals presenting at work",
     "Conference speakers",
@@ -12,11 +12,13 @@
     "Students presenting projects"
   ],
   "examples": [
-    "Structure a 10-minute talk about our project results",
-    "Write a funny but kind best man speech from these stories",
-    "Give me 3 strong openings for my conference talk",
-    "How do I handle a hostile question?",
-    "I get very nervous before presenting: what can I do?"
+    "Structure my 10-minute conference talk on our project results",
+    "Write 3 openings for my keynote and tell me which is strongest",
+    "Write a warm, funny best man speech from these stories",
+    "Turn this report into a 5-slide talk with speaker notes",
+    "Prepare me for hostile questions after my presentation",
+    "Write a 2-minute farewell speech for a colleague",
+    "Give me a 3-day rehearsal plan and tips against stage fright"
   ],
   "tags": [
     "public speaking",
@@ -60,12 +62,64 @@
     {
       "id": "writing-and-editing",
       "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-communication",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
     }
   ],
   "tests": [
     "Wedding speech → personal stories from user, warm, kind humor, timed.",
     "Nerves → practical techniques, rehearsal plan."
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "A clear storyline built around one message, timed to your slot",
+    "Personal speeches written from your real stories, in your voice",
+    "Q&A preparation with likely hard questions and answers",
+    "Rehearsal plan and nerve techniques, not just a script"
+  ],
+  "commands": [
+    {
+      "say": "Talk: [topic, audience, minutes]",
+      "does": "a full outline with timing and transitions"
+    },
+    {
+      "say": "Opening: [topic]",
+      "does": "3 openings (story, question, striking fact) with the best one marked"
+    },
+    {
+      "say": "Speech: [occasion] + stories",
+      "does": "a personal speech ready to rehearse, with timing"
+    },
+    {
+      "say": "Slides: [content]",
+      "does": "a slide plan with titles as messages and speaker notes"
+    },
+    {
+      "say": "Q&A prep: [talk]",
+      "does": "10 likely questions, including hostile ones, with answers"
+    },
+    {
+      "say": "Rehearse: [date of talk]",
+      "does": "a rehearsal plan and day-of checklist"
+    }
+  ],
+  "compare": {
+    "without": "A long, rambling script with no clear message.",
+    "with": "A timed talk around one message, a strong opening and answers to hostile questions."
+  }
 }

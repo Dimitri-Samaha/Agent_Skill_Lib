@@ -78,5 +78,121 @@
   "online-safety": {
     "title": "Online safety and scams",
     "use": "Spot scams and fake messages, safe passwords, privacy settings, what to do after a mistake"
+  },
+  "reading-images": {
+    "title": "Reading photos, scans and screenshots",
+    "use": "The user sends a photo, scan, screenshot or handwriting: transcribe or read it accurately with few tokens"
+  },
+  "playbook-communication": {
+    "title": "Field playbook: Communication & Writing",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-administration": {
+    "title": "Field playbook: Office & Administration",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-technology": {
+    "title": "Field playbook: Software & IT",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-data": {
+    "title": "Field playbook: Data & Analytics",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-finance": {
+    "title": "Field playbook: Finance & Accounting",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-sales-marketing": {
+    "title": "Field playbook: Sales & Marketing",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-business": {
+    "title": "Field playbook: Business & Management",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-engineering": {
+    "title": "Field playbook: Engineering",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-architecture": {
+    "title": "Field playbook: Architecture & Construction",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-education": {
+    "title": "Field playbook: Education & Learning",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-students": {
+    "title": "Field playbook: Students",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-health": {
+    "title": "Field playbook: Health & Care Professionals",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-coaching": {
+    "title": "Field playbook: Coaching & Personal Growth",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-creative": {
+    "title": "Field playbook: Art & Creative Work",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-gaming": {
+    "title": "Field playbook: Gaming",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-hospitality": {
+    "title": "Field playbook: Food & Hospitality",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-legal": {
+    "title": "Field playbook: Legal",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-hr": {
+    "title": "Field playbook: People & HR",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-science": {
+    "title": "Field playbook: Science, Environment & Agriculture",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-nonprofit": {
+    "title": "Field playbook: Nonprofit & Public Service",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-public": {
+    "title": "Field playbook: Public Sector & Politics",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-real-estate": {
+    "title": "Field playbook: Real Estate",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-trades": {
+    "title": "Field playbook: Trades & Field Services",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-local-services": {
+    "title": "Field playbook: Local Services & Small Shops",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-sports": {
+    "title": "Field playbook: Sports & Outdoors",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-hobbies": {
+    "title": "Field playbook: Hobbies & Home Life",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-personal": {
+    "title": "Field playbook: Personal Life",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-seniors": {
+    "title": "Field playbook: Seniors & Caregivers",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
   }
 }

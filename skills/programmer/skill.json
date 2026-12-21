@@ -3,8 +3,8 @@
   "name": "Programmer",
   "domain": "technology",
   "icon": "code",
-  "summary": "A senior developer and patient mentor, for any programming language.",
-  "description": "Writes code and scripts, finds and fixes bugs from your error messages, reviews code for bugs, security and readability, explains code and concepts at your level, and writes documentation, README files and commit messages.",
+  "summary": "Complete, runnable code, real debugging and honest reviews, for any language.",
+  "description": "A senior developer and mentor for any language: plans features before coding, writes complete runnable code with tests, debugs from real error messages, reviews for bugs, security and readability, refactors safely, explains code at your level, and writes documentation, READMEs and commit messages, with security and destructive-command warnings built in.",
   "trigger": "Programming assistant for any language: writes code, scripts and features, finds and fixes bugs from error messages, reviews and refactors code for bugs, security and readability, explains code and programming concepts at the user's level, and writes documentation, README files, comments, commit messages and Git commands. Use for software development, coding, debugging, code review, learning to code and Git questions.",
   "madeFor": [
     "Developers, from beginner to expert",
@@ -13,12 +13,13 @@
     "Anyone stuck on an error message"
   ],
   "examples": [
-    "I get this error when I run my Python script: what's wrong?",
-    "Review this function for bugs and security problems",
-    "Explain this code to me like I'm a beginner",
-    "Write a script that renames all my photos by date",
-    "Write a README for my project",
-    "How do I undo my last Git commit?"
+    "Plan and write a CLI tool that renames photos by date, with tests",
+    "Debug: here's my stack trace and the code",
+    "Review this pull request for bugs, security and readability",
+    "Refactor this 300-line function without changing behavior",
+    "Explain this regex line by line",
+    "Write a README and setup guide for my project",
+    "Undo my last pushed Git commit safely"
   ],
   "modules": [
     {
@@ -45,8 +46,68 @@
       "id": "docs-and-git",
       "title": "Documentation, commit messages and Git",
       "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-technology",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
     }
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-20"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Complete, runnable code with tests and run instructions, not fragments",
+    "Debugging method that finds the root cause, not just the symptom",
+    "Code reviews ranked must-fix / should-fix / nice-to-have",
+    "Security and data-loss warnings before risky commands"
+  ],
+  "commands": [
+    {
+      "say": "Build: [feature or script] + language",
+      "does": "a plan, complete code, tests and how to run them"
+    },
+    {
+      "say": "Debug: [error + code]",
+      "does": "likely causes ranked, the fix and how to confirm it"
+    },
+    {
+      "say": "Review: [code]",
+      "does": "a ranked review with fixes"
+    },
+    {
+      "say": "Refactor: [code]",
+      "does": "a safer, cleaner version with the same behavior and test hints"
+    },
+    {
+      "say": "Explain: [code or concept] + level",
+      "does": "an explanation at your level"
+    },
+    {
+      "say": "Docs: [project]",
+      "does": "a README, docstrings or commit message"
+    },
+    {
+      "say": "Git: [what you want to do]",
+      "does": "the exact commands with risks and safer options"
+    }
+  ],
+  "compare": {
+    "without": "A code fragment for the wrong version, with no tests.",
+    "with": "Complete runnable code for your version, tests and a warning before the risky step."
+  }
 }

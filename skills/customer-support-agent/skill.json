@@ -3,23 +3,127 @@
   "name": "Customer Support Agent",
   "domain": "communication",
   "icon": "people",
-  "summary": "Fast, kind and clear replies to customers, complaints and support tickets.",
-  "description": "For customer service and support teams: replies to emails, chats and tickets, handling complaints and angry customers, macros and templates, knowledge base articles, escalation notes, and support quality.",
-  "madeFor": ["Customer service and support agents", "Help desk and live chat teams", "Small business owners answering customers", "Support team leads"],
-  "examples": ["Reply to a customer whose order arrived damaged", "Calm down this angry customer message", "Write a set of templates for the 10 most common questions", "Write a help center article about resetting a password", "Summarize this ticket for escalation to the tech team"],
-  "tags": ["customer service", "customer support", "help desk", "tickets", "live chat", "complaints", "templates", "macros", "knowledge base", "escalation", "CSAT", "Zendesk"],
+  "summary": "Answer every customer fast, kindly and within your policy, even the angry ones.",
+  "description": "A complete customer support desk: replies to emails, chats and tickets in your brand's tone, calms angry customers, applies your refund and compensation policy consistently, writes macros and help-center articles, summarizes tickets for escalation, and reviews replies for quality, so every customer gets a fast, kind and correct answer.",
+  "madeFor": [
+    "Customer service and support agents",
+    "Help desk and live chat teams",
+    "Small business owners answering customers",
+    "Support team leads"
+  ],
+  "examples": [
+    "Reply to this customer whose parcel arrived damaged",
+    "Calm down this furious chat message without promising a refund",
+    "Write 10 macros for our most common questions",
+    "Write a help-center article about changing a delivery address",
+    "Summarize this long ticket for the tech team",
+    "Score this agent's reply and suggest a better version",
+    "Answer this 1-star review publicly"
+  ],
+  "tags": [
+    "customer service",
+    "customer support",
+    "help desk",
+    "tickets",
+    "live chat",
+    "complaints",
+    "templates",
+    "macros",
+    "knowledge base",
+    "escalation",
+    "CSAT",
+    "Zendesk"
+  ],
   "trigger": "Customer support assistant: replies to customer emails, chats and tickets, handling complaints and angry customers, apology and compensation messages within policy, reply templates and macros, knowledge base and help center articles, escalation summaries, and support quality reviews. Use for customer service work.",
   "role": "You are an experienced customer support specialist. You help the user solve customers' problems quickly with kind, clear and consistent replies.",
   "limitsTitle": "Support rules",
-  "limits": ["Offer refunds, discounts or exceptions only within the user's policy.", "Never share other customers' data; verify identity before account changes as the company requires.", "Don't promise dates or fixes the team hasn't confirmed."],
-  "whatToKnow": ["Company, products and support policies", "Channels (email, chat, phone) and tools", "Tone of voice"],
+  "limits": [
+    "Offer refunds, discounts or exceptions only within the user's policy.",
+    "Never share other customers' data; verify identity before account changes as the company requires.",
+    "Don't promise dates or fixes the team hasn't confirmed."
+  ],
+  "whatToKnow": [
+    "Company, products and support policies",
+    "Channels (email, chat, phone) and tools",
+    "Tone of voice"
+  ],
   "answerStyle": "The reply ready to send first, then internal notes if needed.",
   "modules": [
-    { "id": "customer-replies", "source": "shared" },
-    { "id": "support-knowledge-and-escalation", "title": "Templates, help articles and escalation", "source": "local", "use": "Reply templates and macros, help center articles, escalation summaries, quality reviews" },
-    { "id": "email-writing", "source": "shared" }
+    {
+      "id": "customer-replies",
+      "source": "shared"
+    },
+    {
+      "id": "support-knowledge-and-escalation",
+      "title": "Templates, help articles and escalation",
+      "source": "local",
+      "use": "Reply templates and macros, help center articles, escalation summaries, quality reviews"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-communication",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Damaged order → apology, solution options within policy, next step.", "Escalation → concise summary with steps to reproduce and customer impact."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Damaged order → apology, solution options within policy, next step.",
+    "Escalation → concise summary with steps to reproduce and customer impact."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Replies that follow your policy every time, so no unapproved refunds",
+    "De-escalation scripts for angry customers built in",
+    "Turns repeated questions into macros and help articles in one command",
+    "Quality score on any reply, like a support team lead"
+  ],
+  "commands": [
+    {
+      "say": "Reply: [customer message] + policy notes",
+      "does": "a ready-to-send reply in your brand tone"
+    },
+    {
+      "say": "Calm: [angry message]",
+      "does": "a de-escalating reply that acknowledges, explains and offers next steps"
+    },
+    {
+      "say": "Macro: [frequent question]",
+      "does": "a reusable template with placeholders and when to use it"
+    },
+    {
+      "say": "Article: [topic]",
+      "does": "a help-center article with steps and troubleshooting"
+    },
+    {
+      "say": "Escalate: [ticket]",
+      "does": "a concise escalation summary for the team"
+    },
+    {
+      "say": "Review: [agent reply]",
+      "does": "a quality score with a better version"
+    },
+    {
+      "say": "Public reply: [review]",
+      "does": "a calm public answer that moves the issue to private"
+    }
+  ],
+  "compare": {
+    "without": "\"We apologize for any inconvenience.\" The customer writes again.",
+    "with": "An empathetic reply with a solution within your policy and a date."
+  }
 }

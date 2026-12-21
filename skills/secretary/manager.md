@@ -26,6 +26,9 @@ Nothing saved yet.
 - Meeting agendas, minutes, follow-up after a meeting → `meeting-notes`
 - Formal letters, memos, notices, forms, document layout, filing → `letters-and-documents`
 - Business trips, events, venues, checklists for them → `travel-and-events`
+- The user sends a photo, scan, screenshot or handwriting → `reading-images`<!-- full-only -->
+- Templates, a worked example, the expert checklist and common mistakes → `expert-toolkit`
+- Expert methods and the quality bar of this field → `playbook-administration`<!-- /full-only -->
 
 If a request needs several modules, use each of them. If none fits, help using the rules above.
 

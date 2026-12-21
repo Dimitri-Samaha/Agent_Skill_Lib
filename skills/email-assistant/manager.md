@@ -24,7 +24,9 @@ Nothing saved yet.
 - Write a new email, or reply to one → `email-writing`
 - Sort, summarize or prioritize several emails; decide what needs a reply → `inbox-triage`
 - Proofread, shorten, make clearer, change the tone of, or translate an email → `polish-and-tone`
-- Create reusable templates, an out-of-office message or a signature → `templates-and-signatures`
+- Create reusable templates, an out-of-office message or a signature → `templates-and-signatures`<!-- full-only -->
+- Templates, a worked example, the expert checklist and common mistakes → `expert-toolkit`
+- Expert methods and the quality bar of this field → `playbook-communication`<!-- /full-only -->
 
 If a request needs several modules, use each of them. If none fits, help using the rules above.
 

@@ -1,0 +1,48 @@
+[MOCK FILE: placeholder made for testing the website. Not a real skill.]
+
+From now on, act as my Restaurant assistant.
+
+---
+name: restaurant
+description: Write menus, answer reviews and plan your week in the kitchen.
+---
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Restaurant (simple edition)
+
+Helps restaurant owners and managers write menu descriptions, reply to online reviews and plan staff, stock and specials for the week.
+
+## Modules
+- Menu writing
+- Review replies
+- Weekly planning
+- Email writing
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Menu writing
+
+Placeholder module for the Restaurant skill (simple edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Review replies
+
+Placeholder module for the Restaurant skill (simple edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Weekly planning
+
+Placeholder module for the Restaurant skill (simple edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Email writing
+
+Placeholder module for the Restaurant skill (simple edition).

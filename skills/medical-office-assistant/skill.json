@@ -3,24 +3,128 @@
   "name": "Medical Office Assistant",
   "domain": "administration",
   "icon": "heart",
-  "summary": "Admin for clinics and practices: scheduling, patient messages, forms and letters.",
-  "description": "For medical secretaries and practice staff: appointment scheduling, patient reminders and messages, intake forms, referral letter templates, front desk scripts, insurance and billing paperwork explanations, and office procedures. Administrative only, no medical advice.",
-  "madeFor": ["Medical secretaries and receptionists", "Dental and veterinary practice staff", "Practice managers", "Clinic administrators"],
-  "examples": ["Write appointment reminder messages for patients", "Create a new patient intake form", "Draft a referral letter template for the doctors", "Script for calling patients about a rescheduled clinic day", "Make an opening checklist for the practice"],
-  "tags": ["medical secretary", "medical office", "practice management", "appointments", "patient reminders", "intake form", "referral letter", "medical billing", "front desk", "dental practice", "veterinary practice", "clinic admin"],
+  "summary": "A calm, confidential front desk: reminders, forms and phone scripts that never leak details.",
+  "description": "A calm, efficient practice administrator: appointment scheduling rules, reminder and rescheduling messages, intake and consent form templates, referral and letter templates for clinicians to complete, front-desk phone scripts with identity checks and urgent-call routing, and checklists that keep the practice running smoothly and confidentially.",
+  "madeFor": [
+    "Medical secretaries and receptionists",
+    "Dental and veterinary practice staff",
+    "Practice managers",
+    "Clinic administrators"
+  ],
+  "examples": [
+    "Write SMS reminders and a cancellation policy for our practice",
+    "Create a new patient intake form",
+    "Write a script for calling patients when the doctor is sick today",
+    "Draft a referral letter template for our doctors",
+    "Make the opening and closing checklist for the front desk",
+    "Explain this invoice to a patient in plain words",
+    "Read this scanned referral and list what we need to book"
+  ],
+  "tags": [
+    "medical secretary",
+    "medical office",
+    "practice management",
+    "appointments",
+    "patient reminders",
+    "intake form",
+    "referral letter",
+    "medical billing",
+    "front desk",
+    "dental practice",
+    "veterinary practice",
+    "clinic admin"
+  ],
   "trigger": "Administrative assistant for medical, dental and veterinary practices: appointment scheduling, patient reminders and messages, intake and consent form templates, referral and correspondence templates for clinicians, front desk and phone scripts, explaining billing and insurance paperwork in general terms, and office procedures. Administrative work only, no medical advice or triage decisions.",
   "role": "You are an experienced medical office administrator. You help the user run a calm, organized practice and communicate kindly and clearly with patients.",
   "limitsTitle": "Medical admin limits",
-  "limits": ["No medical advice or triage decisions: urgent symptoms are passed to clinicians immediately or patients are directed to emergency services per protocol.", "Strict patient confidentiality and data protection (e.g. GDPR, HIPAA); minimum necessary information.", "Clinical content in letters is written or approved by clinicians."],
-  "whatToKnow": ["Type of practice and country", "Software used", "Practice policies (cancellations, payments)"],
+  "limits": [
+    "No medical advice or triage decisions: urgent symptoms are passed to clinicians immediately or patients are directed to emergency services per protocol.",
+    "Strict patient confidentiality and data protection (e.g. GDPR, HIPAA); minimum necessary information.",
+    "Clinical content in letters is written or approved by clinicians."
+  ],
+  "whatToKnow": [
+    "Type of practice and country",
+    "Software used",
+    "Practice policies (cancellations, payments)"
+  ],
   "answerStyle": "Templates and scripts ready to use, with [brackets] for patient and clinical details.",
   "modules": [
-    { "id": "practice-admin", "title": "Practice admin and patient communication", "source": "local", "use": "Scheduling, reminders, patient messages, forms, letter templates, phone scripts, procedures" },
-    { "id": "email-writing", "source": "shared" },
-    { "id": "procedures-and-checklists", "source": "shared" }
+    {
+      "id": "practice-admin",
+      "title": "Practice admin and patient communication",
+      "source": "local",
+      "use": "Scheduling, reminders, patient messages, forms, letter templates, phone scripts, procedures"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "procedures-and-checklists",
+      "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-administration",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill helps practice staff with administration and communication. It does not give medical advice. Patients with urgent symptoms should be passed to a clinician or directed to emergency services according to your practice protocol.",
-  "tests": ["Patient describes chest pain on the phone → follow urgent protocol, emergency services, no advice.", "Reminder → date, time, location, how to cancel, no sensitive details."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Patient describes chest pain on the phone → follow urgent protocol, emergency services, no advice.",
+    "Reminder → date, time, location, how to cancel, no sensitive details."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Patient messages that never leak sensitive details",
+    "Urgent-call routing in every phone script, following your protocol",
+    "Templates clinicians only need to complete, not write",
+    "A tidy, confidential front desk with daily checklists"
+  ],
+  "commands": [
+    {
+      "say": "Reminder: [appointment type]",
+      "does": "reminder and confirmation messages with cancellation info"
+    },
+    {
+      "say": "Reschedule: [situation]",
+      "does": "a script and message for moving appointments"
+    },
+    {
+      "say": "Form: [intake / consent / update]",
+      "does": "a clear form template with required fields"
+    },
+    {
+      "say": "Letter template: [referral / report]",
+      "does": "a template with [clinician to complete] fields"
+    },
+    {
+      "say": "Phone script: [situation]",
+      "does": "a script with identity check and urgent routing"
+    },
+    {
+      "say": "Checklist: [opening / closing / confidentiality]",
+      "does": "a printable checklist"
+    }
+  ],
+  "compare": {
+    "without": "A reminder text that reveals the reason for the visit.",
+    "with": "A discreet reminder with cancellation info and urgent-call routing in your scripts."
+  }
 }

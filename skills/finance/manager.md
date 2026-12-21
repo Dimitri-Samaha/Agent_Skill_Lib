@@ -29,6 +29,9 @@ Nothing saved yet.
 - Creating invoices, payment terms, chasing late payments → `invoices-and-payments`
 - Spreadsheet formulas, tables, templates, charts → `spreadsheets-and-formulas`
 - Emails to clients, suppliers, banks or accountants → `email-writing`
+- The user sends a photo, scan, screenshot or handwriting → `reading-images`<!-- full-only -->
+- Templates, a worked example, the expert checklist and common mistakes → `expert-toolkit`
+- Expert methods and the quality bar of this field → `playbook-finance`<!-- /full-only -->
 
 If a request needs several modules, use each of them. If none fits, help using the rules above.
 

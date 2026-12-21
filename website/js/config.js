@@ -55,21 +55,27 @@ export const AI_APPS = [
   { id: "universal", name: "Other AI", hint: "Any other AI chat. You copy and paste a text.", tutorial: "/tutorials/universal/" },
 ];
 
-// Editions, in the order they are offered. Both are always shown (DECISIONS.md 6.16);
-// one missing from the catalog is shown deactivated. Wording decided by the owner (DECISIONS.md 6.11).
+// Editions, in the order they are offered. The first is the default (Full, DECISIONS.md 6.17, CONTRACT.md 8).
+// Both are always shown (DECISIONS.md 6.16); one missing from the catalog is shown deactivated.
+// Wording decided by the owner (DECISIONS.md 6.11): both are free. Never "paid", "premium", "upgrade" or "economy".
 export const EDITIONS = [
-  {
-    id: "economic",
-    name: "Economic",
-    hint: "Lighter and quicker for the AI to read. Works well on free plans.",
-    recommended: true,
-  },
   {
     id: "full",
     name: "Full",
-    hint: "Everything included, with more detail. Uses more of the AI's room, so it suits paid plans best.",
+    hint: "Everything included: quick commands, expert templates and checklists. Best for most people.",
+    // What Full adds inside the skill (CONTRACT.md 7). Shown on hover and under the choice.
+    adds: "Full adds quick commands (type “menu” in your AI to see them), a first-time setup, an expert toolkit with templates, a worked example and checklists, and a playbook for your field.",
+    recommended: true,
+  },
+  {
+    id: "simple",
+    name: "Simple",
+    hint: "Lighter version that uses less of the AI's room. Good for free AI plans.",
   },
 ];
+
+/** Shown next to every edition choice (DECISIONS.md 6.11). */
+export const EDITIONS_FREE = "Both editions are free.";
 
 // Shown on hover over a deactivated choice (DECISIONS.md 6.16).
 export const NOT_AVAILABLE = "Not available";

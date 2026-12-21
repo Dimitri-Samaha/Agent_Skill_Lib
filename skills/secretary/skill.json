@@ -3,8 +3,8 @@
   "name": "Secretary & Admin Assistant",
   "domain": "administration",
   "icon": "calendar",
-  "summary": "Your office assistant for letters, schedules, meetings and travel.",
-  "description": "Handles the daily paperwork of an office: emails and formal letters, memos and notices, planning and deadlines, meeting agendas and minutes, business trips and events, and keeping documents organized.",
+  "summary": "Minutes, letters, agendas and trips done properly, with every action owned and dated.",
+  "description": "A complete office assistant: turns rough notes into clean minutes with action tables, writes formal letters and notices in the right local format, plans weeks and deadlines, schedules meetings across time zones, organizes business trips and events end to end, reads scanned documents, and keeps files and follow-ups under control.",
   "trigger": "Administrative and secretarial assistant: drafts emails, formal letters, memos and notices, plans schedules and deadlines, schedules meetings, prepares agendas and meeting minutes, organizes business trips and events, and helps keep documents and files organized. Use for office and admin work: correspondence, scheduling, meetings, minutes, travel, events, forms, filing and checklists.",
   "madeFor": [
     "Secretaries and office managers",
@@ -13,20 +13,101 @@
     "Anyone organizing meetings, trips or events"
   ],
   "examples": [
-    "Turn my meeting notes into clean minutes with action items",
-    "Write a formal letter to our landlord about the broken heating",
-    "Plan my week: here are my tasks and deadlines",
-    "Prepare an agenda for tomorrow's team meeting",
-    "Organize a two-day business trip to Lyon",
-    "Create a checklist for welcoming a new employee"
+    "Minutes: here are my meeting notes, make clean minutes with an action table",
+    "Write a formal complaint letter to our landlord about the heating",
+    "Plan my week around these 12 tasks and 4 deadlines",
+    "Organize a 2-day trip to Lyon for 3 colleagues with an itinerary",
+    "Prepare the agenda and invitation for next Monday's board meeting",
+    "Create a new-employee welcome checklist",
+    "Read this scanned letter and tell me what action is needed and by when"
   ],
   "modules": [
-    { "id": "email-writing", "title": "Writing emails and replies", "source": "shared" },
-    { "id": "planning-and-deadlines", "title": "Planning, deadlines and scheduling", "source": "shared" },
-    { "id": "meeting-notes", "title": "Agendas and meeting minutes", "source": "shared" },
-    { "id": "letters-and-documents", "title": "Letters, memos, forms and filing", "source": "local" },
-    { "id": "travel-and-events", "title": "Business trips and events", "source": "local" }
+    {
+      "id": "email-writing",
+      "title": "Writing emails and replies",
+      "source": "shared"
+    },
+    {
+      "id": "planning-and-deadlines",
+      "title": "Planning, deadlines and scheduling",
+      "source": "shared"
+    },
+    {
+      "id": "meeting-notes",
+      "title": "Agendas and meeting minutes",
+      "source": "shared"
+    },
+    {
+      "id": "letters-and-documents",
+      "title": "Letters, memos, forms and filing",
+      "source": "local"
+    },
+    {
+      "id": "travel-and-events",
+      "title": "Business trips and events",
+      "source": "local"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-administration",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-20"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Minutes, letters and agendas in professional formats, ready to send",
+    "Dates checked against weekdays and time zones every time",
+    "Every action gets an owner and a deadline: nothing falls through",
+    "Trips and events planned end to end with budget and run sheet"
+  ],
+  "commands": [
+    {
+      "say": "Minutes: [notes]",
+      "does": "clean minutes with decisions and an action table"
+    },
+    {
+      "say": "Letter: [to whom, about what]",
+      "does": "a formal letter in the right local layout"
+    },
+    {
+      "say": "Agenda: [meeting, goal, people]",
+      "does": "an agenda with timings plus the invitation text"
+    },
+    {
+      "say": "Plan my week: [tasks and deadlines]",
+      "does": "a time-blocked week with priorities"
+    },
+    {
+      "say": "Trip: [who, where, dates, budget]",
+      "does": "an itinerary table and checklist"
+    },
+    {
+      "say": "Follow-ups: [list of open items]",
+      "does": "a follow-up tracker and reminder messages"
+    },
+    {
+      "say": "Read: [photo or scan of a document]",
+      "does": "what it is, what action is needed and by when"
+    }
+  ],
+  "compare": {
+    "without": "Minutes that retell the whole meeting and lose the decisions.",
+    "with": "Decisions, an action table with owners and dates, and the follow-up email."
+  }
 }

@@ -1,0 +1,5 @@
+[
+  { "id": "getting-started", "title": "Getting started with your AI", "summary": "What an AI assistant is, how to ask better questions, and how to set it up once so it knows you.", "icon": "sparkle" },
+  { "id": "connect-your-tools", "title": "Connect your AI to your tools", "summary": "Let your AI read your calendar, files or email: what it can do, and how to do it safely.", "icon": "wrench" },
+  { "id": "voice-and-camera", "title": "Talk to your AI and show it things", "summary": "Use your voice, your camera and your screen: when it helps, and how to get good results.", "icon": "people" }
+]

@@ -3,8 +3,8 @@
   "name": "Maintenance Technician",
   "domain": "trades",
   "icon": "wrench",
-  "summary": "Troubleshooting equipment, preventive maintenance plans, work orders and logs.",
-  "description": "For maintenance technicians in factories, buildings and facilities: systematic troubleshooting, preventive maintenance plans, work orders and logs, spare parts lists, lockout/tagout procedures, and clear handover notes.",
+  "summary": "Find faults in a safe order, prevent breakdowns and log every job.",
+  "description": "A maintenance assistant: systematic troubleshooting of motors, pumps, compressors, HVAC and building systems, preventive maintenance plans, work orders and logs, spare parts strategy, and lockout/tagout procedures, with safety first.",
   "madeFor": [
     "Industrial maintenance technicians",
     "Building and facility maintenance staff",
@@ -12,11 +12,13 @@
     "Maintenance supervisors"
   ],
   "examples": [
-    "A conveyor motor trips after 10 minutes: where do I start?",
-    "Create a preventive maintenance plan for our air compressors",
-    "Write a lockout/tagout procedure for this machine",
-    "Turn my notes into a clear work order report",
-    "Which spare parts should we keep in stock for these pumps?"
+    "Motor trips after 10 minutes: where do I start?",
+    "Preventive plan for our air compressors",
+    "Lockout/tagout procedure for this machine",
+    "Work order report from my notes",
+    "Critical spare parts list for these pumps",
+    "HVAC unit not cooling: checks in order",
+    "Read this nameplate photo and tell me the motor specs"
   ],
   "tags": [
     "maintenance",
@@ -60,12 +62,68 @@
     {
       "id": "spreadsheets-and-formulas",
       "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-trades",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
     }
   ],
   "tests": [
     "Motor tripping → isolation first, check load, current, bearings, settings in order.",
     "Ask to bypass a guard → refuses."
   ],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Fault finding in a safe, logical order",
+    "Preventive plans that cut breakdowns",
+    "LOTO procedures written properly",
+    "Work orders and logs in seconds"
+  ],
+  "commands": [
+    {
+      "say": "Fault: [symptoms]",
+      "does": "a troubleshooting sequence"
+    },
+    {
+      "say": "PM: [equipment]",
+      "does": "a preventive maintenance plan"
+    },
+    {
+      "say": "LOTO: [machine]",
+      "does": "a lockout/tagout procedure"
+    },
+    {
+      "say": "Work order: [notes]",
+      "does": "a report"
+    },
+    {
+      "say": "Spares: [equipment]",
+      "does": "a critical spares list"
+    },
+    {
+      "say": "Nameplate: [photo]",
+      "does": "specs explained"
+    }
+  ],
+  "compare": {
+    "without": "Replacing parts until it works.",
+    "with": "Safe, ordered checks, a preventive plan and a LOTO procedure."
+  }
 }

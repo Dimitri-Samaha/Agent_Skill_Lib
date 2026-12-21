@@ -1,7 +1,9 @@
 """Generate website/mock-dist/: a fake dist/ folder that follows CONTRACT.md.
 
-The site now reads the real skills (/dist/). The mock stays as a test fixture: it has a Full edition
-and a notice, so those paths can be tried by setting dataBaseUrl to "/mock-dist/" in js/config.js.
+The site now reads the real skills (/dist/). The mock stays as a test fixture for states the real data
+doesn't have: two skills with only the Simple edition (so Full shows "Not available"), a Full edition
+with two ways of using an AI left out, a notice, and one kit. Try it by setting dataBaseUrl to
+"/mock-dist/" in js/config.js.
 Run from anywhere:  python website/tools/make_mock_dist.py
 It deletes and recreates website/mock-dist/.
 """
@@ -39,7 +41,22 @@ SKILLS = [
             "Draft a message to parents about a missed assignment",
         ],
         "modules": ["Lesson planning", "Grading feedback", "Parent communication", "Email writing"],
-        "editions": ["economic", "full"],
+        "editions": ["full", "simple"],
+        "kit": "education-kit",
+        "compare": {
+            "without": "MOCK: a generic lesson that ignores your students' age and your time.",
+            "with": "MOCK: a ready lesson with timing, activities and an exit ticket.",
+        },
+        "benefits": [
+            "MOCK: lessons fit your students' age and your time, without explaining it each time",
+            "MOCK: shortcuts give a ready lesson plan or quiz in one message",
+            "MOCK: every answer is checked against a teacher's checklist",
+        ],
+        "commands": [
+            {"say": "Lesson plan: [topic], [age], [minutes]", "does": "MOCK: a complete lesson with timing and activities"},
+            {"say": "Quiz: [topic], [number of questions]", "does": "MOCK: a quiz with answers"},
+            {"say": "Feedback: [paste the student's work]", "does": "MOCK: kind, clear feedback with next steps"},
+        ],
     },
     {
         "id": "restaurant",
@@ -59,7 +76,7 @@ SKILLS = [
             "Plan next week's specials using what's left in stock",
         ],
         "modules": ["Menu writing", "Review replies", "Weekly planning", "Email writing"],
-        "editions": ["economic"],
+        "editions": ["simple"],
     },
     {
         "id": "email-writer",
@@ -78,7 +95,7 @@ SKILLS = [
             "Help me say no to this meeting without sounding rude",
         ],
         "modules": ["Writing emails", "Replies", "Changing the tone"],
-        "editions": ["economic"],
+        "editions": ["simple"],
     },
 ]
 
@@ -183,6 +200,51 @@ def build_edition(skill, edition):
     }
 
 
+KIT_RULES = f"""{MOCK_NOTE}
+
+ABOUT ME
+- I teach [subject] to [age] students.
+
+HOW I WANT YOU TO ANSWER
+- Lesson plans with timing. Plain words.
+"""
+
+
+def build_kits():
+    """One mock kit, so the "See starter kit" link and the kit page can be tested."""
+    base = ROOT / "kits" / "education-kit"
+    base.mkdir(parents=True)
+    rules = base / "education-kit-kit-rules.txt"
+    rules.write_text(KIT_RULES, encoding="utf-8")
+    zip_path = base / "education-kit-kit.zip"
+    with zipfile.ZipFile(zip_path, "w") as z:
+        z.writestr("education-kit-kit/rules.txt", KIT_RULES)
+        z.writestr("education-kit-kit/HOW-TO-USE.txt", MOCK_NOTE)
+        z.writestr("education-kit-kit/personalize-prompt.txt", MOCK_NOTE)
+    return [
+        {
+            "id": "education-kit",
+            "name": "Teacher Kit (mock)",
+            "group": "education",
+            "icon": "book",
+            "summary": "MOCK: rules that set your AI up for teaching.",
+            "description": "MOCK: a kit made for testing the website.",
+            "madeFor": ["Teachers"],
+            "changes": ["MOCK: lessons with timing", "MOCK: plain words"],
+            "templates": ["Lesson plan"],
+            "headline": "MOCK: every lesson ready in minutes.",
+            "benefits": ["MOCK: lessons with timing", "MOCK: plain words", "MOCK: personalize in 2 minutes"],
+            "before": "\"MOCK: Here is a lesson about fractions…\"",
+            "after": "\"MOCK: 45-minute lesson for 10-year-olds: warm-up 5 min, …\"",
+            "includes": ["MOCK: ready-to-paste rules", "MOCK: a 2-minute personalization prompt", "MOCK: a short how-to"],
+            "updated": "2026-12-20",
+            "skills": ["teacher"],
+            "download": {"type": "zip", "path": "kits/education-kit/education-kit-kit.zip", "sizeBytes": zip_path.stat().st_size},
+            "rules": {"type": "text", "path": "kits/education-kit/education-kit-kit-rules.txt", "chars": len(KIT_RULES)},
+        }
+    ]
+
+
 def main():
     if ROOT.exists():
         shutil.rmtree(ROOT)
@@ -197,8 +259,11 @@ def main():
     catalog = {
         "schemaVersion": 1,
         "generatedAt": "2026-12-20T12:00:00Z",
+        "lastUpdated": "2026-12-20",
         "domains": DOMAINS,
         "skills": skills_out,
+        "kits": build_kits(),
+        "guides": [],
     }
     (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Mock dist written to {ROOT}")

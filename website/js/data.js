@@ -6,7 +6,7 @@ import { config, AI_APPS, EDITIONS } from "./config.js";
 const SUPPORTED_SCHEMA = 1;
 let catalogPromise = null;
 
-/** Load the catalog once per page. Resolves to { domains, skills, generatedAt }. */
+/** Load the catalog once per page. Resolves to { domains, skills, kits, guides, generatedAt }. */
 export function getCatalog() {
   if (!catalogPromise) {
     catalogPromise = fetch(dataUrl("catalog.json"), { cache: "no-cache" })
@@ -20,8 +20,11 @@ export function getCatalog() {
         }
         return {
           generatedAt: catalog.generatedAt,
+          lastUpdated: catalog.lastUpdated || null,
           domains: catalog.domains || [],
           skills: catalog.skills || [],
+          kits: catalog.kits || [],
+          guides: catalog.guides || [],
         };
       })
       .catch((err) => {
@@ -52,21 +55,68 @@ export async function getSkillsByDomain() {
 
 /** Simple search: every word typed must appear somewhere in the skill's text. */
 export function matchesSearch(skill, domain, query) {
+  return matchesWords(query, [
+    skill.name,
+    skill.summary,
+    skill.description,
+    domain?.name,
+    ...(skill.examples || []),
+    ...(skill.modules || []),
+    ...(skill.madeFor || []),
+    ...(skill.tags || []),
+  ]);
+}
+
+// ---------- Kits (CONTRACT.md 6.1) ----------
+// A kit's "group" is "general" (for everyone) or a domain id (one kit per field).
+
+export async function getKit(id) {
+  const { kits } = await getCatalog();
+  return kits.find((k) => k.id === id) || null;
+}
+
+/** Kits for everyone, then kits for a field (each with its domain), both in catalog order. */
+export async function getKitGroups() {
+  const { kits, domains } = await getCatalog();
+  return {
+    general: kits.filter((k) => k.group === "general"),
+    fields: kits
+      .filter((k) => k.group !== "general")
+      .map((kit) => ({ kit, domain: domains.find((d) => d.id === kit.group) || null })),
+  };
+}
+
+/** The kits of one field (usually one). */
+export async function getKitsForDomain(domainId) {
+  const { kits } = await getCatalog();
+  return kits.filter((k) => k.group === domainId);
+}
+
+/** Same search as for skills, over a kit's own text (CONTRACT.md 6.3). */
+export function matchesKitSearch(kit, domain, query) {
+  return matchesWords(query, [kit.name, kit.headline, kit.summary, kit.description, domain?.name, ...(kit.madeFor || []), ...(kit.changes || [])]);
+}
+
+// ---------- Guides (CONTRACT.md 6.2) ----------
+
+export async function getGuides() {
+  return (await getCatalog()).guides;
+}
+
+/** A guide's entry in the catalog, plus its blocks, loaded from its own file. */
+export async function getGuide(id) {
+  const entry = (await getGuides()).find((g) => g.id === id);
+  if (!entry) return null;
+  const res = await fetch(dataUrl(entry.path), { cache: "no-cache" });
+  if (!res.ok) throw new Error(`Guide request failed (${res.status})`);
+  const file = await res.json();
+  return { ...entry, ...file, blocks: file.blocks || [] };
+}
+
+function matchesWords(query, texts) {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
-  const haystack = normalize(
-    [
-      skill.name,
-      skill.summary,
-      skill.description,
-      domain?.name,
-      ...(skill.examples || []),
-      ...(skill.modules || []),
-      ...(skill.madeFor || []),
-    ]
-      .filter(Boolean)
-      .join(" ")
-  );
+  const haystack = normalize(texts.filter(Boolean).join(" "));
   return words.every((w) => haystack.includes(w));
 }
 
@@ -117,7 +167,7 @@ export function resolveAppChoice(appChoices, { appId, variantId } = {}) {
   return { appId: app.id, variantId: variant.id };
 }
 
-/** The wished-for edition if available, otherwise the first available one (Economic first). */
+/** The wished-for edition if available, otherwise the first available one (Full first). */
 export function resolveEdition(skill, editionId) {
   const choices = getEditionChoices(skill);
   return (choices.find((e) => e.id === editionId && e.available) || choices.find((e) => e.available))?.id || null;

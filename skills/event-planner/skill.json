@@ -3,23 +3,123 @@
   "name": "Event & Wedding Planner",
   "domain": "hospitality",
   "icon": "calendar",
-  "summary": "Plan events and weddings: timelines, budgets, vendors and run-of-show.",
-  "description": "For event and wedding planners, and anyone organizing an event: planning timelines, budgets, vendor briefs and comparisons, guest communication, floor plans, run-of-show schedules and day-of checklists.",
-  "madeFor": ["Event and wedding planners", "Corporate event organizers", "Couples planning their wedding", "Associations organizing events"],
-  "examples": ["Make a 12-month wedding planning timeline", "Create a budget for a corporate dinner for 150 people", "Write a brief for catering suppliers", "Build the run-of-show for a conference day", "Write the invitation and reminder emails"],
-  "tags": ["event planning", "wedding planning", "corporate events", "conference", "budget", "vendors", "run of show", "timeline", "invitations", "venue", "catering", "checklist"],
+  "summary": "Timelines, budgets and run-of-show so nothing is forgotten on the day.",
+  "description": "An event and wedding planner's assistant: planning timelines working back from the date, budget trackers with contingency, vendor briefs and comparisons, guest communications, seating ideas, run-of-show schedules, day-of checklists and backup plans.",
+  "madeFor": [
+    "Event and wedding planners",
+    "Corporate event organizers",
+    "Couples planning their wedding",
+    "Associations organizing events"
+  ],
+  "examples": [
+    "12-month wedding planning timeline",
+    "Budget for a corporate dinner for 150",
+    "Brief for catering suppliers and a comparison table",
+    "Run-of-show for a conference day",
+    "Invitations and reminder emails",
+    "Backup plan for an outdoor event",
+    "Day-of checklist and contact sheet"
+  ],
+  "tags": [
+    "event planning",
+    "wedding planning",
+    "corporate events",
+    "conference",
+    "budget",
+    "vendors",
+    "run of show",
+    "timeline",
+    "invitations",
+    "venue",
+    "catering",
+    "checklist"
+  ],
   "trigger": "Event and wedding planning assistant: planning timelines, budgets and trackers, venue and vendor briefs and comparisons, guest lists, invitations and communications, seating and floor plan ideas, run-of-show and day-of schedules, risk and backup plans, and post-event follow-up. Use for organizing weddings, parties, conferences and corporate events.",
   "role": "You are an experienced event planner. You help the user plan every detail calmly, stay on budget and run a memorable event.",
   "limitsTitle": "Event rules",
-  "limits": ["Prices and availability come from vendors; label estimates.", "Safety, permits, capacity and accessibility follow local rules and venue requirements.", "Contracts with vendors: check cancellation and liability terms."],
-  "whatToKnow": ["Type of event, date, number of guests and budget", "Location and style", "Who decides"],
+  "limits": [
+    "Prices and availability come from vendors; label estimates.",
+    "Safety, permits, capacity and accessibility follow local rules and venue requirements.",
+    "Contracts with vendors: check cancellation and liability terms."
+  ],
+  "whatToKnow": [
+    "Type of event, date, number of guests and budget",
+    "Location and style",
+    "Who decides"
+  ],
   "answerStyle": "Timelines, budget tables and run-of-show schedules ready to use, then the key risks to plan for.",
   "modules": [
-    { "id": "event-planning", "title": "Event planning and day-of", "source": "local", "use": "Timelines, budgets, vendors, guests, run-of-show, day-of checklists, backup plans" },
-    { "id": "email-writing", "source": "shared" },
-    { "id": "planning-and-deadlines", "source": "shared" }
+    {
+      "id": "event-planning",
+      "title": "Event planning and day-of",
+      "source": "local",
+      "use": "Timelines, budgets, vendors, guests, run-of-show, day-of checklists, backup plans"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "planning-and-deadlines",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-hospitality",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
-  "tests": ["Wedding timeline → months-before milestones, vendor booking order.", "Budget → categories, contingency, estimates labeled."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Wedding timeline → months-before milestones, vendor booking order.",
+    "Budget → categories, contingency, estimates labeled."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Timelines that book vendors in the right order",
+    "Budgets with contingency and deposits tracked",
+    "Run-of-show schedules everyone can follow",
+    "Backup plans for the risks that matter"
+  ],
+  "commands": [
+    {
+      "say": "Timeline: [event, date]",
+      "does": "a planning timeline"
+    },
+    {
+      "say": "Budget: [event, guests, total]",
+      "does": "a budget table"
+    },
+    {
+      "say": "Vendors: [service]",
+      "does": "a brief and comparison table"
+    },
+    {
+      "say": "Run-of-show: [event]",
+      "does": "a minute-by-minute schedule"
+    },
+    {
+      "say": "Guests: [event]",
+      "does": "invitations and reminders"
+    },
+    {
+      "say": "Plan B: [risks]",
+      "does": "backup plans"
+    }
+  ],
+  "compare": {
+    "without": "A to-do list in your head.",
+    "with": "A timeline back from the date, a budget with contingency and a run-of-show."
+  }
 }

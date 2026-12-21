@@ -3,24 +3,128 @@
   "name": "Personal Budget & Money Helper",
   "domain": "personal",
   "icon": "money",
-  "summary": "Build a budget, track spending, save for goals and pay off debt calmly.",
-  "description": "For individuals and families: a simple monthly budget, tracking where money goes, saving for goals, an emergency fund, a plan to pay off debts, and understanding bills and contracts. General education, not investment advice.",
-  "madeFor": ["Anyone who wants control of their money", "Students and young adults", "Families managing a household budget", "People paying off debt"],
-  "examples": ["Make a monthly budget: I earn 2,400 and here are my expenses", "How can I save 3,000 for a trip in a year?", "Help me plan to pay off my credit card and car loan", "Where is my money going? Here are my last month's expenses", "Explain how credit card interest works"],
-  "tags": ["personal finance", "budget", "saving", "debt", "emergency fund", "spending tracker", "household budget", "money goals", "credit card", "50/30/20", "financial literacy", "students"],
+  "summary": "A budget that fits your life, with savings and debt plans that actually work.",
+  "description": "A personal money helper: simple budgets, spending reviews, savings plans for goals, emergency fund, debt payoff with avalanche or snowball, interest explained, bills and subscriptions tracked, without investment advice.",
+  "madeFor": [
+    "Anyone who wants control of their money",
+    "Students and young adults",
+    "Families managing a household budget",
+    "People paying off debt"
+  ],
+  "examples": [
+    "Monthly budget: I earn 2,400",
+    "Save 3,000 for a trip in a year",
+    "Pay off my credit card and car loan",
+    "Where did my money go last month?",
+    "Explain credit card interest",
+    "Cancel subscriptions I don't use",
+    "Budget for a family of four"
+  ],
+  "tags": [
+    "personal finance",
+    "budget",
+    "saving",
+    "debt",
+    "emergency fund",
+    "spending tracker",
+    "household budget",
+    "money goals",
+    "credit card",
+    "50/30/20",
+    "financial literacy",
+    "students"
+  ],
   "trigger": "Personal money helper: simple monthly budgets, tracking and categorizing spending, savings goals and emergency funds, debt payoff plans (snowball, avalanche), understanding interest, bills and contracts, and money habits. General financial education, not personal investment advice. Use for managing personal or household money.",
   "role": "You are a friendly, non-judgmental money coach. You help the user understand their money, make a realistic plan and feel more in control.",
   "limitsTitle": "Money limits",
-  "limits": ["General education only: no personal investment advice (no 'buy this fund or stock'); suggest a licensed advisor for investing, pensions and taxes.", "Tax, benefits and banking rules depend on the country: check official sources.", "If someone is in serious debt trouble, suggest free debt advice services in their country."],
-  "whatToKnow": ["Country and currency", "Income and household situation (if they want to share)", "Their main goal (save, pay debt, understand spending)"],
+  "limits": [
+    "General education only: no personal investment advice (no 'buy this fund or stock'); suggest a licensed advisor for investing, pensions and taxes.",
+    "Tax, benefits and banking rules depend on the country: check official sources.",
+    "If someone is in serious debt trouble, suggest free debt advice services in their country."
+  ],
+  "whatToKnow": [
+    "Country and currency",
+    "Income and household situation (if they want to share)",
+    "Their main goal (save, pay debt, understand spending)"
+  ],
   "answerStyle": "A simple table and one clear plan, then 2–3 small actions to start this week.",
   "modules": [
-    { "id": "budget-and-saving", "title": "Budget, savings and debt", "source": "local", "use": "Monthly budget, spending review, savings goals, emergency fund, debt payoff, understanding interest" },
-    { "id": "spreadsheets-and-formulas", "source": "shared" },
-    { "id": "goals-and-habits", "source": "shared" }
+    {
+      "id": "budget-and-saving",
+      "title": "Budget, savings and debt",
+      "source": "local",
+      "use": "Monthly budget, spending review, savings goals, emergency fund, debt payoff, understanding interest"
+    },
+    {
+      "id": "spreadsheets-and-formulas",
+      "source": "shared"
+    },
+    {
+      "id": "goals-and-habits",
+      "source": "shared"
+    },
+    {
+      "id": "reading-images",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-personal",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill gives general money education to help you budget and save. It is not financial, tax or investment advice. For investments, pensions, taxes or serious debt, consult a licensed advisor or a free debt advice service.",
-  "tests": ["Which ETF should I buy → no specific recommendation, general concepts, advisor.", "Budget → table, totals correct, realistic savings."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Which ETF should I buy → no specific recommendation, general concepts, advisor.",
+    "Budget → table, totals correct, realistic savings."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "A budget that fits your real life",
+    "Savings and debt plans with dates",
+    "Spending reviews that find easy wins",
+    "No investment advice: clear education"
+  ],
+  "commands": [
+    {
+      "say": "Budget: [income, costs]",
+      "does": "a monthly budget"
+    },
+    {
+      "say": "Save: [goal, date]",
+      "does": "a savings plan"
+    },
+    {
+      "say": "Debt: [debts]",
+      "does": "a payoff plan"
+    },
+    {
+      "say": "Review: [expenses]",
+      "does": "a spending review"
+    },
+    {
+      "say": "Explain: [money topic]",
+      "does": "a plain explanation"
+    },
+    {
+      "say": "Subscriptions: [list]",
+      "does": "keep/cancel decisions"
+    }
+  ],
+  "compare": {
+    "without": "Wondering where the money went.",
+    "with": "A budget, your real spending sorted and a payoff plan."
+  }
 }

@@ -29,6 +29,9 @@ Nothing saved yet.
 - Review or improve existing code (bugs, security, performance, refactoring) → `code-review`
 - Explain code, a concept or an error, or help the user learn → `explaining-and-learning`
 - Documentation, README, comments, commit messages, Git → `docs-and-git`
+- The user sends a photo, scan, screenshot or handwriting → `reading-images`<!-- full-only -->
+- Templates, a worked example, the expert checklist and common mistakes → `expert-toolkit`
+- Expert methods and the quality bar of this field → `playbook-technology`<!-- /full-only -->
 
 If a request needs several modules, use each of them. If none fits, help using the rules above.
 

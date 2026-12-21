@@ -13,6 +13,7 @@ Only the Python standard library is used.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import shutil
@@ -26,6 +27,8 @@ SKILLS_DIR = ROOT / "skills"
 SHARED_DIR = ROOT / "shared"
 BUILD_DIR = ROOT / "build"
 DIST_DIR = ROOT / "dist"
+KITS_DIR = ROOT / "kits"
+GUIDES_DIR = ROOT / "guides"
 WEBSITE_DIR = ROOT / "website"
 WEBSITE_COPY = WEBSITE_DIR / "dist"  # generated copy of dist/ for the website; never edit by hand
 
@@ -58,7 +61,7 @@ def read(path: Path) -> str:
 
 
 def apply_edition(text: str, edition: str) -> str:
-    """Economic drops the <!-- full-only --> blocks; Full keeps their content."""
+    """Simple drops the <!-- full-only --> blocks; Full keeps their content."""
     if edition == "full":
         return FULL_ONLY_RE.sub(lambda m: m.group(1), text)
     return re.sub(r"\n{3,}", "\n\n", FULL_ONLY_RE.sub("", text))
@@ -106,6 +109,8 @@ def validate(skill_dir: Path, meta: dict, config: dict, domain_ids: set[str]) ->
     for word in lim["reservedNameWords"]:
         if word in sid:
             errors.append(f"{where}: id must not contain '{word}'")
+    if len(meta.get("summary", "")) > 125:
+        errors.append(f"{where}: summary is {len(meta['summary'])} chars, max 125")
     if meta.get("icon") not in lim["icons"]:
         errors.append(f"{where}: 'icon' must be one of: {', '.join(lim['icons'])}")
     if "notice" in meta and not str(meta["notice"]).strip():
@@ -127,8 +132,28 @@ def validate(skill_dir: Path, meta: dict, config: dict, domain_ids: set[str]) ->
         if len(item) > lim["madeForItemMaxChars"]:
             errors.append(f"{where}: 'madeFor' item is too long ({len(item)} chars, max {lim['madeForItemMaxChars']}): {item}")
     modules = meta.get("modules", [])
-    if not lim["minModules"] <= len(modules) <= lim["maxModules"]:
-        errors.append(f"{where}: needs {lim['minModules']}-{lim['maxModules']} modules, has {len(modules)}")
+    eco = [m for m in modules if in_edition(m, "simple")]
+    if not lim["minModules"] <= len(eco) <= lim["maxModules"]:
+        errors.append(f"{where}: needs {lim['minModules']}-{lim['maxModules']} Simple modules, has {len(eco)}")
+    if len(modules) > lim["maxModulesFull"]:
+        errors.append(f"{where}: at most {lim['maxModulesFull']} modules in Full, has {len(modules)}")
+    for m in modules:
+        if not set(m.get("editions", EDITIONS_ALL)) <= set(EDITIONS_ALL) or not m.get("editions", EDITIONS_ALL):
+            errors.append(f"{where}: module '{m.get('id')}' has invalid 'editions'")
+    cmds = meta.get("commands")
+    if cmds is not None:
+        if not lim["commandsMin"] <= len(cmds) <= lim["commandsMax"]:
+            errors.append(f"{where}: needs {lim['commandsMin']}-{lim['commandsMax']} commands, has {len(cmds)}")
+        for c in cmds:
+            if not str(c.get("say", "")).strip() or not str(c.get("does", "")).strip():
+                errors.append(f"{where}: each command needs 'say' and 'does'")
+    bens = meta.get("benefits")
+    if bens is not None:
+        if not lim["benefitsMin"] <= len(bens) <= lim["benefitsMax"]:
+            errors.append(f"{where}: needs {lim['benefitsMin']}-{lim['benefitsMax']} benefits, has {len(bens)}")
+        for b in bens:
+            if len(b) > lim["benefitItemMaxChars"]:
+                errors.append(f"{where}: benefit too long ({len(b)} chars, max {lim['benefitItemMaxChars']}): {b}")
     seen = set()
     for m in modules:
         mid = m.get("id", "")
@@ -151,9 +176,43 @@ def validate(skill_dir: Path, meta: dict, config: dict, domain_ids: set[str]) ->
         for m in modules:
             if not str(m.get("use", "")).strip():
                 errors.append(f"{where}: module '{m.get('id')}' needs a 'use' line for the menu")
+    cmp_ = meta.get("compare")
+    if cmp_ is not None and (not str(cmp_.get("without", "")).strip() or not str(cmp_.get("with", "")).strip()):
+        errors.append(f"{where}: 'compare' needs 'without' and 'with'")
     tags = meta.get("tags", [])
     if not isinstance(tags, list) or len(tags) > lim["tagsMax"]:
         errors.append(f"{where}: 'tags' must be a list of at most {lim['tagsMax']} words")
+
+
+EDITIONS_ALL = ("simple", "full")
+full_missing: list[str] = []
+
+
+def in_edition(module: dict, edition: str) -> bool:
+    return edition in module.get("editions", EDITIONS_ALL)
+
+
+def full_ready(meta: dict) -> bool:
+    """Full edition is built only when the skill has its Full content: commands, benefits and the expert toolkit."""
+    has_toolkit = any(m["id"] == "expert-toolkit" and m.get("editions") == ["full"] for m in meta.get("modules", []))
+    return bool(meta.get("commands")) and bool(meta.get("benefits")) and has_toolkit
+
+
+def full_extras(meta: dict) -> str:
+    lines = ["", "## Quick commands",
+             "The user can start a message with one of these shortcuts to get a complete, expert-format result straight away. "
+             "Ask only for what is really missing, then deliver the full result.", ""]
+    lines += [f"- `{c['say']}` → {c['does']}" for c in meta["commands"]]
+    lines += ["", "## Menu",
+              "If the user writes \"menu\", \"help\" or \"what can you do?\", reply with a one-line welcome, the quick commands above as a short list, "
+              "and 3 example requests. Keep it to one screen.",
+              "", "## First-time setup",
+              "If the user writes \"set up\", or you know nothing about them and the task depends on it, ask the questions under "
+              "\"What to know about the user\" in one short message, then offer to save the answers (see \"Getting to know the user\").",
+              "", "## Expert quality",
+              "For every important or long answer: use the matching template and follow the expert checklist in `expert-toolkit`, apply the field playbook, "
+              "avoid the common mistakes listed there, and fix problems before answering. Don't show the checklist unless asked."]
+    return "\n".join(lines) + "\n"
 
 
 def normalize_modules(meta: dict, shared_index: dict) -> None:
@@ -172,7 +231,12 @@ def generated_manager(meta: dict) -> str:
     lines += [f"- {x}" for x in meta["limits"]]
     lines += ["", "## What to know about the user"] + [f"- {x}" for x in meta["whatToKnow"]]
     lines += ["", "{{PERSONALIZATION}}", "", "## About the user", "Nothing saved yet.", "", "## Modules", "{{MODULES_LOCATION}}"]
-    lines += [f"- {m['use']} → `{m['id']}`" for m in meta["modules"]]
+    for m in meta["modules"]:
+        entry = f"- {m['use']} → `{m['id']}`"
+        if in_edition(m, "simple"):
+            lines.append(entry)
+        else:
+            lines[-1] += f"<!-- full-only -->\n{entry}<!-- /full-only -->"
     lines += ["", "If a request needs several modules, use each of them. If none fits, help using the rules above.",
               "", "## Answer style", meta["answerStyle"].strip()]
     return "\n".join(lines) + "\n"
@@ -216,12 +280,20 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
         return {}
 
     editions_out = {}
+    ready = full_ready(meta)
+    if "full" in config["editions"] and not ready:
+        full_missing.append(sid)
     for edition in config["editions"]:
+        if edition == "full" and not ready:
+            continue
         budget = config["budgets"].get(edition)
         manager_ed = apply_edition(manager_src, edition)
-        mods = {m["id"]: module_doc(m, apply_edition(module_src[m["id"]], edition)) for m in meta["modules"]}
+        if edition == "full":
+            manager_ed += full_extras(meta)
+        ed_modules = [m for m in meta["modules"] if in_edition(m, edition)]
+        mods = {m["id"]: module_doc(m, apply_edition(module_src[m["id"]], edition)) for m in ed_modules}
 
-        example = meta["modules"][0]["id"]
+        example = ed_modules[0]["id"]
         mgr_zip = render_manager(manager_ed, partials, MODULES_LOCATION["zip"].format(example=example))
         mgr_chatgpt = render_manager(manager_ed, partials, MODULES_LOCATION["chatgpt"])
         mgr_universal = render_manager(manager_ed, partials, MODULES_LOCATION["universal"])
@@ -265,7 +337,7 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
         instructions = templates["chatgpt"].format(name=meta["name"], site=config["siteName"])
         if len(instructions) > config["limits"]["chatgptInstructionsMaxChars"]:
             errors.append(f"{sid}: ChatGPT instructions are {len(instructions)} chars, max {config['limits']['chatgptInstructionsMaxChars']}")
-        modules_merged = "\n".join(mods[m["id"]] for m in meta["modules"])
+        modules_merged = "\n".join(mods[m["id"]] for m in ed_modules)
         cg_personal_zip = out / f"{base}-chatgpt-personal.zip"
         write_zip(cg_personal_zip, {"instructions.txt": instructions, "manager.md": mgr_chatgpt, "modules.md": modules_merged})
         cg_instructions = out / f"{base}-chatgpt-personal-instructions.txt"
@@ -277,7 +349,7 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
 
         # 4. Universal: one text to paste into any AI
         universal = templates["universal"].format(name=meta["name"], site=config["siteName"])
-        universal += mgr_universal + "\n---\n\n" + "\n---\n\n".join(mods[m["id"]] for m in meta["modules"])
+        universal += mgr_universal + "\n---\n\n" + "\n---\n\n".join(mods[m["id"]] for m in ed_modules)
         uni_path = out / f"{base}-universal.txt"
         write_text(uni_path, universal)
 
@@ -304,7 +376,8 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
                     }
                 },
                 "universal": {"type": "text", "path": rel(uni_path), "sizeBytes": uni_path.stat().st_size},
-            }
+            },
+            "modules": [m["title"] for m in ed_modules],
         }
         print(f"  {sid} ({edition}): manager ~{tokens(mgr_zip, cpt)} tokens, "
               f"{len(mods)} modules ~{sum(tokens(t, cpt) for t in mods.values())} tokens, "
@@ -319,11 +392,20 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
         "description": meta["description"],
         "madeFor": meta["madeFor"],
         "examples": meta["examples"],
-        "modules": [m["title"] for m in meta["modules"]],
+        # What the website shows describes the strongest edition available (Full when built).
+        "modules": [m["title"] for m in meta["modules"] if ready or in_edition(m, "simple")],
         "version": meta["version"],
         "updated": meta["updated"],
         "editions": editions_out,
     }
+    kit_id = f"{meta['domain']}-kit"
+    if (KITS_DIR / "domains.json").exists() and kit_id in read(KITS_DIR / "domains.json"):
+        entry["kit"] = kit_id  # the starter kit of this skill's field ("See starter kit" link)
+    if meta.get("compare"):  # "without vs with" contrast shown on the skill page
+        entry["compare"] = meta["compare"]
+    if ready:  # Full edition selling points
+        entry["benefits"] = meta["benefits"]
+        entry["commands"] = meta["commands"]
     if meta.get("tags"):  # extra search words (tools, specialities), e.g. "SolidWorks"
         entry["tags"] = meta["tags"]
     if meta.get("notice"):  # shown on the skill page of sensitive skills (e.g. finance)
@@ -374,12 +456,22 @@ def main() -> int:
     if errors:
         return report()
 
+    kits_out = build_kits(config, domain_ids, {s["id"]: s["domain"] for s in skills_out})
+    guides_out = build_guides(config)
+    if errors:
+        return report()
+    print(f"Built {len(kits_out)} kits and {len(guides_out)} guides")
+
     used_domains = {s["domain"] for s in skills_out}
     catalog = {
         "schemaVersion": 1,
         "generatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        # Latest update date of anything on the site: shown only in the footer.
+        "lastUpdated": max([s["updated"] for s in skills_out] + [k["updated"] for k in kits_out]),
         "domains": [d for d in domains if d["id"] in used_domains],
         "skills": skills_out,
+        "kits": kits_out,
+        "guides": guides_out,
     }
     write_text(DIST_DIR / "catalog.json", json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
     print(f"Wrote dist/catalog.json with {len(skills_out)} skills")
@@ -394,6 +486,250 @@ def main() -> int:
         shutil.copytree(DIST_DIR, WEBSITE_COPY)
         print("Copied dist/ to website/dist/")
     return report()
+
+
+RULE_SECTIONS = (
+    ("aboutMe", "ABOUT ME"),
+    ("style", "HOW I WANT YOU TO ANSWER"),
+    ("formats", "FORMATS I USE"),
+    ("always", "ALWAYS"),
+    ("never", "NEVER"),
+    ("askFirst", "ASK ME FIRST ONLY WHEN"),
+)
+
+HOW_TO_USE = """HOW TO USE THIS KIT: {name}
+{line}
+
+What it is: ready-made rules that shape how your AI answers you, so you don't have to repeat them in every chat.
+
+FASTEST WAY: open personalize-prompt.txt, paste it into your AI and answer its questions for 2 minutes. It writes your personal rules for you, then you paste them (step 2).
+
+Or do it by hand:
+1. Open the file rules.txt and replace everything in [square brackets] with your own details.
+2. Paste the text where your AI keeps standing instructions:
+   - in the AI's custom instructions or personalization settings, or
+   - in its memory ("please remember this"), or
+   - in the instructions of a Project (best for one subject or job).
+3. Optional: the files in the templates folder are ready-made formats. Upload them to a Project, or paste one into a chat when you need it.
+4. Start a new chat and test it with a normal request. Adjust the wording until the answers feel right.
+
+Tips
+- Keep only the rules you really want. Fewer, clearer rules work better than a long list.
+- Never put passwords, bank details or other secrets in these rules.
+- Settings menus change from time to time: look for words like custom instructions, personalization, memory or project instructions.
+"""
+
+
+def validate_kit(kit: dict, config: dict, domain_ids: set[str], seen: set[str]) -> None:
+    lim = config["limits"]
+    kid = kit.get("id", "?")
+    where = f"kits/{kid}"
+    if kid in seen:
+        errors.append(f"{where}: duplicate kit id")
+    seen.add(kid)
+    if not NAME_RE.match(kid):
+        errors.append(f"{where}: id must be lowercase-with-hyphens")
+    for field in ("name", "group", "icon", "headline", "summary", "description", "before", "after"):
+        if not str(kit.get(field, "")).strip():
+            errors.append(f"{where}: missing '{field}'")
+    if len(kit.get("headline", "")) > 80:
+        errors.append(f"{where}: headline is {len(kit['headline'])} chars, max 80")
+    if len(kit.get("summary", "")) > 125:
+        errors.append(f"{where}: summary is {len(kit['summary'])} chars, max 125")
+    if not 2 <= len(kit.get("benefits", [])) <= 3:
+        errors.append(f"{where}: 'benefits' needs 2-3 authored items (the build adds 2 more)")
+    for b in kit.get("benefits", []):
+        if len(b) > lim["benefitItemMaxChars"]:
+            errors.append(f"{where}: benefit too long ({len(b)} chars): {b}")
+    if kit.get("group") != "general" and kit.get("group") not in domain_ids:
+        errors.append(f"{where}: group must be 'general' or a domain id")
+    if kit.get("icon") not in lim["icons"]:
+        errors.append(f"{where}: unknown icon '{kit.get('icon')}'")
+    made = kit.get("madeFor", [])
+    if not lim["madeForMin"] <= len(made) <= lim["madeForMax"] or any(len(x) > lim["madeForItemMaxChars"] for x in made):
+        errors.append(f"{where}: 'madeFor' needs {lim['madeForMin']}-{lim['madeForMax']} items of at most {lim['madeForItemMaxChars']} characters")
+    changes = kit.get("changes", [])
+    if not 3 <= len(changes) <= 6:
+        errors.append(f"{where}: 'changes' (what it changes in the answers) needs 3-6 items")
+    rules = kit.get("rules", {})
+    if not rules.get("aboutMe") or sum(1 for k, _ in RULE_SECTIONS if rules.get(k)) < 3:
+        errors.append(f"{where}: rules need 'aboutMe' and at least 2 other sections")
+    text = render_rules(kit)
+    if len(text) > lim["kitRulesMaxChars"]:
+        errors.append(f"{where}: rules text is {len(text)} characters, max {lim['kitRulesMaxChars']} (standing instructions have small limits)")
+    for tpl in kit.get("templates", []):
+        if not NAME_RE.match(tpl.get("id", "")) or not tpl.get("title") or not tpl.get("body"):
+            errors.append(f"{where}: each template needs id, title and body")
+
+
+def render_rules(kit: dict) -> str:
+    rules = kit["rules"]
+    parts = []
+    for key, title in RULE_SECTIONS:
+        items = rules.get(key)
+        if items:
+            parts.append(title + "\n" + "\n".join(f"- {x}" for x in items))
+    return "\n\n".join(parts) + "\n"
+
+
+def personalize_prompt(kit: dict, rules_text: str) -> str:
+    items: list[str] = []
+    for m in re.findall(r"\[([^\]]+)\]", rules_text):
+        m = m.strip()
+        if m and m not in items:
+            items.append(m)
+    points = "\n".join(f"- {x}" for x in items[:12]) or "- who I am, what I do and how I want you to answer"
+    return (f"I want you to write my personal AI rules for: {kit['name']}.\n\n"
+            "Step 1. Interview me, ONE question at a time, in plain language (at most 8 questions). "
+            "Skip anything I already told you. Cover these points:\n"
+            f"{points}\n\n"
+            "Step 2. When you have enough, write my rules in exactly the format below, in my language, "
+            "under 1,500 characters, with my real answers instead of the [brackets]:\n\n"
+            f"{rules_text}\n"
+            "Step 3. Ask me if I want any change, then give me the final text, ready to paste into my AI's custom instructions or memory.\n\n"
+            "Start now with your first question.\n")
+
+
+def build_kits(config: dict, domain_ids: set[str], skill_domains: dict[str, str]) -> list[dict]:
+    kits = []
+    for f in sorted(KITS_DIR.glob("*.json")):
+        kits += json.loads(read(f))
+    seen: set[str] = set()
+    for kit in kits:
+        validate_kit(kit, config, domain_ids, seen)
+    if errors:
+        return []
+    out = []
+    for kit in kits:
+        kid = kit["id"]
+        base = DIST_DIR / "kits" / kid
+        rules_text = render_rules(kit)
+        files = {
+            f"{kid}-kit/HOW-TO-USE.txt": HOW_TO_USE.format(name=kit["name"], line="=" * (len(kit["name"]) + 18)),
+            f"{kid}-kit/rules.txt": rules_text,
+            f"{kid}-kit/personalize-prompt.txt": personalize_prompt(kit, rules_text),
+        }
+        for tpl in kit.get("templates", []):
+            files[f"{kid}-kit/templates/{tpl['id']}.md"] = f"# {tpl['title']}\n\n{tpl['body'].strip()}\n"
+        zip_path = base / f"{kid}-kit.zip"
+        write_zip(zip_path, files)
+        rules_path = base / f"{kid}-kit-rules.txt"
+        write_text(rules_path, rules_text)
+        tpl_titles = [t["title"] for t in kit.get("templates", [])]
+        n_tpl = len(tpl_titles)
+        benefits = list(kit["benefits"]) + [
+            f"Ready-made templates included: {', '.join(tpl_titles)}" if n_tpl else "Ready-to-paste rules you can edit in a minute",
+            "Personalize in 2 minutes: your AI interviews you and writes your own rules",
+        ]
+        includes = [f"Ready-to-paste rules ({len(rules_text)} characters, easy to edit)"]
+        if n_tpl:
+            includes.append(f"{n_tpl} ready-made template{'s' if n_tpl > 1 else ''}: " + ", ".join(tpl_titles))
+        includes += ["A 2-minute personalization prompt: your AI interviews you and writes your rules", "A short how-to"]
+        out.append({
+            "id": kid,
+            "name": kit["name"],
+            "group": kit["group"],
+            "icon": kit["icon"],
+            "headline": kit["headline"],
+            "summary": kit["summary"],
+            "description": kit["description"],
+            "madeFor": kit["madeFor"],
+            "changes": kit["changes"],
+            "benefits": benefits,
+            "before": kit["before"],
+            "after": kit["after"],
+            "includes": includes,
+            "updated": kit.get("updated", "2026-12-21"),
+            "skills": [sid for sid, dom in skill_domains.items() if dom == kit["group"]] if kit["group"] != "general" else [],
+            "templates": tpl_titles,
+            "download": zip_entry(zip_path),
+            "rules": {"type": "text", "path": rel(rules_path), "chars": len(rules_text)},
+        })
+    return out
+
+
+def inline_html(text: str) -> str:
+    s = html.escape(text, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    return re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+
+
+def plain(text: str) -> str:
+    return re.sub(r"`(.+?)`", r"\1", re.sub(r"\*\*(.+?)\*\*", r"\1", text))
+
+
+def guide_blocks(md: str) -> list[dict]:
+    """Small markdown subset -> flat blocks: h2, h3, p, ul, ol, tip. Inline: **bold** and `code`."""
+    blocks: list[dict] = []
+    para: list[str] = []
+    items: list[str] = []
+    kind = ""
+
+    def flush() -> None:
+        nonlocal para, items, kind
+        if para:
+            text = " ".join(para)
+            blocks.append({"type": "p", "text": plain(text), "html": inline_html(text)})
+        if items:
+            blocks.append({"type": kind, "items": [plain(i) for i in items], "itemsHtml": [inline_html(i) for i in items]})
+        para, items, kind = [], [], ""
+
+    for raw in md.split("\n"):
+        line = raw.rstrip()
+        if not line.strip():
+            flush()
+        elif line.startswith("## ") or line.startswith("### "):
+            flush()
+            level = "h2" if line.startswith("## ") else "h3"
+            text = line.split(" ", 1)[1]
+            blocks.append({"type": level, "text": plain(text), "html": inline_html(text)})
+        elif line.startswith("> "):
+            flush()
+            text = line[2:]
+            blocks.append({"type": "tip", "text": plain(text), "html": inline_html(text)})
+        elif re.match(r"^- ", line):
+            if kind != "ul":
+                flush(); kind = "ul"
+            items.append(line[2:])
+        elif re.match(r"^\d+\. ", line):
+            if kind != "ol":
+                flush(); kind = "ol"
+            items.append(re.sub(r"^\d+\. ", "", line))
+        else:
+            if kind:
+                flush()
+            para.append(line.strip())
+    flush()
+    return blocks
+
+
+def build_guides(config: dict) -> list[dict]:
+    meta_file = GUIDES_DIR / "guides.json"
+    if not meta_file.exists():
+        return []
+    metas = json.loads(read(meta_file))
+    out = []
+    for g in metas:
+        gid = g.get("id", "?")
+        md_file = GUIDES_DIR / f"{gid}.md"
+        if not md_file.exists():
+            errors.append(f"guides/{gid}.md is missing")
+            continue
+        if g.get("icon") not in config["limits"]["icons"]:
+            errors.append(f"guides/{gid}: unknown icon '{g.get('icon')}'")
+        for field in ("title", "summary"):
+            if not str(g.get(field, "")).strip():
+                errors.append(f"guides/{gid}: missing '{field}'")
+        blocks = guide_blocks(read(md_file))
+        if not any(b["type"] == "h2" for b in blocks):
+            errors.append(f"guides/{gid}.md: needs at least one '## ' section")
+        words = sum(len((b.get("text") or " ".join(b.get("items", []))).split()) for b in blocks)
+        path = DIST_DIR / "guides" / f"{gid}.json"
+        write_text(path, json.dumps({"id": gid, "title": g["title"], "summary": g["summary"], "blocks": blocks}, indent=2, ensure_ascii=False) + "\n")
+        out.append({"id": gid, "title": g["title"], "summary": g["summary"], "icon": g["icon"],
+                    "readingMinutes": max(1, round(words / 200)), "path": rel(path)})
+        print(f"  guide {gid}: {words} words")
+    return out
 
 
 def catalog_overview(catalog: dict) -> str:
@@ -422,10 +758,25 @@ def catalog_overview(catalog: dict) -> str:
         for s in (s for s in skills if s["domain"] == d["id"]):
             name = f"**{cell(s['name'])}**{' ⚠️' if s.get('notice') else ''}<br>`{s['id']}`"
             lines.append(f"| {name} | {cell(s['summary'])} | {cell(', '.join(s['madeFor']))} | {cell(', '.join(s['modules']))} |")
+    kits = catalog.get("kits", [])
+    if kits:
+        lines += ["", "## Starter kits", "", "Rules and templates to keep in the AI's memory or a Project.", "",
+                  "| Kit | Group | What it changes |", "|---|---|---|"]
+        names = {d["id"]: d["name"] for d in catalog["domains"]}
+        for k in kits:
+            group = "General (everyone)" if k["group"] == "general" else names.get(k["group"], k["group"])
+            lines.append(f"| **{cell(k['name'])}**<br>`{k['id']}` | {cell(group)} | {cell('; '.join(k['changes']))} |")
+    guides = catalog.get("guides", [])
+    if guides:
+        lines += ["", "## Guides (read-only pages)", "", "| Guide | Summary | Reading time |", "|---|---|---|"]
+        for g in guides:
+            lines.append(f"| **{cell(g['title'])}**<br>`{g['id']}` | {cell(g['summary'])} | {g['readingMinutes']} min |")
     return "\n".join(lines) + "\n"
 
 
 def report() -> int:
+    if full_missing:
+        print(f"FULL EDITION NOT YET WRITTEN for {len(full_missing)} skill(s): {', '.join(full_missing[:12])}{' …' if len(full_missing) > 12 else ''}")
     for w in warnings:
         print(f"WARNING: {w}")
     for e in errors:

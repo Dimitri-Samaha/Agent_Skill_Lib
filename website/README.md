@@ -1,6 +1,6 @@
 # Website
 
-The public website: find a skill, read the install steps, download it for your AI.
+The public website: find a skill, read the install steps, download it for your AI. Also starter kits (rules to paste into your AI) and short guides to read.
 Plain HTML, CSS and JavaScript files. No framework, no build step, no backend (DECISIONS.md 6.8).
 
 ## Run it on this computer
@@ -21,7 +21,13 @@ After changing a .js or .css file, press **Ctrl+Shift+R** in the browser: the lo
 | Site name, data location, contact address, AI apps and their ways of using them, edition wording | `js/config.js` (the only place to change them) |
 | Loading the catalog (the single data module) | `js/data.js` |
 | Header, footer, page titles | `js/layout.js` |
-| Home: pitch, search, skills by domain | `index.html`, `js/home.js` |
+| Home: pitch, search (skills and kits), "Browse by field" links, skills by field, kits for everyone, guides | `index.html`, `js/home.js` |
+| A field's page: its skills, then its starter kit | `domain.html?id=<domain id>`, `js/domain.js` |
+| Kits: browse and search | `kits/index.html`, `js/kits.js` |
+| Kit page | `kits/kit.html?id=<kit id>`, `js/kit.js` |
+| Learn: the list of guides, and one guide | `learn/index.html`, `learn/guide.html?id=<guide id>`, `js/learn.js`, `js/guide.js` |
+| Cards used in every list (skill, kit, guide) | `js/cards.js` |
+| The search box (home and kits) | `js/search.js` |
 | Skill page | `skill.html?id=<skill id>`, `js/skill.js` |
 | "Which AI do you use?" + "How do you use it?" | `js/ai-picker.js`, used by the skill page and the download window |
 | Download window (AI, way of using it, edition; one download, then the guide) | `js/download-dialog.js` |
@@ -34,17 +40,32 @@ After changing a .js or .css file, press **Ctrl+Shift+R** in the browser: the lo
 
 The site reads `/dist/`, which is `website/dist/`: a copy of the build's `dist/`, written by the build itself (CONTRACT.md 4b). Never edit it by hand. Every page gets skills only through `js/data.js`. To move to a backend later, change only `js/data.js`.
 
-`mock-dist/` holds 3 fake skills in the same format, made by `python tools/make_mock_dist.py`. It's kept as a test set because it has things the real skills don't have yet: a Full edition (Teacher), and in that Full edition two ways of using an AI left out on purpose (Gemini CLI, Codex) to see them deactivated. To try it, set `dataBaseUrl: "/mock-dist/"` in `js/config.js`, and set it back to `"/dist/"` afterwards.
+`mock-dist/` holds 3 fake skills in the same format, made by `python tools/make_mock_dist.py`. It's kept as a test set because it has states the real skills don't have: two skills with only the Simple edition (so Full shows "Not available" and Simple is selected), a Full edition (Teacher) with two ways of using an AI left out on purpose (Gemini CLI, Codex), a notice, and one kit for the "See starter kit" link. To try it, set `dataBaseUrl: "/mock-dist/"` in `js/config.js`, and set it back to `"/dist/"` afterwards.
+
+## Kits and guides (CONTRACT.md 6)
+
+- **Kit page, top to bottom (CONTRACT.md 9):** header with the `headline`; top right "Download ↓" and, below it, **See skills** (jumps to the skills listed in `kit.skills`, or the whole catalog for a kit for everyone) → **Your AI alone vs With this kit** (`before` / `after`, quoted) → **Why you need it** (`benefits`) → what changes in your AI's answers (`changes`) → what it is + what's inside (`description`, `includes`) → made for you → **Get it**: first "The fastest way: make it yours in 2 minutes" (download the kit, open `personalize-prompt.txt`, paste it into your AI, which interviews you and writes your rules), then "Or copy the ready-made rules" → **Where to paste it** → **Skills that go with it** (cards from `kit.skills`) → the `notice`, if a kit ever has one, last and calm. No edition, no choice of AI, no date.
+- **Where kits appear:** the Kits page (for everyone first, then one per field), a Kits section on the home page (the kits for everyone; when searching, every matching kit), and each field's page.
+- **Guides** are rendered from `dist/guides/<id>.json`, block by block (`h2`, `h3`, `p`, `ul`, `ol`, `tip`), with the `html` fields the build escaped. An unknown block type shows its plain `text`. Each `h2` gets an anchor from its words, so other pages can link to a part (the kit page links to "Setting it up once…" in Getting started). A `tip` is a calm green note, never a warning. No download button.
+- **Search** covers a skill's name, summary, description, field, examples, modules, made for and `tags`; a kit's name, summary, description, field, made for and changes.
 
 ## Skill page, top to bottom (DECISIONS.md 6.4)
 
-Header (icon, name, summary, a "Download ↓" shortcut) → **Things you can ask** → **What it does** + **What it can help with** → **Made for you** → **Download** + 1–2 sentences on Economic vs Full → **How to add it to your AI**: pick an AI, then the way you use it, and its guide shows on the page, before downloading. The choice there is carried into the download window, and after a download the page shows the guide for what was downloaded. Last, just before the footer: **A short note**, the skill's notice, in a calm tone with no warning colors (DECISIONS 6.20). Any new warning or safety advice goes there too, never at the top.
+Header (icon, name, summary; top right "Download ↓" and, below it, **See starter kit** from `skill.kit`; DECISIONS.md 6.21) → **Your AI alone vs With this skill** (`compare`, a before/after) → **Why use this skill** (`benefits`) → **Things you can ask** → **Shortcuts** (`commands`, "type this → get that", labelled "Included in Full", with the hint to type **menu**) → **What it does** + **What it can help with** → **Made for you** → **Download**: only the button, then 2 bullets (Full, Simple; from `EDITIONS` in `js/config.js`) → **How to add it to your AI**: pick an AI, then the way you use it, and its guide shows on the page, before downloading. The choice there is carried into the download window, and after a download the page shows the guide for what was downloaded. Last, just before the footer: **A short note**, the skill's notice, in a calm tone with no warning colors (DECISIONS 6.20). Any new warning or safety advice goes there too, never at the top.
+
+## Footer date
+
+No version or date on skill or kit pages. The catalog's `lastUpdated` shows once, in the footer under the menu ("Last updated 21 December 2026"), on every page (`js/layout.js`; DECISIONS.md 6.22).
+
+## Editions: Full and Simple, both free (DECISIONS.md 6.11)
+
+The wording is in `js/config.js` (`EDITIONS`, `EDITIONS_FREE`), word for word from the owner. "Both editions are free." shows next to the choice, in the download window only (not on the skill page, DECISIONS.md 6.4). Hovering Full (and a line under the choice) says what Full adds. Never use "paid", "premium", "upgrade" or "economy" for editions.
 
 ## Choices: always complete, never empty (DECISIONS.md 6.16-6.18)
 
 - Every AI, every way of using it (CONTRACT.md 2, variants table) and both editions are always shown.
 - Something missing from the catalog is **deactivated**: dimmed, dashed border, "Not available" on hover (and read out to screen readers).
-- Defaults: Claude, its first way of using it ("Website and apps") and Economic. Picking another AI selects its first way of using it. If a choice isn't available (e.g. after switching edition), the first available one is selected instead.
+- Defaults: Claude, its first way of using it ("Website and apps") and **Full** (marked Recommended; CONTRACT.md 8). Picking another AI selects its first way of using it. If a choice isn't available (e.g. after switching edition), the first available one is selected instead.
 - The rules live in `js/data.js` (`getAppChoices`, `getEditionChoices`, `resolveAppChoice`, `resolveEdition`).
 
 ## Install guides

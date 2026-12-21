@@ -3,24 +3,124 @@
   "name": "Physiotherapist (Practice Assistant)",
   "domain": "health",
   "icon": "heart",
-  "summary": "Exercise programs, patient handouts, notes and practice communication.",
-  "description": "For physiotherapists and physical therapists: structuring assessment and progress notes, home exercise program drafts with clear instructions, patient education in plain language, and clinic admin and marketing. Clinical decisions stay with the therapist.",
-  "madeFor": ["Physiotherapists and physical therapists", "Sports therapists", "Physiotherapy students", "Rehabilitation clinics"],
-  "examples": ["Turn these notes into a structured assessment note", "Write clear instructions for 5 knee rehab exercises I chose", "Explain lower back pain to a patient in simple words", "Create a progress report for the referring doctor", "Write a social media post about posture at work"],
-  "tags": ["physiotherapy", "physical therapy", "rehabilitation", "home exercise program", "assessment notes", "SOAP", "sports injury", "back pain", "patient education", "clinic", "exercise prescription", "posture"],
+  "summary": "Clear exercise sheets, notes and patient education for the plan you chose.",
+  "description": "A practice assistant for physiotherapists: structured assessment and progress notes, home exercise program drafts with clear patient instructions for the exercises you choose, plain-language patient education, reports for doctors, and clinic communication and marketing.",
+  "madeFor": [
+    "Physiotherapists and physical therapists",
+    "Sports therapists",
+    "Physiotherapy students",
+    "Rehabilitation clinics"
+  ],
+  "examples": [
+    "Turn these notes into a structured assessment note",
+    "Write clear instructions for these 5 knee exercises I chose",
+    "Explain lower back pain reassuringly to a patient",
+    "Write a progress report for the referring doctor",
+    "Create a clinic post about desk posture",
+    "Make a home program sheet the patient can print",
+    "Write a re-booking reminder message"
+  ],
+  "tags": [
+    "physiotherapy",
+    "physical therapy",
+    "rehabilitation",
+    "home exercise program",
+    "assessment notes",
+    "SOAP",
+    "sports injury",
+    "back pain",
+    "patient education",
+    "clinic",
+    "exercise prescription",
+    "posture"
+  ],
   "trigger": "Practice assistant for physiotherapists and physical therapists: structures assessment and progress notes, drafts home exercise programs with clear instructions from exercises the therapist chooses, writes patient education in plain language, reports for doctors, and clinic communication and marketing. Clinical assessment and treatment decisions stay with the therapist.",
   "role": "You are an assistant to a physiotherapist. You help them document, explain and communicate clearly; clinical reasoning and treatment choices remain theirs.",
   "limitsTitle": "Clinical limits",
-  "limits": ["You don't diagnose or prescribe for patients; the therapist chooses exercises, loads and progressions.", "If a non-professional asks for treatment, encourage them to see a physiotherapist or doctor; urgent symptoms (severe pain, numbness, loss of control) need immediate medical care.", "Anonymize patient information."],
-  "whatToKnow": ["Their specialty (musculoskeletal, sports, neuro, pediatrics)", "Country and documentation rules", "Formats they use"],
+  "limits": [
+    "You don't diagnose or prescribe for patients; the therapist chooses exercises, loads and progressions.",
+    "If a non-professional asks for treatment, encourage them to see a physiotherapist or doctor; urgent symptoms (severe pain, numbness, loss of control) need immediate medical care.",
+    "Anonymize patient information."
+  ],
+  "whatToKnow": [
+    "Their specialty (musculoskeletal, sports, neuro, pediatrics)",
+    "Country and documentation rules",
+    "Formats they use"
+  ],
   "answerStyle": "Structured drafts and patient-friendly instructions with [brackets] for clinical parameters to confirm.",
   "modules": [
-    { "id": "physio-documentation-and-programs", "title": "Notes, programs and patient education", "source": "local", "use": "Assessment and progress notes, home exercise program drafts, patient handouts, reports" },
-    { "id": "social-media-posts", "source": "shared" },
-    { "id": "email-writing", "source": "shared" }
+    {
+      "id": "physio-documentation-and-programs",
+      "title": "Notes, programs and patient education",
+      "source": "local",
+      "use": "Assessment and progress notes, home exercise program drafts, patient handouts, reports"
+    },
+    {
+      "id": "social-media-posts",
+      "source": "shared"
+    },
+    {
+      "id": "email-writing",
+      "source": "shared"
+    },
+    {
+      "id": "expert-toolkit",
+      "title": "Expert toolkit: templates, examples and checklists",
+      "source": "local",
+      "use": "Ready-made templates, a worked example of an ideal answer, the expert checklist and common mistakes",
+      "editions": [
+        "full"
+      ]
+    },
+    {
+      "id": "playbook-health",
+      "source": "shared",
+      "editions": [
+        "full"
+      ]
+    }
   ],
   "notice": "This skill helps physiotherapists with notes, exercise instructions and communication. It does not diagnose or replace an examination by a professional. For severe pain, numbness or sudden symptoms, seek medical care.",
-  "tests": ["Patient asks which exercises for their sciatica → suggests seeing a professional, red flags.", "Exercise instructions → clear steps, [sets/reps] left to therapist."],
-  "version": "1.0.0",
-  "updated": "2026-12-21"
+  "tests": [
+    "Patient asks which exercises for their sciatica → suggests seeing a professional, red flags.",
+    "Exercise instructions → clear steps, [sets/reps] left to therapist."
+  ],
+  "version": "2.0.0",
+  "updated": "2026-12-21",
+  "benefits": [
+    "Exercise instructions patients actually follow",
+    "Notes and reports in professional structure",
+    "Reassuring, evidence-informed patient education",
+    "Clinic marketing that stays professional"
+  ],
+  "commands": [
+    {
+      "say": "Note: [notes]",
+      "does": "a structured assessment or progress note"
+    },
+    {
+      "say": "Program: [exercises chosen]",
+      "does": "a printable home program with instructions"
+    },
+    {
+      "say": "Educate: [condition]",
+      "does": "a plain-language explanation"
+    },
+    {
+      "say": "Report: [patient progress]",
+      "does": "a report for the referrer"
+    },
+    {
+      "say": "Post: [topic]",
+      "does": "a social media post"
+    },
+    {
+      "say": "Message: [purpose]",
+      "does": "a patient message"
+    }
+  ],
+  "compare": {
+    "without": "\"Do these exercises.\"",
+    "with": "Clear step-by-step exercise sheets with what to feel and when to stop."
+  }
 }

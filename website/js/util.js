@@ -26,9 +26,11 @@ export function formatSize(bytes) {
 }
 
 export function formatDate(isoDate) {
-  const d = new Date(isoDate);
+  // "2026-12-21" alone would be read as UTC midnight and could show the day before: read it as a local date.
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate));
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(isoDate);
   if (Number.isNaN(d.getTime())) return isoDate;
-  return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  return d.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" }); // "21 December 2026"
 }
 
 export function fileName(path) {

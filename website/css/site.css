@@ -125,6 +125,8 @@ code {
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding-block: 2rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
 .footer-inner p { margin: 0.25rem 0 0; }
+.footer-right { display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-updated { margin: 0; }
 .footer-links { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
 
 /* ---------- Buttons ---------- */
@@ -190,7 +192,7 @@ code {
 }
 .card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card:focus-within { border-color: var(--accent); }
-.card h2, .card h4 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.card h2, .card h3, .card h4 { margin: 0 0 0.35rem; font-size: 1.15rem; }
 .card p { margin: 0; color: var(--muted); }
 .card-link { color: var(--text); text-decoration: none; }
 .card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
@@ -218,7 +220,57 @@ code {
 .steps-row strong { display: block; }
 .steps-row span { color: var(--muted); font-size: 0.95rem; }
 
-.skill-card { display: flex; gap: 0.9rem; align-items: flex-start; }
+.skill-card, .icon-card { display: flex; gap: 0.9rem; align-items: flex-start; }
+.card .card-meta { margin-top: 0.4rem; font-size: 0.88rem; font-weight: 600; color: var(--accent); }
+.domain-title a { color: var(--text); text-decoration: none; }
+.domain-title a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Home: browse by field, then the kits and guides bands */
+.field-nav { margin: 1rem 0 0.5rem; }
+.field-nav-title { font-size: 1rem; margin: 0 0 0.6rem; }
+.field-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.field-chips a {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.55rem; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+}
+.field-chips a:hover { border-color: var(--accent); color: var(--accent); }
+.chip-icon { display: inline-grid; place-items: center; color: var(--accent); }
+.chip-count { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.home-band { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.home-band h2 { margin-top: 0; }
+.band-intro { max-width: 46rem; }
+.band-more { margin: 1rem 0 0; font-weight: 600; }
+.kit-group { margin-top: 2rem; }
+.kit-group h2 { margin: 0 0 0.25rem; }
+.kit-group .card-grid { margin-top: 0.75rem; }
+.kit-band { border-top: 1px solid var(--border); padding-top: 2rem; }
+
+/* Kit page */
+.eyebrow { margin: 0 0 0.2rem; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.change-list { display: grid; gap: 0.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0; }
+.change-list li { font-size: 1.05rem; font-weight: 500; margin: 0; }
+.download-section .panel { margin-top: 1rem; }
+.where-list { padding-left: 1.2rem; max-width: 46rem; }
+.where-list li { margin-bottom: 0.6rem; }
+
+/* Guides ("Learn") */
+.guide-page { max-width: 760px; }
+.reading-time { margin-top: -0.5rem; }
+.guide-body { margin-top: 1.5rem; font-size: 1.05rem; }
+.guide-body h2 { margin-top: 2.25rem; scroll-margin-top: 1rem; }
+.guide-body li { margin-bottom: 0.5rem; }
+/* A calm highlighted note, never a warning (DECISIONS.md 6.20). */
+.tip {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  background: var(--accent-soft); border-radius: var(--radius-small);
+  padding: 0.9rem 1.1rem; margin: 0 0 1.25rem;
+}
+.tip p { margin: 0; }
+.tip-icon { color: var(--accent); flex: none; margin-top: 0.15rem; }
+.more-guides { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.more-guides h2 { margin-top: 0; font-size: 1.2rem; }
+.guide-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .card-icon {
   display: inline-grid; place-items: center; flex: none;
   width: 2.5rem; height: 2.5rem; border-radius: 10px;
@@ -232,7 +284,8 @@ code {
 .skill-header-text { flex: 1; }
 .skill-icon { width: 3.5rem; height: 3.5rem; flex: none; margin-top: 0.25rem; border-radius: 14px; }
 .skill-header .lead { margin-bottom: 0; }
-.skill-jump { flex: none; margin-top: 0.4rem; }
+/* Top right of skill and kit pages: "Download ↓", and below it "See starter kit" / "See skills" (DECISIONS.md 6.21) */
+.header-actions { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 0.4rem; }
 
 .skill-section { margin-top: 2.75rem; }
 .skill-section h2 { margin-top: 0; }
@@ -260,6 +313,59 @@ code {
 }
 .ask-grid q { quotes: none; }
 
+/* Why use this skill: the main selling point, right under the header */
+.benefits h2 { margin-bottom: 0.25rem; }
+.benefit-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.benefit-list li {
+  display: flex; gap: 0.65rem; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-small); padding: 0.85rem 1rem; font-weight: 600; line-height: 1.4;
+}
+.benefit-icon { color: var(--accent); flex: none; margin-top: 0.1rem; }
+
+/* Shortcuts (Full): type this → get that */
+.shortcuts h2 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.tag-soft { background: var(--accent-soft); color: var(--accent); }
+.shortcut-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+.shortcut-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-small); padding: 0.65rem 0.9rem;
+}
+.shortcut-say { font-size: 0.92rem; background: var(--surface-2); padding: 0.3rem 0.5rem; justify-self: start; overflow-wrap: anywhere; }
+.shortcut-arrow { color: var(--accent); font-weight: 700; }
+.shortcut-does { color: var(--muted); }
+@media (max-width: 600px) {
+  .shortcut-list li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .shortcut-arrow { display: none; }
+}
+
+/* Without vs with: the plain AI, then the AI with the skill or kit */
+.compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: stretch; }
+.compare-card { border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+.compare-card p { margin: 0; }
+.compare-without { background: var(--surface-2); border: 1px dashed var(--border); color: var(--muted); }
+.compare-with { background: var(--accent-soft); border: 2px solid var(--accent); }
+.compare-label { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.45rem !important; display: flex; align-items: center; gap: 0.35rem; }
+.compare-with .compare-label { color: var(--accent); }
+.compare-text { font-size: 1.08rem; line-height: 1.5; }
+.compare-with .compare-text { font-weight: 600; }
+.compare-text q { quotes: "“" "”"; font-style: italic; }
+.compare-arrow { align-self: center; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+@media (max-width: 600px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-arrow { justify-self: center; transform: rotate(90deg); line-height: 1; }
+}
+
+/* Download section: only the button, then 2 bullets (Full, Simple) */
+.edition-bullets { margin: 1rem 0 0; padding-left: 1.2rem; max-width: 46rem; }
+.edition-bullets li { margin-bottom: 0.35rem; }
+
+/* Kit page: the 2-minute personalization, the fastest way */
+.panel.personalize { border: 2px solid var(--accent); background: var(--accent-soft); }
+.personalize h3 { font-size: 1.3rem; }
+.personalize-steps { padding-left: 1.3rem; margin: 0.5rem 0 0.25rem; }
+.personalize-steps li { margin-bottom: 0.35rem; }
+
 /* 2. What it does + What it can help with */
 .two-col { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
@@ -282,7 +388,6 @@ code {
   padding: 1.25rem 1.5rem; margin: 0 0 0.9rem; box-shadow: var(--shadow);
 }
 .download-box p { margin: 0; }
-.edition-note { max-width: 46rem; margin-bottom: 0.25rem; }
 
 /* 5. Tutorials before downloading */
 .install { border-top: 1px solid var(--border); padding-top: 2.25rem; }
@@ -382,6 +487,9 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: 0.8rem; font-weight: 600; line-height: 1.2; white-space: nowrap;
   padding: 0.3rem 0.6rem; border-radius: 6px; pointer-events: none;
 }
+/* Longer tooltips (e.g. what Full adds) wrap instead of running off the window. */
+.has-long-tooltip:hover::after { white-space: normal; width: min(20rem, 80vw); font-weight: 500; line-height: 1.4; text-align: left; }
+.editions-free { margin: -0.25rem 0 0.6rem; font-weight: 600; color: var(--accent); }
 /* The tooltip must stay readable: undo the card's dimming for it. */
 .is-unavailable:hover { opacity: 0.75; }
 .choice-card {
@@ -494,6 +602,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .dialog-actions-split { flex-direction: column-reverse; align-items: stretch; }
   .actions-right { justify-content: space-between; }
   .skill-header { flex-direction: column; gap: 0.5rem; }
+  .header-actions { flex-direction: row; flex-wrap: wrap; }
   .asks { padding: 1.25rem 1rem; border-radius: var(--radius); }
   .download-section .download-box { text-align: center; }
 }
