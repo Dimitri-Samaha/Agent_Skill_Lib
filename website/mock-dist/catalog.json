@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T12:00:00Z",
+  "domains": [
+    {
+      "id": "education",
+      "name": "Education",
+      "icon": "book"
+    },
+    {
+      "id": "food",
+      "name": "Restaurants & food",
+      "icon": "utensils"
+    },
+    {
+      "id": "communication",
+      "name": "Writing & email",
+      "icon": "mail"
+    }
+  ],
+  "skills": [
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "domain": "education",
+      "icon": "book",
+      "madeFor": [
+        "Primary and secondary teachers",
+        "Tutors and trainers",
+        "Parents who homeschool"
+      ],
+      "summary": "Plan lessons, give feedback on student work and write to parents.",
+      "description": "Helps teachers prepare lessons, write clear and kind feedback on student work, and draft messages to parents. It adapts to the age of your students and the subject you teach.",
+      "examples": [
+        "Plan a 45-minute lesson on fractions for 10-year-olds",
+        "Write feedback for this student essay",
+        "Draft a message to parents about a missed assignment"
+      ],
+      "modules": [
+        "Lesson planning",
+        "Grading feedback",
+        "Parent communication",
+        "Email writing"
+      ],
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "editions": {
+        "economic": {
+          "targets": {
+            "claude": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-claude.zip",
+                  "sizeBytes": 1524
+                },
+                "code": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-claude.zip",
+                  "sizeBytes": 1524
+                }
+              }
+            },
+            "gemini": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-gemini.zip",
+                  "sizeBytes": 1444
+                },
+                "chrome": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-gemini.zip",
+                  "sizeBytes": 1444
+                },
+                "cli": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-claude.zip",
+                  "sizeBytes": 1524
+                }
+              }
+            },
+            "chatgpt": {
+              "variants": {
+                "personal": {
+                  "type": "chatgpt-project",
+                  "path": "skills/teacher/economic/teacher-economic-chatgpt-personal.zip",
+                  "sizeBytes": 980,
+                  "instructions": "skills/teacher/economic/teacher-economic-chatgpt-personal-instructions.txt"
+                },
+                "work": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-chatgpt-work.zip",
+                  "sizeBytes": 1524
+                },
+                "codex": {
+                  "type": "zip",
+                  "path": "skills/teacher/economic/teacher-economic-chatgpt-work.zip",
+                  "sizeBytes": 1524
+                }
+              }
+            },
+            "universal": {
+              "type": "text",
+              "path": "skills/teacher/economic/teacher-economic-universal.txt",
+              "sizeBytes": 1297
+            }
+          }
+        },
+        "full": {
+          "targets": {
+            "claude": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/teacher/full/teacher-full-claude.zip",
+                  "sizeBytes": 1518
+                },
+                "code": {
+                  "type": "zip",
+                  "path": "skills/teacher/full/teacher-full-claude.zip",
+                  "sizeBytes": 1518
+                }
+              }
+            },
+            "gemini": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/teacher/full/teacher-full-gemini.zip",
+                  "sizeBytes": 1438
+                },
+                "chrome": {
+                  "type": "zip",
+                  "path": "skills/teacher/full/teacher-full-gemini.zip",
+                  "sizeBytes": 1438
+                }
+              }
+            },
+            "chatgpt": {
+              "variants": {
+                "personal": {
+                  "type": "chatgpt-project",
+                  "path": "skills/teacher/full/teacher-full-chatgpt-personal.zip",
+                  "sizeBytes": 978,
+                  "instructions": "skills/teacher/full/teacher-full-chatgpt-personal-instructions.txt"
+                },
+                "work": {
+                  "type": "zip",
+                  "path": "skills/teacher/full/teacher-full-chatgpt-work.zip",
+                  "sizeBytes": 1518
+                }
+              }
+            },
+            "universal": {
+              "type": "text",
+              "path": "skills/teacher/full/teacher-full-universal.txt",
+              "sizeBytes": 1277
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "domain": "food",
+      "icon": "utensils",
+      "madeFor": [
+        "Restaurant owners",
+        "Chefs and kitchen managers",
+        "Cafe and bar teams"
+      ],
+      "notice": "MOCK NOTICE: shown on sensitive skills. This one is only here to test the notice box.",
+      "summary": "Write menus, answer reviews and plan your week in the kitchen.",
+      "description": "Helps restaurant owners and managers write menu descriptions, reply to online reviews and plan staff, stock and specials for the week.",
+      "examples": [
+        "Write a short, tasty description for our new mushroom risotto",
+        "Reply politely to this 2-star review about slow service",
+        "Plan next week's specials using what's left in stock"
+      ],
+      "modules": [
+        "Menu writing",
+        "Review replies",
+        "Weekly planning",
+        "Email writing"
+      ],
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "editions": {
+        "economic": {
+          "targets": {
+            "claude": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-claude.zip",
+                  "sizeBytes": 1505
+                },
+                "code": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-claude.zip",
+                  "sizeBytes": 1505
+                }
+              }
+            },
+            "gemini": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-gemini.zip",
+                  "sizeBytes": 1395
+                },
+                "chrome": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-gemini.zip",
+                  "sizeBytes": 1395
+                },
+                "cli": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-claude.zip",
+                  "sizeBytes": 1505
+                }
+              }
+            },
+            "chatgpt": {
+              "variants": {
+                "personal": {
+                  "type": "chatgpt-project",
+                  "path": "skills/restaurant/economic/restaurant-economic-chatgpt-personal.zip",
+                  "sizeBytes": 951,
+                  "instructions": "skills/restaurant/economic/restaurant-economic-chatgpt-personal-instructions.txt"
+                },
+                "work": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-chatgpt-work.zip",
+                  "sizeBytes": 1505
+                },
+                "codex": {
+                  "type": "zip",
+                  "path": "skills/restaurant/economic/restaurant-economic-chatgpt-work.zip",
+                  "sizeBytes": 1505
+                }
+              }
+            },
+            "universal": {
+              "type": "text",
+              "path": "skills/restaurant/economic/restaurant-economic-universal.txt",
+              "sizeBytes": 1255
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "email-writer",
+      "name": "Email Writer",
+      "domain": "communication",
+      "icon": "mail",
+      "madeFor": [
+        "Anyone who writes a lot of emails",
+        "People writing in a second language"
+      ],
+      "summary": "Write clear, polite emails in the right tone, fast.",
+      "description": "Turns a few notes into a ready-to-send email. It can make a message shorter, warmer or more formal, and helps with replies to difficult emails.",
+      "examples": [
+        "Turn these notes into a polite email to my landlord",
+        "Make this email shorter and friendlier",
+        "Help me say no to this meeting without sounding rude"
+      ],
+      "modules": [
+        "Writing emails",
+        "Replies",
+        "Changing the tone"
+      ],
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "editions": {
+        "economic": {
+          "targets": {
+            "claude": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-claude.zip",
+                  "sizeBytes": 1245
+                },
+                "code": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-claude.zip",
+                  "sizeBytes": 1245
+                }
+              }
+            },
+            "gemini": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-gemini.zip",
+                  "sizeBytes": 1141
+                },
+                "chrome": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-gemini.zip",
+                  "sizeBytes": 1141
+                },
+                "cli": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-claude.zip",
+                  "sizeBytes": 1245
+                }
+              }
+            },
+            "chatgpt": {
+              "variants": {
+                "personal": {
+                  "type": "chatgpt-project",
+                  "path": "skills/email-writer/economic/email-writer-economic-chatgpt-personal.zip",
+                  "sizeBytes": 948,
+                  "instructions": "skills/email-writer/economic/email-writer-economic-chatgpt-personal-instructions.txt"
+                },
+                "work": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-chatgpt-work.zip",
+                  "sizeBytes": 1245
+                },
+                "codex": {
+                  "type": "zip",
+                  "path": "skills/email-writer/economic/email-writer-economic-chatgpt-work.zip",
+                  "sizeBytes": 1245
+                }
+              }
+            },
+            "universal": {
+              "type": "text",
+              "path": "skills/email-writer/economic/email-writer-economic-universal.txt",
+              "sizeBytes": 1071
+            }
+          }
+        }
+      }
+    }
+  ]
+}

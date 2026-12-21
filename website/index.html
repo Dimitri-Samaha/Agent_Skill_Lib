@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Skills Lib</title>
+  <meta name="description" content="Free, ready-made skills for Claude, ChatGPT, Gemini and other AIs. No sign-up.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Your AI, ready for your work.</h1>
+        <p class="lead">
+          Pick a skill for your work: email, office tasks, finance, programming and more.
+          Add it to your AI once, and it already knows how to help you.
+          No long instructions to type each time.
+        </p>
+        <ul class="badges" aria-label="Good to know">
+          <li>Free</li>
+          <li>No account or sign-up</li>
+          <li>Works with Claude, ChatGPT, Gemini and other AIs</li>
+        </ul>
+
+        <form class="search" role="search" id="search-form">
+          <label for="search-input" class="search-label">Find a skill</label>
+          <div class="search-row">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search-input" type="search" autocomplete="off" placeholder="Try “invoice”, “meeting” or “email”">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="visually-hidden">Skills</h2>
+      <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+      <div id="skill-groups" class="skill-groups">
+        <p class="muted">Loading skills…</p>
+      </div>
+    </section>
+
+    <section class="container how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <ol class="steps-row">
+        <li><strong>Pick a skill</strong><span>Choose the one for your field.</span></li>
+        <li><strong>Download it for your AI</strong><span>Claude, ChatGPT, Gemini or another AI.</span></li>
+        <li><strong>Add it on a computer</strong><span>We show you each step, with pictures. Then just chat as usual.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

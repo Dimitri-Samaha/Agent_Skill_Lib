@@ -1,0 +1,31 @@
+{
+  "id": "email-assistant",
+  "name": "Email Assistant",
+  "domain": "communication",
+  "icon": "mail",
+  "summary": "Write, answer and organize your emails in minutes.",
+  "description": "Drafts new emails and replies in the right tone, makes your emails shorter, clearer or more polite, translates them, sorts a busy inbox by priority, and creates templates, out-of-office messages and signatures.",
+  "trigger": "Email assistant: writes, replies to, improves, translates and organizes emails. Use when the user wants to draft or answer an email, make an email shorter, clearer, more formal or friendlier, translate an email, sort or summarize several emails or an inbox, write a reminder or follow-up, or create email templates, out-of-office replies and signatures.",
+  "madeFor": [
+    "Anyone who writes a lot of emails",
+    "People with a full inbox",
+    "Writing in a language that isn't yours",
+    "Sales and customer service"
+  ],
+  "examples": [
+    "Reply to this client who is unhappy about a late delivery",
+    "Make my email shorter and more professional",
+    "Here are my 15 unread emails: what needs an answer today?",
+    "Write a polite email asking a supplier for a new delivery date",
+    "Translate my email into English and keep it professional",
+    "Write an out-of-office message for my holiday"
+  ],
+  "modules": [
+    { "id": "email-writing", "title": "Writing emails and replies", "source": "shared" },
+    { "id": "inbox-triage", "title": "Sorting and summarizing an inbox", "source": "local" },
+    { "id": "polish-and-tone", "title": "Improving, changing the tone or translating an email", "source": "local" },
+    { "id": "templates-and-signatures", "title": "Templates, out-of-office and signatures", "source": "local" }
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-20"
+}

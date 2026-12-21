@@ -1,0 +1,142 @@
+[
+  {
+    "id": "communication",
+    "name": "Communication & Writing",
+    "icon": "mail"
+  },
+  {
+    "id": "administration",
+    "name": "Office & Administration",
+    "icon": "briefcase"
+  },
+  {
+    "id": "technology",
+    "name": "Software & IT",
+    "icon": "code"
+  },
+  {
+    "id": "data",
+    "name": "Data & Analytics",
+    "icon": "chart"
+  },
+  {
+    "id": "finance",
+    "name": "Finance & Accounting",
+    "icon": "money"
+  },
+  {
+    "id": "sales-marketing",
+    "name": "Sales & Marketing",
+    "icon": "chart"
+  },
+  {
+    "id": "business",
+    "name": "Business & Management",
+    "icon": "briefcase"
+  },
+  {
+    "id": "engineering",
+    "name": "Engineering",
+    "icon": "wrench"
+  },
+  {
+    "id": "architecture",
+    "name": "Architecture & Construction",
+    "icon": "home"
+  },
+  {
+    "id": "education",
+    "name": "Education & Learning",
+    "icon": "book"
+  },
+  {
+    "id": "students",
+    "name": "Students (all levels and subjects)",
+    "icon": "book"
+  },
+  {
+    "id": "health",
+    "name": "Health & Care Professionals",
+    "icon": "heart"
+  },
+  {
+    "id": "coaching",
+    "name": "Coaching & Personal Growth",
+    "icon": "sparkle"
+  },
+  {
+    "id": "creative",
+    "name": "Art & Creative Work",
+    "icon": "sparkle"
+  },
+  {
+    "id": "gaming",
+    "name": "Gaming",
+    "icon": "sparkle"
+  },
+  {
+    "id": "hospitality",
+    "name": "Food & Hospitality",
+    "icon": "utensils"
+  },
+  {
+    "id": "legal",
+    "name": "Legal",
+    "icon": "briefcase"
+  },
+  {
+    "id": "hr",
+    "name": "People & HR",
+    "icon": "people"
+  },
+  {
+    "id": "science",
+    "name": "Science, Environment & Agriculture",
+    "icon": "leaf"
+  },
+  {
+    "id": "nonprofit",
+    "name": "Nonprofit & Public Service",
+    "icon": "people"
+  },
+  {
+    "id": "public",
+    "name": "Public Sector & Politics",
+    "icon": "people"
+  },
+  {
+    "id": "real-estate",
+    "name": "Real Estate",
+    "icon": "home"
+  },
+  {
+    "id": "trades",
+    "name": "Trades & Field Services",
+    "icon": "wrench"
+  },
+  {
+    "id": "local-services",
+    "name": "Local Services & Small Shops",
+    "icon": "home"
+  },
+  {
+    "id": "sports",
+    "name": "Sports & Outdoors",
+    "icon": "heart"
+  },
+  {
+    "id": "hobbies",
+    "name": "Hobbies & Home Life",
+    "icon": "leaf"
+  },
+  {
+    "id": "personal",
+    "name": "Personal Life",
+    "icon": "home"
+  },
+  {
+    "id": "seniors",
+    "name": "Seniors & Caregivers",
+    "icon": "heart"
+  }
+]

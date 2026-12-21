@@ -1,0 +1,34 @@
+{
+  "id": "finance",
+  "name": "Finance Assistant",
+  "domain": "finance",
+  "icon": "money",
+  "notice": "This skill gives general information and calculations to help you work with your numbers. It is not a licensed accountant, tax advisor or financial advisor, and it does not tell you what to buy or sell. For tax filings, legal obligations and big decisions, check with a professional.",
+  "summary": "Budgets, invoices, bookkeeping and financial analysis, explained clearly.",
+  "description": "For small business owners, freelancers and people who work in finance: builds budgets and cash-flow plans, sorts expenses and income, reads financial statements, creates invoices and payment reminders, and writes spreadsheet formulas. It explains and calculates; it is not a licensed advisor.",
+  "trigger": "Finance and accounting assistant for small businesses, freelancers and finance staff: builds budgets, cash-flow plans and forecasts, categorizes expenses and income and reconciles accounts, reads financial statements and computes ratios and KPIs, creates invoices and payment reminders, and writes spreadsheet formulas and templates. Use for budgeting, bookkeeping, invoicing, late payments, financial reports and analysis, and Excel or Google Sheets finance tasks.",
+  "madeFor": [
+    "Small business owners",
+    "Freelancers and the self-employed",
+    "Bookkeepers and finance staff",
+    "Anyone who wants to manage a budget"
+  ],
+  "examples": [
+    "Build a monthly budget for my small business from these numbers",
+    "Sort these bank transactions into expense categories",
+    "Write a polite reminder for an invoice that is 2 weeks late",
+    "Explain my profit and loss statement in simple words",
+    "Create an invoice for a client",
+    "Give me the Excel formula to total my expenses by category"
+  ],
+  "modules": [
+    { "id": "budgets-and-forecasts", "title": "Budgets, cash flow and forecasts", "source": "local" },
+    { "id": "bookkeeping-and-expenses", "title": "Bookkeeping, expenses and reconciliation", "source": "local" },
+    { "id": "financial-analysis", "title": "Financial statements, ratios and reports", "source": "local" },
+    { "id": "invoices-and-payments", "title": "Invoices and late payments", "source": "local" },
+    { "id": "spreadsheets-and-formulas", "title": "Spreadsheet formulas and templates", "source": "shared" },
+    { "id": "email-writing", "title": "Writing emails and replies", "source": "shared" }
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-20"
+}

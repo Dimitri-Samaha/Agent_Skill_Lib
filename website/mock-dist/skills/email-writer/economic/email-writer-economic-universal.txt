@@ -1,0 +1,40 @@
+[MOCK FILE: placeholder made for testing the website. Not a real skill.]
+
+From now on, act as my Email Writer assistant.
+
+---
+name: email-writer
+description: Write clear, polite emails in the right tone, fast.
+---
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Email Writer (economic edition)
+
+Turns a few notes into a ready-to-send email. It can make a message shorter, warmer or more formal, and helps with replies to difficult emails.
+
+## Modules
+- Writing emails
+- Replies
+- Changing the tone
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Writing emails
+
+Placeholder module for the Email Writer skill (economic edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Replies
+
+Placeholder module for the Email Writer skill (economic edition).
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Changing the tone
+
+Placeholder module for the Email Writer skill (economic edition).

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use a skill with another AI</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-title="Use a skill with another AI">
+  <div id="site-header"></div>
+
+  <main id="main" class="container tutorial-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tutorials/">How to install</a> <span aria-hidden="true">›</span> Other AI</nav>
+    <h1>Use a skill with another AI</h1>
+    <p class="lead">For any AI chat app. You copy one text and paste it into your AI. Nothing to install.</p>
+
+    <!-- Everything inside data-tutorial-steps is also shown on skill pages and in the download window.
+         Use absolute image paths. data-show="page skill dialog" limits text to some of those places. -->
+    <div data-tutorial-steps>
+      <div class="notice notice-computer">
+        <strong>Easiest on a computer.</strong> The text is long, so copying and pasting is simpler with a mouse and keyboard. It also works on a phone.
+      </div>
+
+      <ol class="tutorial-steps">
+        <li>
+          <h3>Copy the text</h3>
+          <p>
+            <span data-show="page">On the skill's page, click <strong>Download</strong> and choose <strong>Other AI</strong>. The text file downloads, and the window shows the text with a <strong>Copy the text</strong> button.</span>
+            <span data-show="skill">Click <strong>Download</strong> above and choose <strong>Other AI</strong>. The text file downloads, and the window shows the text with a <strong>Copy the text</strong> button.</span>
+            <span data-show="dialog">Click <strong>Copy the text</strong> above.</span>
+            You can also open the downloaded text file, select everything and copy.</p>
+        </li>
+        <li>
+          <h3>Best: paste it where your AI keeps instructions</h3>
+          <p>Many AI apps have a place for instructions that apply to every chat. It's often called <strong>custom instructions</strong>, <strong>personalization</strong>, <strong>project instructions</strong> or <strong>system prompt</strong>, usually in the settings. Paste the text there and save. Then every new chat uses the skill.</p>
+        </li>
+        <li>
+          <h3>Otherwise: paste it at the start of a chat</h3>
+          <p>Open a <strong>new chat</strong>, paste the text as your first message and send it. Then ask what you need. Do this again each time you start a new chat.</p>
+          <figure class="shot">
+            <img src="/tutorials/universal/img/03-paste-in-chat.png" alt="A new chat in an AI app with the skill text pasted as the first message." loading="lazy">
+          </figure>
+        </li>
+      </ol>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>The first time, the AI may ask you 2 or 3 short questions about you and your work. You can skip them.</li>
+        <li>If the AI gives you a short <strong>“About me”</strong> text, paste it into your AI's settings (custom instructions or memory), so it remembers your details.</li>
+      </ul>
+
+      <details class="help">
+        <summary>Something not working?</summary>
+        <ul>
+          <li><strong>“The text is too long.”</strong> Attach the text file to the chat instead of pasting it, if your AI lets you add files. Or choose the <strong>Economic</strong> edition, which is shorter.</li>
+          <li><strong>The AI forgets the skill.</strong> In a long chat, an AI can lose track of what was said at the start. Start a new chat and paste the text again.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/tutorial-page.js"></script>
+</body>
+</html>

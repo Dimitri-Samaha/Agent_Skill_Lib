@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a skill to ChatGPT (personal account)</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-title="Add a skill to ChatGPT (personal account)">
+  <div id="site-header"></div>
+
+  <main id="main" class="container tutorial-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tutorials/">How to install</a> <span aria-hidden="true">›</span> ChatGPT, personal account</nav>
+    <h1>Add a skill to ChatGPT</h1>
+    <p class="lead">For personal accounts: Free, Go, Plus and Pro. About 5 minutes. The skill goes into a <strong>Project</strong>: a space in ChatGPT with its own instructions and files.</p>
+
+    <!-- Everything inside data-tutorial-steps is also shown on skill pages and in the download window.
+         Use absolute image paths. data-show="page skill dialog" limits text to some of those places. -->
+    <div data-tutorial-steps>
+      <p class="small muted" data-show="page">Using ChatGPT at work or school (Business, Enterprise or Edu)? Follow the <a href="/tutorials/chatgpt-work/">work account guide</a> instead.</p>
+
+      <div class="notice notice-computer">
+        <strong>Do this on a computer.</strong> It's done on the ChatGPT website, in a web browser.
+      </div>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>A personal ChatGPT account. The free plan works.</li>
+        <li>The skill file you download<span data-show="page"> from the skill's page</span><span data-show="skill"> with the Download button above</span>. It ends in <strong>.zip</strong> and is usually in your <strong>Downloads</strong> folder.</li>
+        <li>On the free plan you can upload only a few files a day (about 3). This uses 2 of them.</li>
+      </ul>
+
+      <ol class="tutorial-steps">
+        <li>
+          <h3>Unzip the file</h3>
+          <p>On <strong>Windows</strong>: right-click the downloaded file, choose <strong>Extract All</strong>, then <strong>Extract</strong>. On a <strong>Mac</strong>: double-click it.</p>
+          <p>You now have a folder with 3 files: <strong>instructions.txt</strong>, <strong>manager.md</strong> and <strong>modules.md</strong>.</p>
+        </li>
+        <li>
+          <h3>Open ChatGPT</h3>
+          <p>Go to <strong>chatgpt.com</strong> in your web browser and sign in.</p>
+        </li>
+        <li>
+          <h3>Create a Project</h3>
+          <p>In the menu on the left, click <strong>New project</strong>. Name it <span data-fill="skill-name-quoted">after the skill (for example “Finance Assistant”)</span> and create it.</p>
+          <figure class="shot">
+            <img src="/tutorials/chatgpt/img/03-new-project.png" alt="ChatGPT's left menu with New project, and the box to name the Project." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Paste the short text into the instructions</h3>
+          <p>In your new Project, open its <strong>instructions</strong> and paste the short text. Then save.</p>
+          <p>Where is the text?
+            <span data-show="page">In the download window on the skill's page, with a <strong>Copy the text</strong> button.</span>
+            <span data-show="skill">After you click Download, the download window shows it with a <strong>Copy the text</strong> button.</span>
+            <span data-show="dialog">In the box above, with a <strong>Copy the text</strong> button.</span>
+            It's also in the file <strong>instructions.txt</strong> from step 1: open it, select everything and copy.</p>
+          <p class="small muted">At the end of the text there's an <strong>About me</strong> part. You can add a few details about yourself there, so ChatGPT knows them in every chat.</p>
+          <figure class="shot">
+            <img src="/tutorials/chatgpt/img/04-instructions.png" alt="The Project instructions box with the short text pasted in." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Add the two files</h3>
+          <p>In the Project, click <strong>Add files</strong> and upload <strong>manager.md</strong> and <strong>modules.md</strong>. You don't need to upload instructions.txt.</p>
+          <figure class="shot">
+            <img src="/tutorials/chatgpt/img/05-add-files.png" alt="The Project's files area showing manager.md and modules.md uploaded." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Chat inside the Project</h3>
+          <p>Start your chats <strong>from inside this Project</strong> and ask what you need. Chats outside the Project don't use the skill.</p>
+        </li>
+      </ol>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>Use <strong>one Project per skill</strong>. If you add another skill later, give it its own Project.</li>
+        <li>The first time, ChatGPT may ask you 2 or 3 short questions about you and your work. You can skip them.</li>
+        <li>To make ChatGPT remember your answers, add them under <strong>About me</strong> in the Project's instructions.</li>
+      </ul>
+
+      <details class="help">
+        <summary>Something not working?</summary>
+        <ul>
+          <li><strong>“You've reached your upload limit.”</strong> Free accounts can upload only a few files a day. Try again tomorrow.</li>
+          <li><strong>You can't find the .md files.</strong> Make sure you unzipped the file (step 1). Look in the new folder next to the .zip.</li>
+          <li><strong>ChatGPT doesn't follow the skill.</strong> Check that you're chatting inside the Project, and that both files and the instructions are saved.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/tutorial-page.js"></script>
+</body>
+</html>

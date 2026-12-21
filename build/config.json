@@ -1,0 +1,29 @@
+{
+  "siteName": "AI Skills Lib",
+  "editions": ["economic"],
+  "skillOrder": ["email-assistant", "secretary", "programmer", "finance"],
+  "charsPerToken": 4,
+  "budgets": {
+    "economic": {
+      "managerTokens": 2000,
+      "moduleTokens": 2000,
+      "loadedTokens": 8000,
+      "modulesLoadedAtOnce": 3
+    }
+  },
+  "limits": {
+    "nameMaxChars": 64,
+    "descriptionMaxChars": 1024,
+    "minModules": 3,
+    "maxModules": 7,
+    "examplesMin": 4,
+    "examplesMax": 8,
+    "madeForMin": 2,
+    "madeForMax": 5,
+    "madeForItemMaxChars": 60,
+    "tagsMax": 12,
+    "chatgptInstructionsMaxChars": 1000,
+    "reservedNameWords": ["claude", "anthropic"],
+    "icons": ["book", "utensils", "mail", "briefcase", "chart", "money", "heart", "code", "calendar", "wrench", "home", "leaf", "people", "sparkle"]
+  }
+}

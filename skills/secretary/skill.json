@@ -1,0 +1,32 @@
+{
+  "id": "secretary",
+  "name": "Secretary & Admin Assistant",
+  "domain": "administration",
+  "icon": "calendar",
+  "summary": "Your office assistant for letters, schedules, meetings and travel.",
+  "description": "Handles the daily paperwork of an office: emails and formal letters, memos and notices, planning and deadlines, meeting agendas and minutes, business trips and events, and keeping documents organized.",
+  "trigger": "Administrative and secretarial assistant: drafts emails, formal letters, memos and notices, plans schedules and deadlines, schedules meetings, prepares agendas and meeting minutes, organizes business trips and events, and helps keep documents and files organized. Use for office and admin work: correspondence, scheduling, meetings, minutes, travel, events, forms, filing and checklists.",
+  "madeFor": [
+    "Secretaries and office managers",
+    "Assistants to a manager or a team",
+    "Small business owners doing their own admin",
+    "Anyone organizing meetings, trips or events"
+  ],
+  "examples": [
+    "Turn my meeting notes into clean minutes with action items",
+    "Write a formal letter to our landlord about the broken heating",
+    "Plan my week: here are my tasks and deadlines",
+    "Prepare an agenda for tomorrow's team meeting",
+    "Organize a two-day business trip to Lyon",
+    "Create a checklist for welcoming a new employee"
+  ],
+  "modules": [
+    { "id": "email-writing", "title": "Writing emails and replies", "source": "shared" },
+    { "id": "planning-and-deadlines", "title": "Planning, deadlines and scheduling", "source": "shared" },
+    { "id": "meeting-notes", "title": "Agendas and meeting minutes", "source": "shared" },
+    { "id": "letters-and-documents", "title": "Letters, memos, forms and filing", "source": "local" },
+    { "id": "travel-and-events", "title": "Business trips and events", "source": "local" }
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-20"
+}

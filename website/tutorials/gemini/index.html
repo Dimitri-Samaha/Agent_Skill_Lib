@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a skill to the Gemini app</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-title="Add a skill to the Gemini app">
+  <div id="site-header"></div>
+
+  <main id="main" class="container tutorial-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tutorials/">How to install</a> <span aria-hidden="true">›</span> Gemini app</nav>
+    <h1>Add a skill to the Gemini app</h1>
+    <p class="lead">About 2 minutes. Works on Gemini's free plan too.</p>
+
+    <!-- Everything inside data-tutorial-steps is also shown on skill pages and in the download window.
+         Use absolute image paths. data-show="page skill dialog" limits text to some of those places. -->
+    <div data-tutorial-steps>
+      <div class="notice notice-computer">
+        <strong>Do this on a computer.</strong> Skills can only be added on the Gemini website, in a web browser.
+      </div>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>A <strong>personal Google account</strong>, and you must be <strong>18 or older</strong>. Work and school Google accounts can't add skills.</li>
+        <li>The skill file you download<span data-show="page"> from the skill's page</span><span data-show="skill"> with the Download button above</span>. It ends in <strong>.zip</strong> and is usually in your <strong>Downloads</strong> folder.</li>
+      </ul>
+
+      <ol class="tutorial-steps">
+        <li>
+          <h3>Keep the file as it is</h3>
+          <p>Don't open or unzip the file. Gemini wants the <strong>.zip</strong> file just as you downloaded it.</p>
+        </li>
+        <li>
+          <h3>Open Gemini</h3>
+          <p>Go to <strong>gemini.google.com</strong> in your web browser and sign in with your personal Google account.</p>
+        </li>
+        <li>
+          <h3>Open Skills</h3>
+          <p>Click <strong>Customize</strong>, then <strong>Skills</strong>.</p>
+          <figure class="shot">
+            <img src="/tutorials/gemini/img/03-customize-skills.png" alt="Gemini's Customize menu with Skills selected." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Upload the skill</h3>
+          <p>Click <strong>Create</strong>, then <strong>Upload</strong>, and pick the <span data-fill="skill-name">skill</span> file you downloaded (the one ending in <strong>.zip</strong>).</p>
+          <figure class="shot">
+            <img src="/tutorials/gemini/img/04-create-upload.png" alt="The Skills page with the Create button open and Upload selected." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Check that it's switched on</h3>
+          <p>The skill now appears in your Skills list. Make sure it's <strong>on</strong>.</p>
+        </li>
+        <li>
+          <h3>Start chatting</h3>
+          <p>Open a new chat and ask what you need. Gemini uses the skill by itself when your request fits. You can also type <strong>/</strong> in the chat and pick the skill from the list.</p>
+          <figure class="shot">
+            <img src="/tutorials/gemini/img/06-slash.png" alt="A Gemini chat where typing / shows the list of skills." loading="lazy">
+          </figure>
+        </li>
+      </ol>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>The first time, Gemini may ask you 2 or 3 short questions about you and your work. You can skip them.</li>
+        <li>If Gemini offers to <strong>save your details into the skill</strong>, say yes: next time it will already know them.</li>
+        <li>To change a skill later: <strong>Skills</strong> page → the skill → <strong>More</strong> → <strong>Edit with Gemini</strong>, then <strong>Save skill</strong>.</li>
+      </ul>
+
+      <details class="help">
+        <summary>Something not working?</summary>
+        <ul>
+          <li><strong>You don't see Skills.</strong> Check that you're signed in with a personal Google account, not a work or school one.</li>
+          <li><strong>The upload fails.</strong> Pick the <strong>.zip</strong> file exactly as you downloaded it. If your computer opened it into a folder (some Macs do this by themselves), download the skill again. Don't zip a folder yourself: it can add hidden files that Gemini refuses.</li>
+          <li><strong>Gemini doesn't seem to use the skill.</strong> Type <strong>/</strong> in the chat and pick the skill by hand.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/tutorial-page.js"></script>
+</body>
+</html>

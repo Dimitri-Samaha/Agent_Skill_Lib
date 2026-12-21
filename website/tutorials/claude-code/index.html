@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a skill to Claude Code</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-title="Add a skill to Claude Code">
+  <div id="site-header"></div>
+
+  <main id="main" class="container tutorial-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tutorials/">How to install</a> <span aria-hidden="true">›</span> Claude Code</nav>
+    <h1>Add a skill to Claude Code</h1>
+    <p class="lead">For Claude Code, in the terminal or a code editor. About 3 minutes. You put the skill's folder in Claude Code's skills folder.</p>
+
+    <!-- Everything inside data-tutorial-steps is also shown on skill pages and in the download window.
+         Use absolute image paths. data-show="page skill dialog" limits text to some of those places.
+         Facts: PLATFORM_COMPARISON.md section 5b (Claude Code). -->
+    <div data-tutorial-steps>
+      <div class="notice">
+        <strong>Already added it on claude.ai?</strong> Then you may have nothing to do: skills turned on in your Claude account also load in Claude Code (version 2.1.273 or later) when you sign in with the same account. Type <code>/skills</code> to check.
+      </div>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>Claude Code installed on your computer.</li>
+        <li>The skill file you download<span data-show="page"> from the skill's page</span><span data-show="skill"> with the Download button above</span>. It ends in <strong>.zip</strong> and is usually in your <strong>Downloads</strong> folder.</li>
+      </ul>
+
+      <ol class="tutorial-steps">
+        <li>
+          <h3>Unzip the file</h3>
+          <p>On <strong>Windows</strong>: right-click the file, choose <strong>Extract All</strong>, then <strong>Extract</strong>. On a <strong>Mac</strong>: double-click it.</p>
+          <p>Inside, you'll find a folder with the skill's short name (<code data-fill="skill-id">for example finance</code>) and a file called <strong>SKILL.md</strong> in it. That folder is the skill.</p>
+        </li>
+        <li>
+          <h3>Move the folder into Claude Code's skills folder</h3>
+          <p>For <strong>all your projects</strong>: put it in the <code>.claude/skills</code> folder of your home folder, so you get <code>~/.claude/skills/<span data-fill="skill-id">skill-name</span>/SKILL.md</code>. Create the <code>skills</code> folder if it isn't there yet.</p>
+          <p>For <strong>one project only</strong>: put it in <code>.claude/skills</code> inside that project's folder instead.</p>
+          <p class="small muted">On Windows, your home folder is usually <code>C:\Users\your-name</code>. Folders starting with a dot can be hidden: in File Explorer, turn on <strong>View → Show → Hidden items</strong>.</p>
+        </li>
+        <li>
+          <h3>Check that Claude Code sees it</h3>
+          <p>In Claude Code, type <code>/skills</code>. The skill should be in the list. If it isn't, type <code>/reload-skills</code>.</p>
+          <figure class="shot">
+            <img src="/tutorials/claude-code/img/03-skills-list.png" alt="Claude Code showing the skill in the list after typing /skills." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Use it</h3>
+          <p>Ask what you need. Claude Code uses the skill by itself when your request fits, or you can call it by typing <code>/<span data-fill="skill-id">skill-name</span></code>.</p>
+        </li>
+      </ol>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>The first time, Claude may ask you 2 or 3 short questions about you and your work. You can skip them.</li>
+      </ul>
+
+      <details class="help">
+        <summary>Something not working?</summary>
+        <ul>
+          <li><strong>The skill isn't in the list.</strong> Check the path: the file must be at <code>.claude/skills/<span data-fill="skill-id">skill-name</span>/SKILL.md</code>. Unzipping on Windows often adds one more folder around it (named like the zip): move only the inner folder.</li>
+          <li><strong>Still missing.</strong> Type <code>/reload-skills</code>, or close Claude Code and open it again.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/tutorial-page.js"></script>
+</body>
+</html>

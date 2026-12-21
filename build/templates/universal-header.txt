@@ -1,0 +1,2 @@
+Please follow the instructions below for the rest of this conversation. They are the "{name}" skill from {site}. First, reply in one or two sentences (in my language) saying what you can help me with, then wait for my request.
+

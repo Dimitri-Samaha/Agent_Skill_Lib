@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a skill to Gemini in Chrome</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-title="Add a skill to Gemini in Chrome">
+  <div id="site-header"></div>
+
+  <main id="main" class="container tutorial-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tutorials/">How to install</a> <span aria-hidden="true">›</span> Gemini in Chrome</nav>
+    <h1>Add a skill to Gemini in Chrome</h1>
+    <p class="lead">For Gemini inside the Chrome browser. About 2 minutes.</p>
+
+    <!-- Everything inside data-tutorial-steps is also shown on skill pages and in the download window.
+         Use absolute image paths. data-show="page skill dialog" limits text to some of those places.
+         Facts: PLATFORM_COMPARISON.md section 5b (Gemini in Chrome). -->
+    <div data-tutorial-steps>
+      <div class="notice notice-computer">
+        <strong>Do this on a computer, in Chrome.</strong> Google is adding skills to Gemini in Chrome little by little (since Chrome 157), so you may not have it yet. If not, use the <strong>Gemini app</strong> way instead.
+      </div>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>Chrome, up to date, with Gemini in Chrome.</li>
+        <li>The skill file you download<span data-show="page"> from the skill's page</span><span data-show="skill"> with the Download button above</span>. It ends in <strong>.zip</strong> and is usually in your <strong>Downloads</strong> folder.</li>
+      </ul>
+
+      <ol class="tutorial-steps">
+        <li>
+          <h3>Keep the file as it is</h3>
+          <p>Don't open or unzip the file. Chrome accepts the <strong>.zip</strong> file just as you downloaded it.</p>
+        </li>
+        <li>
+          <h3>Open Chrome's skills page</h3>
+          <p>In Chrome, click the address bar, type <code>chrome://skills</code> and press <strong>Enter</strong>.</p>
+          <figure class="shot">
+            <img src="/tutorials/gemini-chrome/img/02-chrome-skills.png" alt="Chrome's skills page, opened by typing chrome://skills in the address bar." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Upload the skill</h3>
+          <p>Click <strong>Create</strong>, then <strong>Upload file</strong>, and pick the <span data-fill="skill-name">skill</span> file you downloaded (the one ending in <strong>.zip</strong>).</p>
+          <figure class="shot">
+            <img src="/tutorials/gemini-chrome/img/03-create-upload.png" alt="The Create button open with Upload file selected." loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <h3>Start chatting</h3>
+          <p>Open Gemini in Chrome and ask what you need.</p>
+        </li>
+      </ol>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>The first time, Gemini may ask you 2 or 3 short questions about you and your work. You can skip them.</li>
+        <li>You can have up to 100 skills turned on at once.</li>
+      </ul>
+
+      <details class="help">
+        <summary>Something not working?</summary>
+        <ul>
+          <li><strong>chrome://skills doesn't open.</strong> Update Chrome. If it still doesn't work, the feature hasn't reached you yet: use the Gemini app way.</li>
+          <li><strong>The upload fails.</strong> Pick the <strong>.zip</strong> file exactly as you downloaded it. If your computer opened it into a folder, download the skill again.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/tutorial-page.js"></script>
+</body>
+</html>

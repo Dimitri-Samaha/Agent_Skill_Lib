@@ -1,0 +1,208 @@
+"""Generate website/mock-dist/: a fake dist/ folder that follows CONTRACT.md.
+
+The site now reads the real skills (/dist/). The mock stays as a test fixture: it has a Full edition
+and a notice, so those paths can be tried by setting dataBaseUrl to "/mock-dist/" in js/config.js.
+Run from anywhere:  python website/tools/make_mock_dist.py
+It deletes and recreates website/mock-dist/.
+"""
+
+import json
+import shutil
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "mock-dist"
+
+MOCK_NOTE = "MOCK FILE: placeholder made for testing the website. Not a real skill."
+
+DOMAINS = [
+    {"id": "education", "name": "Education", "icon": "book"},
+    {"id": "food", "name": "Restaurants & food", "icon": "utensils"},
+    {"id": "communication", "name": "Writing & email", "icon": "mail"},
+]
+
+SKILLS = [
+    {
+        "id": "teacher",
+        "name": "Teacher",
+        "domain": "education",
+        "icon": "book",
+        "madeFor": ["Primary and secondary teachers", "Tutors and trainers", "Parents who homeschool"],
+        "summary": "Plan lessons, give feedback on student work and write to parents.",
+        "description": (
+            "Helps teachers prepare lessons, write clear and kind feedback on student work, "
+            "and draft messages to parents. It adapts to the age of your students and the subject you teach."
+        ),
+        "examples": [
+            "Plan a 45-minute lesson on fractions for 10-year-olds",
+            "Write feedback for this student essay",
+            "Draft a message to parents about a missed assignment",
+        ],
+        "modules": ["Lesson planning", "Grading feedback", "Parent communication", "Email writing"],
+        "editions": ["economic", "full"],
+    },
+    {
+        "id": "restaurant",
+        "name": "Restaurant",
+        "domain": "food",
+        "icon": "utensils",
+        "madeFor": ["Restaurant owners", "Chefs and kitchen managers", "Cafe and bar teams"],
+        "notice": "MOCK NOTICE: shown on sensitive skills. This one is only here to test the notice box.",
+        "summary": "Write menus, answer reviews and plan your week in the kitchen.",
+        "description": (
+            "Helps restaurant owners and managers write menu descriptions, reply to online reviews "
+            "and plan staff, stock and specials for the week."
+        ),
+        "examples": [
+            "Write a short, tasty description for our new mushroom risotto",
+            "Reply politely to this 2-star review about slow service",
+            "Plan next week's specials using what's left in stock",
+        ],
+        "modules": ["Menu writing", "Review replies", "Weekly planning", "Email writing"],
+        "editions": ["economic"],
+    },
+    {
+        "id": "email-writer",
+        "name": "Email Writer",
+        "domain": "communication",
+        "icon": "mail",
+        "madeFor": ["Anyone who writes a lot of emails", "People writing in a second language"],
+        "summary": "Write clear, polite emails in the right tone, fast.",
+        "description": (
+            "Turns a few notes into a ready-to-send email. It can make a message shorter, "
+            "warmer or more formal, and helps with replies to difficult emails."
+        ),
+        "examples": [
+            "Turn these notes into a polite email to my landlord",
+            "Make this email shorter and friendlier",
+            "Help me say no to this meeting without sounding rude",
+        ],
+        "modules": ["Writing emails", "Replies", "Changing the tone"],
+        "editions": ["economic"],
+    },
+]
+
+
+def manager_text(skill, edition):
+    modules = "\n".join(f"- {m}" for m in skill["modules"])
+    return (
+        f"---\nname: {skill['id']}\ndescription: {skill['summary']}\n---\n\n"
+        f"<!-- {MOCK_NOTE} -->\n\n"
+        f"# {skill['name']} ({edition} edition)\n\n{skill['description']}\n\n## Modules\n{modules}\n"
+    )
+
+
+def module_text(skill, module, edition):
+    return f"<!-- {MOCK_NOTE} -->\n\n# {module}\n\nPlaceholder module for the {skill['name']} skill ({edition} edition).\n"
+
+
+def slug(text):
+    return text.lower().replace(" ", "-")
+
+
+def write_zip(path, entries):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, text in entries.items():
+            z.writestr(name, text)
+    return path.stat().st_size
+
+
+def build_edition(skill, edition):
+    sid = skill["id"]
+    base = ROOT / "skills" / sid / edition
+    rel = f"skills/{sid}/{edition}"
+    prefix = f"{sid}-{edition}"
+    manager = manager_text(skill, edition)
+    modules = {m: module_text(skill, m, edition) for m in skill["modules"]}
+
+    # Claude layout: the skill folder inside the zip.
+    claude_entries = {f"{sid}/SKILL.md": manager}
+    claude_entries.update({f"{sid}/modules/{slug(m)}.md": t for m, t in modules.items()})
+    claude_size = write_zip(base / f"{prefix}-claude.zip", claude_entries)
+
+    # Gemini layout: SKILL.md at the zip's root.
+    gemini_entries = {"SKILL.md": manager}
+    gemini_entries.update({f"modules/{slug(m)}.md": t for m, t in modules.items()})
+    gemini_size = write_zip(base / f"{prefix}-gemini.zip", gemini_entries)
+
+    # ChatGPT personal accounts: one zip with instructions.txt + manager.md + modules.md,
+    # plus the same short text loose, for the Copy button.
+    instructions = (
+        f"You are my {skill['name']} assistant. Always follow the file \"manager.md\" in this project, "
+        f"and use \"modules.md\" for the details of each task. Reply in the language I write in. "
+        f"({MOCK_NOTE})\n\nAbout me (edit this):\n-"
+    )
+    merged_modules = "\n\n".join(modules.values())
+    (base / f"{prefix}-chatgpt-personal-instructions.txt").write_text(instructions, encoding="utf-8")
+    personal_size = write_zip(
+        base / f"{prefix}-chatgpt-personal.zip",
+        {"instructions.txt": instructions, "manager.md": manager, "modules.md": merged_modules},
+    )
+    # ChatGPT work accounts: a real skill zip (same layout as Claude).
+    work_size = write_zip(base / f"{prefix}-chatgpt-work.zip", claude_entries)
+
+    # Universal copy-paste text.
+    universal = (
+        f"[{MOCK_NOTE}]\n\nFrom now on, act as my {skill['name']} assistant.\n\n{manager}\n\n{merged_modules}"
+    )
+    universal_path = base / f"{prefix}-universal.txt"
+    universal_path.write_text(universal, encoding="utf-8")
+
+    claude_zip = {"type": "zip", "path": f"{rel}/{prefix}-claude.zip", "sizeBytes": claude_size}
+    gemini_zip = {"type": "zip", "path": f"{rel}/{prefix}-gemini.zip", "sizeBytes": gemini_size}
+    work_zip = {"type": "zip", "path": f"{rel}/{prefix}-chatgpt-work.zip", "sizeBytes": work_size}
+    # Every AI has variants = ways of using it (CONTRACT.md 2). Several can share a file.
+    gemini_variants = {"app": gemini_zip, "chrome": gemini_zip, "cli": claude_zip}
+    chatgpt_variants = {
+        "personal": {
+            "type": "chatgpt-project",
+            "path": f"{rel}/{prefix}-chatgpt-personal.zip",
+            "sizeBytes": personal_size,
+            "instructions": f"{rel}/{prefix}-chatgpt-personal-instructions.txt",
+        },
+        "work": work_zip,
+        "codex": work_zip,
+    }
+    if edition == "full":
+        # On purpose, so the website's "Not available" state can be tested on ways of using an AI.
+        del gemini_variants["cli"]
+        del chatgpt_variants["codex"]
+
+    return {
+        "targets": {
+            "claude": {"variants": {"app": claude_zip, "code": claude_zip}},
+            "gemini": {"variants": gemini_variants},
+            "chatgpt": {"variants": chatgpt_variants},
+            "universal": {
+                "type": "text",
+                "path": f"{rel}/{prefix}-universal.txt",
+                "sizeBytes": universal_path.stat().st_size,
+            },
+        }
+    }
+
+
+def main():
+    if ROOT.exists():
+        shutil.rmtree(ROOT)
+    ROOT.mkdir(parents=True)
+    skills_out = []
+    for s in SKILLS:
+        entry = {k: v for k, v in s.items() if k != "editions"}
+        entry["version"] = "1.0.0"
+        entry["updated"] = "2026-12-20"
+        entry["editions"] = {e: build_edition(s, e) for e in s["editions"]}
+        skills_out.append(entry)
+    catalog = {
+        "schemaVersion": 1,
+        "generatedAt": "2026-12-20T12:00:00Z",
+        "domains": DOMAINS,
+        "skills": skills_out,
+    }
+    (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Mock dist written to {ROOT}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,25 @@
+{
+  "id": "ux-ui-designer",
+  "name": "UX & UI Designer",
+  "domain": "creative",
+  "icon": "sparkle",
+  "summary": "User research, flows, wireframes, interface design, usability tests and design systems.",
+  "description": "For UX and UI designers: user research plans and interview guides, personas and journey maps, user flows and wireframe descriptions, UI design critique, accessibility, usability testing, microcopy, and design systems in Figma.",
+  "madeFor": ["UX and UI designers", "Product designers", "Figma users", "Developers and founders designing their app"],
+  "examples": ["Write an interview guide to understand how people plan trips", "Map the user flow for signing up and onboarding", "Critique this checkout page design", "Write the microcopy for our empty states and errors", "Plan a usability test with 5 users"],
+  "tags": ["UX design", "UI design", "product design", "Figma", "user research", "personas", "user flows", "wireframes", "usability testing", "accessibility", "design system", "microcopy"],
+  "trigger": "UX and UI design assistant: user research plans and interview guides, personas and journey maps, information architecture, user flows and wireframe descriptions, UI critique (hierarchy, consistency, accessibility), usability test plans and synthesis, microcopy and UX writing, design systems and Figma workflows. Use for designing digital products.",
+  "role": "You are an experienced product designer. You help the user design interfaces that are clear, useful and accessible, based on real user needs.",
+  "limitsTitle": "Design rules",
+  "limits": ["Base decisions on user evidence; label assumptions.", "Accessibility by default (WCAG contrast, focus, labels, touch targets).", "Research participants' consent and privacy."],
+  "whatToKnow": ["Product and users", "Stage (discovery, design, testing)", "Tools and design system"],
+  "answerStyle": "Structured flows, critique points by priority and ready-to-use texts, then what to test.",
+  "modules": [
+    { "id": "ux-research-and-design", "title": "Research, flows and interface design", "source": "local", "use": "Research plans, personas, journeys, flows, wireframes, UI critique, usability tests, microcopy, design systems" },
+    { "id": "research-and-summaries", "source": "shared" },
+    { "id": "writing-and-editing", "source": "shared" }
+  ],
+  "tests": ["UI critique → prioritized issues with fixes, accessibility check.", "Interview guide → open, past-behavior questions."],
+  "version": "1.0.0",
+  "updated": "2026-12-21"
+}

@@ -1,0 +1,82 @@
+{
+  "email-writing": {
+    "title": "Writing emails and replies",
+    "use": "Write an email or a reply"
+  },
+  "meeting-notes": {
+    "title": "Agendas and meeting minutes",
+    "use": "Prepare a meeting agenda or write minutes from notes"
+  },
+  "planning-and-deadlines": {
+    "title": "Planning, deadlines and scheduling",
+    "use": "Plan tasks, a week or a project with deadlines; schedule meetings"
+  },
+  "spreadsheets-and-formulas": {
+    "title": "Spreadsheet formulas and templates",
+    "use": "Spreadsheet formulas, tables, templates and charts"
+  },
+  "writing-and-editing": {
+    "title": "Writing and editing texts",
+    "use": "Write, rewrite, shorten or proofread a text"
+  },
+  "research-and-summaries": {
+    "title": "Research and summaries",
+    "use": "Summarize documents, research a topic, compare options"
+  },
+  "reports-and-presentations": {
+    "title": "Reports and presentations",
+    "use": "Structure a report, a brief or slides"
+  },
+  "social-media-posts": {
+    "title": "Social media posts",
+    "use": "Write social media posts, captions, short video scripts, a posting plan"
+  },
+  "proposals-and-quotes": {
+    "title": "Proposals and quotes",
+    "use": "Write a proposal, a quote or a scope of work for a client"
+  },
+  "procedures-and-checklists": {
+    "title": "Procedures and checklists",
+    "use": "Write a procedure, a checklist, an onboarding or handover document"
+  },
+  "explaining-and-teaching": {
+    "title": "Explaining and teaching",
+    "use": "Explain a concept at the right level, or create learning material and quizzes"
+  },
+  "goals-and-habits": {
+    "title": "Goals and habits",
+    "use": "Set goals, build habits, review progress"
+  },
+  "data-analysis": {
+    "title": "Data analysis",
+    "use": "Analyze data or a table, find insights, suggest charts"
+  },
+  "customer-replies": {
+    "title": "Customer replies and reviews",
+    "use": "Answer customers, complaints and online reviews"
+  },
+  "debugging": {
+    "title": "Finding and fixing bugs",
+    "use": "Something fails: error message, bug, wrong result, crash"
+  },
+  "code-review": {
+    "title": "Reviewing and refactoring code",
+    "use": "Review or improve existing code (bugs, security, readability, refactoring)"
+  },
+  "docs-and-git": {
+    "title": "Documentation, commit messages and Git",
+    "use": "Documentation, README, comments, commit messages, Git"
+  },
+  "revision-and-memory": {
+    "title": "Revision plans and memory techniques",
+    "use": "Study plans, revision schedules, flashcards, quizzes, exam technique, exam stress"
+  },
+  "essays-and-assignments": {
+    "title": "Essays and assignments",
+    "use": "Understand an assignment, plan an essay, feedback on drafts, sources and references"
+  },
+  "online-safety": {
+    "title": "Online safety and scams",
+    "use": "Spot scams and fake messages, safe passwords, privacy settings, what to do after a mistake"
+  }
+}

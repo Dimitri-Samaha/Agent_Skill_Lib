@@ -1,0 +1,75 @@
+// The only place to change site-wide settings.
+
+export const config = {
+  // Working name. The final name isn't chosen yet (see QUESTIONS.md).
+  siteName: "AI Skills Lib",
+
+  // Short line used in the home page's browser tab title.
+  tagline: "Ready-made skills that put your AI in the mood for your work.",
+
+  // Where catalog.json and the skill files live, as a URL path ending in "/".
+  // "/dist/" = the real skills, copied into website/dist/ by the build (CONTRACT.md 4b).
+  // "/mock-dist/" = fake test skills (one of them has a Full edition), made by tools/make_mock_dist.py.
+  dataBaseUrl: "/dist/",
+
+  // Contact address shown on the Contact page. null = "coming soon" (to do later, see QUESTIONS.md).
+  contactEmail: null,
+};
+
+// The AI apps and their ways of using them ("variants"), in the order they are offered.
+// The first app and its first variant are the default selection (CONTRACT.md 3, Defaults).
+// Ids match "targets" and their "variants" in catalog.json. Each variant has its own tutorial.
+export const AI_APPS = [
+  {
+    id: "claude",
+    name: "Claude",
+    hint: "By Anthropic",
+    variantQuestion: "How do you use Claude?",
+    variants: [
+      { id: "app", name: "Website and apps", hint: "claude.ai, desktop and phone apps", tutorial: "/tutorials/claude/" },
+      { id: "code", name: "Claude Code", hint: "In the terminal or a code editor", tutorial: "/tutorials/claude-code/" },
+    ],
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    hint: "By OpenAI",
+    variantQuestion: "How do you use ChatGPT?",
+    variants: [
+      { id: "personal", name: "Personal account", hint: "Free, Go, Plus or Pro", tutorial: "/tutorials/chatgpt/" },
+      { id: "work", name: "Work or school account", hint: "Business, Enterprise or Edu", tutorial: "/tutorials/chatgpt-work/" },
+      { id: "codex", name: "Codex", hint: "ChatGPT desktop app, terminal or code editor", tutorial: "/tutorials/codex/" },
+    ],
+  },
+  {
+    id: "gemini",
+    name: "Gemini",
+    hint: "By Google",
+    variantQuestion: "How do you use Gemini?",
+    variants: [
+      { id: "app", name: "Gemini app", hint: "gemini.google.com and the phone app", tutorial: "/tutorials/gemini/" },
+      { id: "chrome", name: "Gemini in Chrome", hint: "In the Chrome browser", tutorial: "/tutorials/gemini-chrome/" },
+      { id: "cli", name: "Gemini CLI", hint: "In the terminal", tutorial: "/tutorials/gemini-cli/" },
+    ],
+  },
+  { id: "universal", name: "Other AI", hint: "Any other AI chat. You copy and paste a text.", tutorial: "/tutorials/universal/" },
+];
+
+// Editions, in the order they are offered. Both are always shown (DECISIONS.md 6.16);
+// one missing from the catalog is shown deactivated. Wording decided by the owner (DECISIONS.md 6.11).
+export const EDITIONS = [
+  {
+    id: "economic",
+    name: "Economic",
+    hint: "Lighter and quicker for the AI to read. Works well on free plans.",
+    recommended: true,
+  },
+  {
+    id: "full",
+    name: "Full",
+    hint: "Everything included, with more detail. Uses more of the AI's room, so it suits paid plans best.",
+  },
+];
+
+// Shown on hover over a deactivated choice (DECISIONS.md 6.16).
+export const NOT_AVAILABLE = "Not available";
