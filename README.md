@@ -1,101 +1,53 @@
 # AI Skills Lib
 
-*Working name; the final name and the .com domain are not chosen yet.*
+**A library of 1,275 ready-made instruction sets ("skills") for AI assistants, built to save people from re-teaching their AI. I tested it against the plain AI, the results didn't support the idea, and I stopped.**
 
-A free library of ready-made **AI skills** for everyone, not only programmers. A skill sets up an AI assistant (Claude, ChatGPT, Gemini or any other) for the user's field, such as email, office work, programming or finance, so it's ready to help without the user writing a long prompt each time.
+This repository keeps the project as it ended: the code, the content and what I learned.
 
-**Free, no login, nothing to sign up for.**
+| | |
+|---|---|
+| **Status** | Stopped on 28 December 2026. Never published online |
+| **Built** | 1,275 skills in 58 domains, 68 starter kits, 3 guides, a static website, a Python build pipeline |
+| **Main finding** | In small blind tests, ready-made skills often did no better than the plain AI, and sometimes worse |
+| **Full test report** | [docs/evaluation.md](docs/evaluation.md) |
 
----
+## Why I built it
+During a competition I used Claude, and I lost time and rounds teaching it what it needed to know instead of working on the problem. I assumed others had the same problem, and that the fix was to do the teaching once, in advance: pick your field, download a skill, and your AI is ready. The goal was to reach users, not to make money.
 
-## How it works
+## What I built
+- **A catalog of skills** for Claude, ChatGPT, Gemini or any chat AI. 220 are broad skills and 1,055 are specialised versions that inherit from them.
+- **A build pipeline** ([build/build.py](build/build.py), standard library only) that turns small source files into validated downloads for each app, with size budgets and shared modules.
+- **A static website** ([website/](website/)) with search, a download window, install tutorials and a "Try it now" prompt. No backend, tracking or cookies.
 
-1. A visitor finds the skill they need on the website.
-2. **Try it now:** without installing anything, they copy a short prompt with their own request inside and paste it into their AI, phone included.
-3. To keep the skill, they click **Download** and choose **which AI they use** and the **edition**: *Simple* is lighter and saves tokens, *Full* adds quick commands, a menu, a first-time setup, an expert toolkit (templates, worked examples, checklists) and a field playbook.
-4. The right package downloads, and the **install tutorial for that AI** appears.
-5. Once installed, the AI asks a few short questions when it needs them, and remembers the answers (in the skill itself where the app allows it, otherwise in the app's memory).
+## What I tested
+Before promoting any skill, I compared it blind with the same AI without it. An AI judge ranked the answers without knowing which was which.
 
----
+| Test | Result |
+|---|---|
+| Single requests (lesson plan, dinner, CV lines) | Small or no gain. On the CV, the plain AI won |
+| Short conversations (interview coach, coding tutor) | Short prompt first, plain AI second, **full skill last**. All gaps small |
+| Full mock interviews with a rewritten coach | **Plain AI first** with both judges |
+| Personal skill made from a user's own documents and answers (2 invented cases) | Personal skill first: one near tie and one clear gain over plain AI given the same documents |
 
-## Division of roles
+**These are small tests and prove little on their own:** one model, one run per version, AI judges, invented users, and skills pasted as text instead of installed. They were enough to stop me promoting the library, not enough to claim that skills don't work in general.
 
-The project is built by **two separate Claude Code sessions** with clear boundaries. They are connected by a written contract (the format of `dist/catalog.json`).
+## Why I stopped
+1. **The model already knows the advice.** A current assistant asked a clear question is already a good expert. More instructions mostly made answers longer, or pulled them off course.
+2. **What helped was personal.** The gain came from facts the model couldn't know, such as competition rules or what went wrong in a class last time. A library written in advance can't contain those.
+3. **The personal version is hard to defend.** A tool that collects your context once competes with the memory and custom instructions that AI companies build into their own apps. This is my judgement, not something I tested.
+4. **I measured the wrong thing.** I grew the catalog before checking that one skill beat the baseline. The number of skills was easy to increase and said nothing about usefulness.
 
-> The working documents of the project (decisions, open questions, the contract, platform research and the session briefs) are kept in the owner's private working copy and are not part of this public repository.
+## What I'd do differently
+- Run the plain-AI comparison first, on 5 skills, before writing the other 1,270.
+- Fix the success threshold, number of runs and judging rules before testing.
+- Repeat each comparison many times, swap answer order, use several judges and include real people.
+- Ask real users whether they have the problem before building the solution.
 
-| | **Main session** (decisions + skills) | **Website session** |
-|---|---|---|
-| **Builds** | the skills, the shared modules and the build script | the website: pages, search, download dialog, install tutorials |
-| **Owns these folders** | `skills/`, `shared/`, `build/` (and generates `dist/`) | `website/` |
-| **Owns these files** | the project documents | its own brief |
-| **Decides** | records the owner's decisions | **does not decide**: raises questions for the owner |
-| **Sees the skills as** | content to write | **data**: reads `dist/catalog.json` and offers the files it points to |
+## What's next
+I'm looking for ideas where AI is part of the product rather than the whole of it, so that a better model makes it stronger instead of unnecessary. I'll test the core assumption before building.
 
-**The owner** (you) validates every decision, answers the open questions, and runs the test requests of each skill before it goes on the website.
-
-Rules that keep this working:
-- Only the main session records decisions, and only decisions the owner validated.
-- A change to how the two sides connect (the catalog format) needs the owner's agreement first.
-- `dist/` is generated by the build and never edited by hand.
-
----
-
-## Folder structure
-
-```
-AI_Skills_Lib/
-│
-├── README.md                  ← this file
-│
-├── kits/                      ← MAIN SESSION: starter kits (rules and templates to shape the AI's answers)
-│   ├── general.json           ← kits for everyone (writing style, short answers, formats, privacy, photos…)
-│   └── domains.json           ← one kit per domain
-│
-├── guides/                    ← MAIN SESSION: read-only guides (Getting started, Connect your tools, Voice and camera)
-│
-├── variants/                  ← MAIN SESSION: specialised skills built on a broader one (variants/<parent-id>.json)
-│
-├── skills/                    ← MAIN SESSION: one folder per skill
-│   ├── README.md              ← how to add or change a skill
-│   ├── CATALOG.md             ← GENERATED summary of all skills, by domain
-│   ├── domains.json           ← the categories shown on the website
-│   └── <skill-id>/            ← e.g. email-assistant, secretary, programmer, finance
-│       ├── skill.json         ← everything about the skill; the build generates the manager from it
-│       ├── manager.md         ← optional hand-written manager (only the first 4 skills have one)
-│       ├── modules/           ← the skill's own task modules
-│       └── tests.md           ← test requests for the owner (not downloaded)
-│
-├── shared/                    ← MAIN SESSION: written once, copied into skills by the build
-│   ├── modules/               ← modules several skills use (email-writing, debugging, data-analysis…)
-│   │   └── index.json         ← title and menu line of each shared module
-│   └── partials/              ← text inserted in every manager (core rules, personalization)
-│
-├── build/                     ← MAIN SESSION: turns skills/ + shared/ into dist/
-│   ├── build.py               ← run: python build/build.py
-│   ├── config.json            ← site name, editions, size budget, limits, skill order
-│   └── templates/             ← ChatGPT Project instructions, universal text header
-│
-├── dist/                      ← GENERATED by the build (don't edit); the build also copies it to website/dist/
-│   ├── catalog.json           ← the list of all skills, with every download path
-│   └── skills/<id>/<edition>/ ← per skill and edition:
-│       ├── <id>-<edition>-claude.zip      (Claude, ChatGPT business plans)
-│       ├── <id>-<edition>-gemini.zip      (Gemini: files at the zip's root)
-│       ├── <id>-<edition>-chatgpt-personal.zip (ChatGPT Free/Go/Plus/Pro: Project files)
-│       ├── <id>-<edition>-chatgpt-work.zip     (ChatGPT Business/Enterprise/Edu: real skill)
-│       └── <id>-<edition>-universal.txt        (paste into any AI)
-│   ├── kits/<id>/             ← <id>-kit.zip (rules + templates) and <id>-kit-rules.txt (copy-paste)
-│   └── guides/<id>.json       ← the guides as structured content
-│
-└── website/                   ← WEBSITE SESSION
-    ├── start-local.cmd        ← double-click to run the site locally (http://localhost:8080)
-    ├── index.html, skill.html, about.html, contact.html, privacy.html
-    ├── tutorials/             ← one install tutorial per AI (claude, chatgpt, gemini, universal)
-    ├── css/, js/              ← js/config.js holds the site settings and the data location
-    ├── dist/                  ← GENERATED copy of the real skills (made by the build; don't edit)
-    ├── mock-dist/             ← fake sample data, used until the site switches to dist/
-    └── tools/                 ← helper scripts (e.g. make_mock_dist.py)
-```
+## How it was built
+I built this with [Claude Code](https://claude.com/claude-code), in about ten days. Claude wrote most of the code and skill content and ran the tests; I set the direction and made the decisions. Internal planning notes aren't published, so some code comments mention files that aren't here.
 
 ---
 
@@ -110,28 +62,26 @@ manager (SKILL.md)        role · rules · personalization · menu of modules ·
 - **Plain text only** (`.md`), no scripts, so the skill behaves the same in every app.
 - **Simple budget:** manager ≈ 2,000 tokens, each module ≈ 2,000, at most ≈ 8,000 loaded at once. The build warns us when a skill goes over; users never see a warning.
 
-Current catalog (every skill in Simple and Full): **1,275 skills in 58 domains, 1,056 of them specialised versions of broader skills, 68 starter kits and 3 guides**: professions (gig and platform work, printing and packaging, tourism, real estate development, agriculture technology, space industry, publishing, music industry, beauty and cosmetics, care homes, automotive, food and beverage, sports and fitness business, media and broadcasting, animal care, pharma and biotech, transport, utilities and telecom, mining and energy, military and defence, retail, funeral and ceremony services, disability and inclusion, aviation and maritime, emergency services, manufacturing, environment, software, data, engineering by discipline and software, finance, marketing, architecture, care professions, legal, HR, science, public sector, trades, local services…), students of every level and subject, gaming (PvP, MMO farming and builds, strategy, tabletop RPG, streaming, esports, chess), seniors and caregivers, sports, hobbies and personal life. The full list is in `dist/catalog.json`; `skills/README.md` explains how to add more.
+## Run it
+You need Python 3 and no extra packages.
 
----
+```
+python build/build.py
+cd website
+python -m http.server 8080 --bind 127.0.0.1
+```
 
-## Common tasks
+Then open http://localhost:8080. The build creates `dist/` and `website/dist/`, which aren't stored in the repository. To try a skill, paste a `*-universal.txt` file from `dist/skills/` into any AI chat.
 
-| Task | How |
+## Layout
+
+| Folder | Contents |
 |---|---|
-| Create `dist/` and `website/dist/` (not stored in the repository) | `python build/build.py` |
-| Rebuild all skills | `python build/build.py` (from the project folder; Python 3, no extra packages) |
-| Add a skill | follow [skills/README.md](skills/README.md), then rebuild |
-| Run the website locally | double-click `website/start-local.cmd`, or `python -m http.server 8080` inside `website/` |
-| Use the real skills on the website | the build already copies them to `website/dist/`; the site switches by setting `dataBaseUrl` to `"/dist/"` in `website/js/config.js` |
-| Test a skill quickly | paste a `*-universal.txt` file from `dist/` into any AI chat |
+| `skills/`, `variants/` | Skill sources. See [skills/README.md](skills/README.md) |
+| `shared/` | Modules and rules reused across skills |
+| `kits/`, `guides/` | Starter kits and short guides |
+| `build/` | The build script and templates |
+| `website/` | The static site. See [website/README.md](website/README.md) |
+| `docs/` | The test report |
 
----
-
-## Status
-
-**Development stopped on 28 December 2026.** The library is complete as it stands: 1,275 skills in 58 domains, each in a Simple and a Full edition, 68 starter kits, 3 guides and a working website that runs locally. It was never published online, and no skill was promoted as "featured" because the planned blind tests were not run.
-
-The ideas that were planned next, kept here for reference:
-- A **.com** domain, hosted on **Cloudflare Pages**. The site has no backend, but it is prepared for one: all data comes from the catalog through one data module.
-- Promote 20 skills designed as short experiences (a mock interview with scores, a hint-only coding tutor, a language scene, a patient case), after blind tests against the plain AI.
-- A real page per skill, field and kit, for search engines and shared links.
+**About the content:** the "with and without" lines and benefits shown on skill pages were written as product copy. They weren't measured, and the tests above don't support all of them. Skills on health, law or money are not professional advice.
