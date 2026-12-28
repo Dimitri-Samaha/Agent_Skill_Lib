@@ -11,9 +11,10 @@ A free library of ready-made **AI skills** for everyone, not only programmers. A
 ## How it works
 
 1. A visitor finds the skill they need on the website.
-2. They click **Download** and choose **which AI they use** and the **edition**: *Simple* is lighter and saves tokens, *Full* adds quick commands, a menu, a first-time setup, an expert toolkit (templates, worked examples, checklists) and a field playbook.
-3. The right package downloads, and the **install tutorial for that AI** appears.
-4. Once installed, the AI asks a few short questions when it needs them, and remembers the answers (in the skill itself where the app allows it, otherwise in the app's memory).
+2. **Try it now:** without installing anything, they copy a short prompt with their own request inside and paste it into their AI, phone included.
+3. To keep the skill, they click **Download** and choose **which AI they use** and the **edition**: *Simple* is lighter and saves tokens, *Full* adds quick commands, a menu, a first-time setup, an expert toolkit (templates, worked examples, checklists) and a field playbook.
+4. The right package downloads, and the **install tutorial for that AI** appears.
+5. Once installed, the AI asks a few short questions when it needs them, and remembers the answers (in the skill itself where the app allows it, otherwise in the app's memory).
 
 ---
 
@@ -52,6 +53,8 @@ AI_Skills_Lib/
 │   └── domains.json           ← one kit per domain
 │
 ├── guides/                    ← MAIN SESSION: read-only guides (Getting started, Connect your tools, Voice and camera)
+│
+├── variants/                  ← MAIN SESSION: specialised skills built on a broader one (variants/<parent-id>.json)
 │
 ├── skills/                    ← MAIN SESSION: one folder per skill
 │   ├── README.md              ← how to add or change a skill
@@ -107,7 +110,7 @@ manager (SKILL.md)        role · rules · personalization · menu of modules ·
 - **Plain text only** (`.md`), no scripts, so the skill behaves the same in every app.
 - **Simple budget:** manager ≈ 2,000 tokens, each module ≈ 2,000, at most ≈ 8,000 loaded at once. The build warns us when a skill goes over; users never see a warning.
 
-Current catalog (Simple): **146 skills in 28 domains, 38 starter kits and 3 guides**: professions (software, data, engineering by discipline and software, finance, marketing, architecture, care professions, legal, HR, science, public sector, trades, local services…), students of every level and subject, gaming (PvP, MMO farming and builds, strategy, tabletop RPG, streaming, esports, chess), seniors and caregivers, sports, hobbies and personal life. The full list is in `dist/catalog.json`; `skills/README.md` explains how to add more.
+Current catalog (every skill in Simple and Full): **1,275 skills in 58 domains, 1,056 of them specialised versions of broader skills, 68 starter kits and 3 guides**: professions (gig and platform work, printing and packaging, tourism, real estate development, agriculture technology, space industry, publishing, music industry, beauty and cosmetics, care homes, automotive, food and beverage, sports and fitness business, media and broadcasting, animal care, pharma and biotech, transport, utilities and telecom, mining and energy, military and defence, retail, funeral and ceremony services, disability and inclusion, aviation and maritime, emergency services, manufacturing, environment, software, data, engineering by discipline and software, finance, marketing, architecture, care professions, legal, HR, science, public sector, trades, local services…), students of every level and subject, gaming (PvP, MMO farming and builds, strategy, tabletop RPG, streaming, esports, chess), seniors and caregivers, sports, hobbies and personal life. The full list is in `dist/catalog.json`; `skills/README.md` explains how to add more.
 
 ---
 
@@ -124,8 +127,11 @@ Current catalog (Simple): **146 skills in 28 domains, 38 starter kits and 3 guid
 
 ---
 
-## Plans
+## Status
 
-- **Now:** local website, for the owner only.
-- **Later:** a **.com** domain, hosted on **Cloudflare Pages**. The site has no backend, but it's prepared for one: all data comes from `catalog.json` through one data module.
-- **Later:** more domains, kits and guides.
+**Development stopped on 28 December 2026.** The library is complete as it stands: 1,275 skills in 58 domains, each in a Simple and a Full edition, 68 starter kits, 3 guides and a working website that runs locally. It was never published online, and no skill was promoted as "featured" because the planned blind tests were not run.
+
+The ideas that were planned next, kept here for reference:
+- A **.com** domain, hosted on **Cloudflare Pages**. The site has no backend, but it is prepared for one: all data comes from the catalog through one data module.
+- Promote 20 skills designed as short experiences (a mock interview with scores, a hint-only coding tutor, a language scene, a patient case), after blind tests against the plain AI.
+- A real page per skill, field and kit, for search engines and shared links.

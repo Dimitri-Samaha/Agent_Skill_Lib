@@ -35,6 +35,9 @@ build/
 | `compare` | website "Without vs with" | `{ "without": "...", "with": "..." }`, max 130 characters each: the proof the skill is worth it |
 | `benefits` | website "Why use this skill" | Full: 3-4 lines, max 110 characters, why it beats the AI alone |
 | `commands` | inside the Full skill + website "Shortcuts" | Full: 5-8 `{ "say", "does" }` quick commands |
+| `try` | website "Try it now" | optional `{ "mode": "answer"|"conversation", "role", "rules": [...], "requests": [...] }`; the build joins role, rules and the ending from `build/templates/try-wrapper.json` into `try.template`. Without it: the skill's `role` + the `answer` ending, no requests. Requests must work with nothing attached |
+| `hero` | website home page | only on the 20 candidate featured skills: `{ "order", "group", "label", "card", "passed": false }`. The build outputs `featured` **only when `passed` is true**, set by the owner after the blind test (DECISIONS 6.29) |
+| `proof` | website "See the difference" | only a real, recorded test: `{ "request", "without", "with", "ai", "date", "extract" }`. Never invented |
 
 **Full edition:** a skill gets its Full version when it has `benefits`, `commands` and a local module `expert-toolkit` marked `"editions": ["full"]` (templates, a worked example, the expert checklist, common mistakes). The build also adds the domain's shared `playbook-<domain>` module and the Quick commands, Menu, First-time setup and Expert quality sections to the Full manager. Modules marked `"editions": ["full"]` never appear in Simple. Until a skill has its Full content, the build lists it as "FULL EDITION NOT YET WRITTEN" and only Simple is published.
 
@@ -47,6 +50,16 @@ build/
 6. Try the `tests` requests in Claude, ChatGPT and Gemini before publishing.
 
 Never copy an existing skill from elsewhere: take the idea and write our own (see DECISIONS.md).
+
+## Specialised skills (variants)
+A variant is a specific version of a broader skill (for example `landscape-architect` built on `architect`, or `spanish-learner` built on `foreign-language-learner`). It is how the catalog grows to thousands of precise roles without copying the same modules again and again.
+
+- They live in `variants/<parent-id>.json`: a list of variants for that parent. No folder per variant.
+- The parent must have no hand-written `manager.md`.
+- A variant writes only what makes it specific: `id`, `name`, `summary`, `description`, `madeFor`, `examples`, `tags`, `role`, `benefits` (3-4), `commands` (usually 3: its own commands come first, then the parent's fill the list up to 8), `compare` and a `specialty` module `{ "title", "use", "body" }` (at least 500 characters, the specialist knowledge; Full-only text between the markers).
+- Optional: `domain` and `icon` (to show it in another domain, e.g. `dog-trainer` under Local services), `extraLimits` (rules added after the parent's), `extraWhatToKnow`, `notice`, `trigger` (generated from name + description if absent).
+- Everything else is inherited from the parent: rules, questions, answer style, notice, every module including the Full expert toolkit and the playbook.
+- The same validation as normal skills applies (lengths, counts, unique id). The catalog entry gets `"parent": "<parent-id>"` and is listed right after its parent.
 
 ## Kits and guides (outside the skills folder)
 - `kits/general.json` and `kits/domains.json`: starter kits. Each kit has `rules` (short standing instructions, max 1,500 characters when rendered) and optional `templates`. The build writes a zip and a loose rules text for each, and lists them in the catalog.

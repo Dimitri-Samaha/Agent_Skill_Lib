@@ -1,12 +1,12 @@
 // Kit page (CONTRACT.md 6.1 and 9). Like a skill page, but simpler: no edition, no choice of AI.
-// Header (headline; top right: "Download ↓", "See skills" below it) → without vs with (before/after)
+// Header (headline; top right: "Download ↓", "See skills" below it)
 // → why you need it → what changes → what it is + what's inside → made for you
-// → get it (fastest: the 2-minute personalization prompt; or copy the ready-made rules)
+// → get it (fastest: Copy the 2-minute personalization prompt; or copy the ready-made rules; or the whole zip)
 // → where to paste it → skills that go with it → notice, last and calm (DECISIONS.md 6.20). No date (6.22).
 
 import { initLayout, showLoadError } from "./layout.js";
 import { getKit, getDomain, getCatalog, dataUrl, getText } from "./data.js";
-import { compareSection, skillCard } from "./cards.js";
+import { skillCard } from "./cards.js";
 import { iconSvg } from "./icons.js";
 import { h, copyButton, startDownload, formatSize } from "./util.js";
 
@@ -58,8 +58,7 @@ function render(kit, domain, skills, domains) {
       )
     ),
 
-    // Before / after: what a plain AI says, then what it says with the kit (CONTRACT.md 9).
-    kit.before && kit.after ? compareSection({ without: kit.before, with: kit.after }, "Your AI alone", "With this kit", true) : null,
+    // No before/after here: those texts are not recorded AI answers and must not look like them (CONTRACT.md 12).
 
     kit.benefits?.length
       ? h(
@@ -143,14 +142,26 @@ function render(kit, domain, skills, domains) {
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-/** Get it: the fastest way first (the 2-minute personalization prompt, inside the zip), then the
- *  ready-made rules to copy as they are (DECISIONS.md 6.23, CONTRACT.md 9). Same files for every AI. */
+/** A text file from the catalog, in a read-only box, with a Copy button. */
+function textToCopy(path, label, rows) {
+  const box = h("textarea", { class: "text-box", rows, readonly: true, "aria-label": label }, "Loading…");
+  box.addEventListener("focus", () => box.select());
+  const load = getText(path).then((text) => (box.value = text));
+  load.catch(() => (box.value = "The text couldn't be loaded here. You can download the kit instead."));
+  const copy = async () => {
+    await load.catch(() => {});
+    return box.value;
+  };
+  return { box, copy };
+}
+
+/** Get it (DECISIONS.md 6.23-6.24, CONTRACT.md 9 and 11): the fastest way first, a one-click Copy of the
+ *  2-minute personalization prompt; then the ready-made rules to copy as they are; then the whole kit. */
 function getSection(kit) {
   const parts = [];
 
-  if (kit.download?.path) {
-    const url = dataUrl(kit.download.path);
-    const started = h("p", { class: "notice notice-ok", role: "status", hidden: true }, "Your download has started. The file is usually in your Downloads folder.");
+  if (kit.personalize?.path) {
+    const prompt = textToCopy(kit.personalize.path, "The personalization prompt", 12);
     parts.push(
       h(
         "div",
@@ -161,54 +172,68 @@ function getSection(kit) {
         h(
           "ol",
           { class: "personalize-steps" },
-          h("li", {}, "Download the kit."),
-          h("li", {}, "Open the downloaded file, then ", h("strong", {}, "personalize-prompt.txt"), " inside it."),
-          h("li", {}, "Copy its text into a new chat with your AI, and answer its questions."),
+          h("li", {}, "Copy the prompt."),
+          h("li", {}, "Paste it into a new chat with your AI, and answer its questions."),
           h("li", {}, "Your AI writes your own rules. Paste them in one of the places below.")
         ),
-        h(
-          "div",
-          { class: "panel-actions" },
-          h(
-            "button",
-            {
-              type: "button",
-              class: "btn btn-primary btn-large",
-              onclick: () => {
-                startDownload(url);
-                started.hidden = false;
-              },
-            },
-            "Download the kit"
-          ),
-          h("span", { class: "small muted" }, `Free. One .zip file${kit.download.sizeBytes ? ` (${formatSize(kit.download.sizeBytes)})` : ""}, for Claude, ChatGPT, Gemini and other AIs.`)
-        ),
-        started
+        h("div", { class: "panel-actions" }, copyButton(prompt.copy, "Copy the prompt")),
+        h("details", { class: "see-text" }, h("summary", {}, "See the prompt"), prompt.box)
+      )
+    );
+  } else if (kit.download?.path) {
+    // Older data without the loose prompt file: it's only inside the zip.
+    parts.push(
+      h(
+        "div",
+        { class: "panel personalize" },
+        h("p", { class: "eyebrow" }, "The fastest way"),
+        h("h3", {}, "Make it yours in 2 minutes"),
+        h("p", {}, "Download the kit, open ", h("strong", {}, "personalize-prompt.txt"), " inside it, and paste its text into a new chat with your AI. It asks you a few questions, then writes your own rules.")
       )
     );
   }
 
   if (kit.rules?.path) {
-    const box = h("textarea", { class: "text-box", rows: 10, readonly: true, "aria-label": "The ready-made rules of this kit" }, "Loading…");
-    box.addEventListener("focus", () => box.select());
-    const load = getText(kit.rules.path).then((text) => (box.value = text));
-    load.catch(() => (box.value = "The text couldn't be loaded here. You can download the kit instead."));
+    const rules = textToCopy(kit.rules.path, "The ready-made rules of this kit", 10);
     parts.push(
       h(
         "div",
         { class: "panel" },
         h("h3", {}, "Or copy the ready-made rules"),
         h("p", { class: "small muted" }, "Change the parts in [square brackets] to fit you, or delete them. Then paste the text in one of the places below."),
-        box,
+        rules.box,
+        h("div", { class: "panel-actions" }, copyButton(rules.copy, "Copy the rules"))
+      )
+    );
+  }
+
+  if (kit.download?.path) {
+    const url = dataUrl(kit.download.path);
+    const started = h("p", { class: "notice notice-ok", role: "status", hidden: true }, "Your download has started. The file is usually in your Downloads folder.");
+    parts.push(
+      h(
+        "div",
+        { class: "download-box" },
+        h(
+          "button",
+          {
+            type: "button",
+            class: "btn btn-secondary btn-large",
+            onclick: () => {
+              startDownload(url);
+              started.hidden = false;
+            },
+          },
+          "Download the kit"
+        ),
         h(
           "div",
-          { class: "panel-actions" },
-          copyButton(async () => {
-            await load.catch(() => {});
-            return box.value;
-          }, "Copy the rules")
+          {},
+          h("p", {}, h("strong", {}, "Everything in one file."), " The rules, the 2-minute prompt, the templates and a short how-to."),
+          h("p", { class: "muted" }, `Free. One .zip file${kit.download.sizeBytes ? ` (${formatSize(kit.download.sizeBytes)})` : ""}, for Claude, ChatGPT, Gemini and other AIs.`)
         )
-      )
+      ),
+      started
     );
   }
 

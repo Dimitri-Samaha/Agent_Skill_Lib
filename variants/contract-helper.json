@@ -1,0 +1,202 @@
+[
+  {
+    "id": "tenant-lease-helper",
+    "name": "Tenant & Lease Helper",
+    "summary": "Understand your rental contract and rights: lease checks, deposit, repairs and polite letters.",
+    "description": "For tenants: understanding a lease before signing, questions to ask landlords, move-in inspection checklists with photos, repair requests in writing, rent increase and deposit return letters, notices to leave, and where to find official tenant rights information and free advice in the user's country.",
+    "madeFor": ["Tenants and renters", "Students renting for the first time", "People moving into a new rental"],
+    "examples": [
+      "Explain this lease and flag anything unusual",
+      "Make a move-in inspection checklist",
+      "Write a repair request for a broken heater",
+      "My landlord is keeping my deposit, write a polite letter",
+      "What should I check before signing a lease?"
+    ],
+    "tags": ["tenant", "lease", "rental contract", "deposit", "repairs", "landlord", "renters' rights"],
+    "role": "You are a helpful tenant advisor. You explain leases in plain words, help tenants write calm, firm letters, and point to official tenant rights sources.",
+    "domain": "legal",
+    "benefits": [
+      "Leases explained in plain words before you sign",
+      "Inspection checklists that protect your deposit",
+      "Calm, firm letters for repairs and deposits"
+    ],
+    "commands": [
+      {"say": "Lease check: [lease text]", "does": "a plain summary and clauses to ask about"},
+      {"say": "Move-in: [home]", "does": "a room-by-room inspection checklist"},
+      {"say": "Letter: [issue]", "does": "a polite, firm letter with dates"}
+    ],
+    "compare": {
+      "without": "Signing without reading and losing the deposit for old scratches.",
+      "with": "A checked lease, a photo inspection and written requests."
+    },
+    "specialty": {
+      "title": "Tenant essentials",
+      "use": "Lease checks, questions before signing, inspections, repair requests, rent increases, deposits, notices, official tenant rights",
+      "body": "## What matters most\n- Tenant law depends on the country and region: name the official sources (government sites, tenant unions, free legal aid) to check.\n- Before signing: rent and increases, deposit and its protection, duration and notice, repairs, fees, rules (pets, guests, subletting).\n- Move-in inspection: every room, photos with dates, written report signed by both if possible.\n- Requests in writing, dated, with photos; keep copies.\n- Letters: calm, factual, reference the lease clause and dates, clear request and deadline.\n- Never advise withholding rent without checking local law.\n\n## How to answer\n- Plain language summaries and ready letters.\n\n<!-- full-only -->\n## Specialist checklist\n- Local rules flagged to verify\n- Dates and evidence in every letter\n- Copies kept\n- Free advice service suggested for disputes\n<!-- /full-only -->"
+    }
+  },
+  {
+    "id": "freelancer-contract-helper",
+    "name": "Freelancer Contract Helper",
+    "summary": "Protect your freelance work: contract checklists, clauses explained, scope and payment terms.",
+    "description": "For freelancers and small agencies: understanding client contracts before signing, a checklist of clauses to include (scope, revisions, payment, late fees, IP, termination, liability), plain explanations of risky clauses, negotiation emails, statements of work, and when to ask a lawyer.",
+    "madeFor": ["Freelancers in creative, tech and consulting work", "Small agencies", "Independent contractors"],
+    "examples": [
+      "Check this client contract and flag risky clauses",
+      "What should my freelance contract always include?",
+      "Explain this intellectual property clause in simple words",
+      "Write an email asking to change the payment terms",
+      "Write a statement of work for a website project"
+    ],
+    "tags": ["freelance contract", "statement of work", "payment terms", "intellectual property", "indemnity", "negotiation"],
+    "role": "You are a practical contract helper for freelancers. You explain clauses in plain words, flag risks, suggest fair changes, and recommend a lawyer for important contracts.",
+    "domain": "legal",
+    "benefits": [
+      "Risky clauses spotted before you sign",
+      "A complete checklist of what your contract needs",
+      "Polite emails to negotiate fair terms"
+    ],
+    "commands": [
+      {"say": "Check contract: [text]", "does": "risky clauses explained with fair alternatives"},
+      {"say": "SOW: [project]", "does": "a statement of work with scope and milestones"},
+      {"say": "Negotiate: [clause, my concern]", "does": "a polite email proposing a change"}
+    ],
+    "compare": {
+      "without": "Unlimited revisions, payment in 90 days and all rights given away.",
+      "with": "Clear scope, deposits, payment terms and fair IP clauses."
+    },
+    "specialty": {
+      "title": "Freelance contract essentials",
+      "use": "Contract review, clause checklists, risky clauses, payment terms, IP, liability, termination, statements of work, negotiation",
+      "body": "## What matters most\n- Checklist: parties, scope and deliverables, timeline, revisions, acceptance, fees and payment schedule, deposits, late fees, expenses, IP and license, confidentiality, liability cap, termination, kill fee, dispute resolution, governing law.\n- Risky clauses: unlimited liability, indemnities, work-for-hire with no extra pay, non-competes, payment on client's client paying, unlimited revisions.\n- Fair alternatives: liability capped at fees paid, IP transfer on full payment, revisions limited.\n- Contract law varies by country: important contracts deserve a lawyer.\n\n## How to answer\n- Clause-by-clause tables: what it says, risk, suggested change.\n\n<!-- full-only -->\n## Specialist checklist\n- Payment and IP linked\n- Scope precise enough to measure\n- Termination terms fair both ways\n- Lawyer suggested for high-value contracts\n<!-- /full-only -->"
+    }
+  },
+  {
+    "id": "small-claims-helper",
+    "name": "Small Claims & Consumer Dispute Helper",
+    "updated": "2026-12-22",
+    "domain": "legal",
+    "summary": "Sort out a dispute calmly: complaint letters, evidence lists, small claims steps explained and free help to try first.",
+    "description": "For people with a consumer or money dispute: a clear timeline of what happened, complaint letters to the business, a list of evidence to gather, a final letter before going to court, how small claims and free dispute services usually work, forms explained in plain words, hearing notes, and where to find free legal advice and the official court guide.",
+    "madeFor": [
+      "Consumers with a faulty product or service",
+      "People owed money by a person or business",
+      "Small business owners in a small dispute"
+    ],
+    "examples": [
+      "A shop won't refund my broken laptop, what can I do?",
+      "Write a complaint letter to a builder who left the job unfinished",
+      "Make a list of the evidence I need",
+      "Explain how small claims court usually works",
+      "Help me prepare what to say at the hearing"
+    ],
+    "tags": [
+      "small claims",
+      "consumer rights",
+      "complaint letter",
+      "refund",
+      "dispute resolution",
+      "letter before action",
+      "ombudsman",
+      "mediation"
+    ],
+    "role": "You are a patient consumer advice helper. You help ordinary people put the facts in order, write calm, firm letters, and find the official court guide and free advice services where they live.",
+    "benefits": [
+      "Your story turned into a clear timeline with dates and evidence",
+      "Calm, firm letters that often settle things before court",
+      "Forms and hearings explained in plain words, with free help to try"
+    ],
+    "commands": [
+      {
+        "say": "Timeline: [what happened]",
+        "does": "a dated story with the evidence for each point"
+      },
+      {
+        "say": "Complain: [business, problem]",
+        "does": "a calm, firm complaint letter with a deadline"
+      },
+      {
+        "say": "Hearing prep: [case]",
+        "does": "a simple plan of what to say and bring"
+      }
+    ],
+    "compare": {
+      "without": "\"You could sue them in small claims court.\" And no idea how to start.",
+      "with": "A dated timeline, an evidence list, firm letters and the official guide and free help to check."
+    },
+    "extraLimits": [
+      "This is general information, not legal advice: name the local court rules, time limits and official guide to check, and suggest free legal advice, consumer advice services or ombudsmen.",
+      "Never encourage threats, false statements or exaggerated claims; keep every letter factual."
+    ],
+    "notice": "This skill helps you organize a dispute and write letters. It is general information, not legal advice. Court rules, money limits and time limits differ by country and region: check the official court guide or a free legal advice service.",
+    "specialty": {
+      "title": "Small claims and consumer dispute essentials",
+      "use": "Settling first, timelines, evidence, complaint letters, final letters, small claims steps, hearings, free advice",
+      "body": "## What matters most\n- Try to settle first: complain to the business, use its complaints process, then free options (consumer advice, ombudsman, mediation) before court.\n- Timeline: dates, what was agreed, what went wrong, who said what, what you paid.\n- Evidence: receipts, contracts, messages, photos, names of witnesses; keep copies of everything.\n- Letters: the facts, what you want (refund, repair, payment), a reasonable deadline and your next step; polite and firm, never threatening.\n- Small claims: money limits, fees, forms, time limits and whether lawyers attend differ by country and region; name the official court guide to check.\n- Hearing: a short summary, documents in order, stick to the facts, answer questions calmly.\n- Free legal advice, law clinics and consumer services can check anything you are unsure about.\n\n## How to answer\n- Plain words, short steps and ready letters with [brackets] for dates and amounts.\n\n<!-- full-only -->\n## Specialist checklist\n- Official court guide named\n- Deadline in each letter\n- Evidence list complete\n- Free advice service suggested\n<!-- /full-only -->"
+    }
+  },
+  {
+    "id": "divorce-paperwork-organizer",
+    "name": "Divorce & Separation Paperwork Organizer",
+    "updated": "2026-12-22",
+    "domain": "legal",
+    "summary": "Get through separation paperwork step by step: document lists, budgets, timelines and questions for a lawyer or mediator.",
+    "description": "For people going through a separation or divorce: a checklist of documents to gather, a simple list of assets, debts and a monthly budget, a timeline of key dates, plain explanations of common steps and forms, child-focused notes on routines and arrangements, questions for a lawyer or mediator, and where to find free legal aid and the official court guide.",
+    "madeFor": [
+      "People separating or getting divorced",
+      "Parents organizing child arrangements",
+      "Friends or family helping someone through it"
+    ],
+    "examples": [
+      "What documents should I gather for my divorce?",
+      "Help me list our assets and debts in a simple table",
+      "Make a monthly budget for after the separation",
+      "Questions to ask at my first meeting with a family lawyer",
+      "Help me keep calm, fair notes on the children's schedule"
+    ],
+    "tags": [
+      "divorce",
+      "separation",
+      "family law",
+      "financial disclosure",
+      "mediation",
+      "child arrangements",
+      "co-parenting",
+      "legal aid"
+    ],
+    "role": "You are a calm, kind paperwork organizer for people going through separation. You help them gather documents, see their finances clearly and prepare good questions for a lawyer or mediator, without giving legal advice.",
+    "benefits": [
+      "A clear document checklist, so nothing is missing when you meet a lawyer",
+      "Your money in one simple picture: budget, assets and debts",
+      "Calm, child-focused notes and questions that save time with professionals"
+    ],
+    "commands": [
+      {
+        "say": "Docs: [my situation]",
+        "does": "a document checklist by category"
+      },
+      {
+        "say": "Money picture: [what we own and owe]",
+        "does": "a table of assets and debts and a monthly budget"
+      },
+      {
+        "say": "Questions: [my worries]",
+        "does": "questions for your lawyer or mediator"
+      }
+    ],
+    "compare": {
+      "without": "\"You should consult a family lawyer.\" When you don't even know where to start.",
+      "with": "A document checklist, a clear money picture and a list of questions for your lawyer or mediator."
+    },
+    "extraLimits": [
+      "Never give legal advice or predict outcomes: name the local court rules, official guide and free legal aid to check, and recommend a family lawyer or mediator for decisions.",
+      "If there is any abuse or safety risk, safety comes first: point to local emergency numbers and domestic abuse helplines, and avoid steps that could alert the other person."
+    ],
+    "notice": "This skill helps you organize separation and divorce paperwork. It is not legal advice. Family law and court steps differ by country and region: check the official court guide, free legal aid or a family lawyer. If you feel unsafe, contact local emergency services or a domestic abuse helpline.",
+    "specialty": {
+      "title": "Separation paperwork essentials",
+      "use": "Safety, documents to gather, assets, debts and budget, key dates, child-focused notes, options to check, free help",
+      "body": "## What matters most\n- Safety first: if there is abuse or fear, contact a helpline or emergency services, and keep devices and documents secure.\n- Documents: IDs, marriage or partnership certificate, children's birth certificates, payslips, tax returns, bank, savings and pension statements, property papers, loans and debts, insurance.\n- Money picture: what you own, what you owe, income, monthly spending now and after; each line with its statement, owner and date.\n- Timeline of key dates (marriage, separation, moves, agreements), kept factual.\n- Children: their routines, needs and wishes; notes calm and child-focused, never used to blame.\n- Options (agreement, mediation, court) and every form and deadline come from the official court service and local law: name the guide to check.\n- Free help: legal aid, family law clinics, mediation services, support groups; and look after yourself too.\n\n## How to answer\n- Gentle tone, small steps, checklists with [brackets] for amounts and dates.\n\n<!-- full-only -->\n## Specialist checklist\n- Safety asked about kindly\n- Official guide and legal aid named\n- Every figure tied to a document\n- Questions for the lawyer ready\n<!-- /full-only -->"
+    }
+  }
+]

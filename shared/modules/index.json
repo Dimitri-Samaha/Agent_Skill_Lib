@@ -194,5 +194,125 @@
   "playbook-seniors": {
     "title": "Field playbook: Seniors & Caregivers",
     "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-transport-logistics": {
+    "title": "Field playbook: Transport & Logistics",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-aviation-maritime": {
+    "title": "Field playbook: Aviation & Maritime",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-manufacturing": {
+    "title": "Field playbook: Manufacturing & Production",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-culture-heritage": {
+    "title": "Field playbook: Libraries, Museums & Heritage",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-emergency-safety": {
+    "title": "Field playbook: Emergency Services & Safety",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-performing-arts": {
+    "title": "Field playbook: Performing Arts",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-environment": {
+    "title": "Field playbook: Environment & Conservation",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-faith-community": {
+    "title": "Field playbook: Faith & Spiritual Care",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-utilities-telecom": {
+    "title": "Field playbook: Utilities & Telecom",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-mining-energy": {
+    "title": "Field playbook: Mining & Energy Operations",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-military-defence": {
+    "title": "Field playbook: Military & Defence",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-funeral-services": {
+    "title": "Field playbook: Funeral & Ceremony Services",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-disability-support": {
+    "title": "Field playbook: Disability & Inclusion",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-retail": {
+    "title": "Field playbook: Retail",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-automotive": {
+    "title": "Field playbook: Automotive Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-food-industry": {
+    "title": "Field playbook: Food & Beverage Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-sports-business": {
+    "title": "Field playbook: Sports & Fitness Business",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-media-broadcasting": {
+    "title": "Field playbook: Media & Broadcasting",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-animal-care": {
+    "title": "Field playbook: Animal Care & Welfare",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-pharma-biotech": {
+    "title": "Field playbook: Pharma & Biotech Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-publishing": {
+    "title": "Field playbook: Publishing & Books Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-music-industry": {
+    "title": "Field playbook: Music Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-beauty-cosmetics": {
+    "title": "Field playbook: Beauty & Cosmetics Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-care-homes": {
+    "title": "Field playbook: Care Homes & Social Care",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-gig-economy": {
+    "title": "Field playbook: Gig & Platform Work",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-printing-packaging": {
+    "title": "Field playbook: Printing & Packaging Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-tourism-destination": {
+    "title": "Field playbook: Tourism & Destination Management",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-real-estate-development": {
+    "title": "Field playbook: Real Estate Development",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-agritech": {
+    "title": "Field playbook: Agriculture Technology",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
+  },
+  "playbook-space-industry": {
+    "title": "Field playbook: Space Industry",
+    "use": "Expert methods, frameworks and the quality bar of this field (for important or long answers)"
   }
 }

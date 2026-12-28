@@ -187,6 +187,91 @@
       }
     },
     {
+      "id": "maths-teacher",
+      "name": "Maths Teacher",
+      "domain": "education",
+      "icon": "book",
+      "parent": "teacher",
+      "kit": "education-kit",
+      "madeFor": [
+        "Maths teachers"
+      ],
+      "summary": "MOCK: a specialised version of Teacher, for maths lessons.",
+      "description": "MOCK: a specialised skill (it has a parent), made for testing the website.",
+      "examples": [
+        "Plan a lesson on fractions"
+      ],
+      "modules": [
+        "Maths lessons"
+      ],
+      "version": "1.0.0",
+      "updated": "2026-12-20",
+      "editions": {
+        "simple": {
+          "targets": {
+            "claude": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-claude.zip",
+                  "sizeBytes": 617
+                },
+                "code": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-claude.zip",
+                  "sizeBytes": 617
+                }
+              }
+            },
+            "gemini": {
+              "variants": {
+                "app": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-gemini.zip",
+                  "sizeBytes": 561
+                },
+                "chrome": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-gemini.zip",
+                  "sizeBytes": 561
+                },
+                "cli": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-claude.zip",
+                  "sizeBytes": 617
+                }
+              }
+            },
+            "chatgpt": {
+              "variants": {
+                "personal": {
+                  "type": "chatgpt-project",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-chatgpt-personal.zip",
+                  "sizeBytes": 843,
+                  "instructions": "skills/maths-teacher/simple/maths-teacher-simple-chatgpt-personal-instructions.txt"
+                },
+                "work": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-chatgpt-work.zip",
+                  "sizeBytes": 617
+                },
+                "codex": {
+                  "type": "zip",
+                  "path": "skills/maths-teacher/simple/maths-teacher-simple-chatgpt-work.zip",
+                  "sizeBytes": 617
+                }
+              }
+            },
+            "universal": {
+              "type": "text",
+              "path": "skills/maths-teacher/simple/maths-teacher-simple-universal.txt",
+              "sizeBytes": 631
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "restaurant",
       "name": "Restaurant",
       "domain": "food",
@@ -410,6 +495,11 @@
         "type": "text",
         "path": "kits/education-kit/education-kit-kit-rules.txt",
         "chars": 187
+      },
+      "personalize": {
+        "type": "text",
+        "path": "kits/education-kit/education-kit-kit-personalize-prompt.txt",
+        "chars": 80
       }
     }
   ],

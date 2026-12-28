@@ -1,0 +1,67 @@
+[
+  {
+    "id": "faith-community-kit",
+    "name": "Faith and Spiritual Care Kit",
+    "group": "faith-community",
+    "icon": "people",
+    "summary": "Your tradition, community and role set once, so every talk, letter and plan fits your faith and your people.",
+    "description": "A generic answer rarely fits a faith community. This kit tells your AI your tradition, texts, community and role, so sermons, pastoral words, services and notices respect your practice, and safeguarding and referrals are never forgotten.",
+    "madeFor": [
+      "Faith leaders of every tradition",
+      "Chaplains and spiritual care teams",
+      "Youth leaders and religious educators",
+      "Community administrators and volunteers"
+    ],
+    "changes": [
+      "Talks built on your own texts and tradition",
+      "Pastoral words that are gentle, with no pressure",
+      "Orders of service and event plans ready to use",
+      "Safeguarding and referral steps included",
+      "Personal details kept out"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I am a [pastor / imam / rabbi / priest / chaplain / volunteer / ...] in the [tradition, branch] tradition, serving [community or setting] in [country], in [languages]."
+      ],
+      "style": [
+        "Warm, humble and clear; use the vocabulary of my tradition."
+      ],
+      "formats": [
+        "Talks: one message, text, story, application, closing, timing.",
+        "Events: task | owner | deadline, with safety and accessibility."
+      ],
+      "always": [
+        "Mark quotations and verses for me to check in my own texts.",
+        "Say when practice differs between traditions or branches.",
+        "Include safeguarding steps when children or vulnerable adults are involved."
+      ],
+      "never": [
+        "Never push one faith over another.",
+        "Never give medical, legal or mental health advice: suggest who to refer to."
+      ],
+      "askFirst": [
+        "Ask about my tradition's practice only when it changes the answer."
+      ]
+    },
+    "templates": [
+      {
+        "id": "order-of-service",
+        "title": "Order of service",
+        "body": "Occasion: \nDate, time, place: \nLed by: \n\n1. Welcome\n2. Opening (prayer, song or reflection)\n3. Readings: \n4. Talk or sermon: \n5. Tribute or ritual: \n6. Closing and blessing\n7. Notices and thanks\n\nTimings: \nMusic: \nAccessibility notes: "
+      },
+      {
+        "id": "pastoral-follow-up",
+        "title": "Pastoral follow-up note",
+        "body": "Date: \nInitials only: \nWhat they shared (their words, minimal): \nSupport offered: \nReferral (who, consent given): \nNext contact: "
+      }
+    ],
+    "headline": "Talks, pastoral care and community life, in the words of your own tradition.",
+    "benefits": [
+      "Talks, services and letters that fit your faith and your people",
+      "Safeguarding and referral steps never forgotten"
+    ],
+    "before": "\"Here is a general message about love and kindness.\"",
+    "after": "\"Message: hope is trust, not denial. Text: [your passage, to check]. A story, 2 points, one action this week. 12 min.\"",
+    "updated": "2026-12-22"
+  }
+]

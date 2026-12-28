@@ -1,0 +1,166 @@
+{
+  "id": "teacher",
+  "name": "Teacher",
+  "domain": "education",
+  "icon": "book",
+  "madeFor": [
+    "Primary and secondary teachers",
+    "Tutors and trainers",
+    "Parents who homeschool"
+  ],
+  "summary": "Plan lessons, give feedback on student work and write to parents.",
+  "description": "Helps teachers prepare lessons, write clear and kind feedback on student work, and draft messages to parents. It adapts to the age of your students and the subject you teach.",
+  "examples": [
+    "Plan a 45-minute lesson on fractions for 10-year-olds",
+    "Write feedback for this student essay",
+    "Draft a message to parents about a missed assignment"
+  ],
+  "modules": [
+    "Lesson planning",
+    "Grading feedback",
+    "Parent communication",
+    "Email writing"
+  ],
+  "kit": "education-kit",
+  "compare": {
+    "without": "MOCK: a generic lesson that ignores your students' age and your time.",
+    "with": "MOCK: a ready lesson with timing, activities and an exit ticket."
+  },
+  "benefits": [
+    "MOCK: lessons fit your students' age and your time, without explaining it each time",
+    "MOCK: shortcuts give a ready lesson plan or quiz in one message",
+    "MOCK: every answer is checked against a teacher's checklist"
+  ],
+  "commands": [
+    {
+      "say": "Lesson plan: [topic], [age], [minutes]",
+      "does": "MOCK: a complete lesson with timing and activities"
+    },
+    {
+      "say": "Quiz: [topic], [number of questions]",
+      "does": "MOCK: a quiz with answers"
+    },
+    {
+      "say": "Feedback: [paste the student's work]",
+      "does": "MOCK: kind, clear feedback with next steps"
+    }
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-20",
+  "editions": {
+    "full": {
+      "targets": {
+        "claude": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/teacher/full/teacher-full-claude.zip",
+              "sizeBytes": 1518
+            },
+            "code": {
+              "type": "zip",
+              "path": "skills/teacher/full/teacher-full-claude.zip",
+              "sizeBytes": 1518
+            }
+          }
+        },
+        "gemini": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/teacher/full/teacher-full-gemini.zip",
+              "sizeBytes": 1438
+            },
+            "chrome": {
+              "type": "zip",
+              "path": "skills/teacher/full/teacher-full-gemini.zip",
+              "sizeBytes": 1438
+            }
+          }
+        },
+        "chatgpt": {
+          "variants": {
+            "personal": {
+              "type": "chatgpt-project",
+              "path": "skills/teacher/full/teacher-full-chatgpt-personal.zip",
+              "sizeBytes": 978,
+              "instructions": "skills/teacher/full/teacher-full-chatgpt-personal-instructions.txt"
+            },
+            "work": {
+              "type": "zip",
+              "path": "skills/teacher/full/teacher-full-chatgpt-work.zip",
+              "sizeBytes": 1518
+            }
+          }
+        },
+        "universal": {
+          "type": "text",
+          "path": "skills/teacher/full/teacher-full-universal.txt",
+          "sizeBytes": 1277
+        }
+      }
+    },
+    "simple": {
+      "targets": {
+        "claude": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-claude.zip",
+              "sizeBytes": 1522
+            },
+            "code": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-claude.zip",
+              "sizeBytes": 1522
+            }
+          }
+        },
+        "gemini": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-gemini.zip",
+              "sizeBytes": 1442
+            },
+            "chrome": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-gemini.zip",
+              "sizeBytes": 1442
+            },
+            "cli": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-claude.zip",
+              "sizeBytes": 1522
+            }
+          }
+        },
+        "chatgpt": {
+          "variants": {
+            "personal": {
+              "type": "chatgpt-project",
+              "path": "skills/teacher/simple/teacher-simple-chatgpt-personal.zip",
+              "sizeBytes": 979,
+              "instructions": "skills/teacher/simple/teacher-simple-chatgpt-personal-instructions.txt"
+            },
+            "work": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-chatgpt-work.zip",
+              "sizeBytes": 1522
+            },
+            "codex": {
+              "type": "zip",
+              "path": "skills/teacher/simple/teacher-simple-chatgpt-work.zip",
+              "sizeBytes": 1522
+            }
+          }
+        },
+        "universal": {
+          "type": "text",
+          "path": "skills/teacher/simple/teacher-simple-universal.txt",
+          "sizeBytes": 1287
+        }
+      }
+    }
+  }
+}

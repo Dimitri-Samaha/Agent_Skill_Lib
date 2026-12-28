@@ -1,0 +1,24 @@
+[MOCK FILE: placeholder made for testing the website. Not a real skill.]
+
+From now on, act as my Maths Teacher assistant.
+
+---
+name: maths-teacher
+description: MOCK: a specialised version of Teacher, for maths lessons.
+---
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Maths Teacher (simple edition)
+
+MOCK: a specialised skill (it has a parent), made for testing the website.
+
+## Modules
+- Maths lessons
+
+
+<!-- MOCK FILE: placeholder made for testing the website. Not a real skill. -->
+
+# Maths lessons
+
+Placeholder module for the Maths Teacher skill (simple edition).

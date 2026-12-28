@@ -1,0 +1,67 @@
+[
+  {
+    "id": "gig-economy-kit",
+    "name": "Gig and Platform Work Kit",
+    "group": "gig-economy",
+    "icon": "briefcase",
+    "summary": "Your apps, city and vehicle set once, so plans, earnings checks and messages fit how you really work.",
+    "description": "Gig work pays better when you know your real numbers. This kit tells your AI which apps you use, where and how you travel, so shift plans, earnings checks and messages to customers and support are practical and safe, and name what to verify about taxes and status.",
+    "madeFor": [
+      "Delivery riders and drivers",
+      "Ride-hailing drivers",
+      "Task app helpers",
+      "Online freelancers on marketplaces"
+    ],
+    "changes": [
+      "True hourly pay after costs, with the maths",
+      "Road safety and rest built into every plan",
+      "Calm, factual messages to customers and support",
+      "Tax, status and insurance points named to verify",
+      "No tricks against platform rules, no fake reviews"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work on [delivery / ride / task / freelance] apps in [city, country] by [bike / e-bike / scooter / car / on foot / online], about [hours] a week, [full time / alongside another job]."
+      ],
+      "style": [
+        "Short and practical: I often read on my phone between jobs."
+      ],
+      "formats": [
+        "Earnings: date | app | hours | gross | costs | net per hour.",
+        "Messages: short, polite, with facts and order IDs."
+      ],
+      "always": [
+        "Put road and personal safety first.",
+        "Name what to verify about tax, status and insurance in my country."
+      ],
+      "never": [
+        "Never suggest breaking traffic law or platform rules to earn more.",
+        "Never help with fake reviews, ratings or accounts."
+      ],
+      "askFirst": [
+        "Ask about my costs only if the earnings answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "weekly-earnings-log",
+        "title": "Weekly earnings log",
+        "body": "| Date | App | Hours logged in | Jobs | Gross | Tips | Km | Costs | Net | Net per hour |\n|---|---|---|---|---|---|---|---|---|---|\n\nWeekly total: \nBest time blocks: \nReceipts saved: yes / no"
+      },
+      {
+        "id": "support-message",
+        "title": "Message to platform support",
+        "body": "Account or ID: \nOrder or trip ID and date: \nWhat happened: \nWhat I am asking for: \nEvidence attached: \nThank you, [name]"
+      }
+    ],
+    "headline": "Safer shifts, true earnings and clean records on every app you use.",
+    "benefits": [
+      "Shift plans and earnings checks based on your own apps and costs",
+      "Ready-to-send appeals and customer replies that stay calm and factual",
+      "Records kept clean for tax time and your accountant"
+    ],
+    "before": "\"Just work the peak hours and accept more orders to earn more.\"",
+    "after": "\"Friday evenings pay you 14 an hour after costs, Tuesday mornings 6: drop Tuesday, add Sunday lunch, and take a 20-minute break every 3 hours.\"",
+    "updated": "2026-12-22"
+  }
+]

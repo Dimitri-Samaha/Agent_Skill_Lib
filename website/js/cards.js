@@ -12,13 +12,29 @@ function card({ icon, href, title, text, extra, className = "" }) {
   );
 }
 
-export function skillCard(skill, domain) {
+const skillUrl = (skill) => `/skill.html?id=${encodeURIComponent(skill.id)}`;
+
+/** children: its specialised versions (CONTRACT.md 10), shown as small links inside the card. */
+export function skillCard(skill, domain, children = []) {
   return card({
     icon: skill.icon || domain?.icon,
-    href: `/skill.html?id=${encodeURIComponent(skill.id)}`,
+    href: skillUrl(skill),
     title: skill.name,
     text: skill.summary,
+    extra: children.length ? specialisedLinks(children, "Specialised versions") : null,
+    className: children.length ? "family-card" : "",
   });
+}
+
+/** A short list of links to specialised skills (light: chips, not cards). */
+export function specialisedLinks(skills, label) {
+  const id = `spec-${Math.random().toString(36).slice(2, 8)}`;
+  return h(
+    "div",
+    { class: "spec-links" },
+    h("p", { class: "spec-label", id }, label),
+    h("ul", { class: "spec-chips", "aria-labelledby": id }, skills.map((s) => h("li", {}, h("a", { href: skillUrl(s) }, s.name))))
+  );
 }
 
 /** domain: shown as a small label, for lists that mix kits of several fields. */
@@ -42,21 +58,4 @@ export function guideCard(guide) {
     extra: guide.readingMinutes ? h("p", { class: "card-meta" }, `${guide.readingMinutes}-minute read`) : null,
     className: "guide-card",
   });
-}
-
-/** Two cards side by side: the plain AI, then the AI with the skill or kit. Shared with the kit page. */
-export function compareSection({ without, with: withIt }, leftLabel, rightLabel, quoted = false) {
-  const text = (t) => (quoted ? h("q", {}, t.replace(/^["“]|["”]$/g, "")) : t);
-  return h(
-    "section",
-    { class: "skill-section compare", "aria-labelledby": "compare-title" },
-    h("h2", { id: "compare-title", class: "visually-hidden" }, `${leftLabel} vs ${rightLabel.toLowerCase()}`),
-    h(
-      "div",
-      { class: "compare-grid" },
-      h("div", { class: "compare-card compare-without" }, h("p", { class: "compare-label" }, leftLabel), h("p", { class: "compare-text" }, text(without))),
-      h("span", { class: "compare-arrow", "aria-hidden": "true" }, "→"),
-      h("div", { class: "compare-card compare-with" }, h("p", { class: "compare-label" }, h("span", { html: iconSvg("sparkle", 16) }), rightLabel), h("p", { class: "compare-text" }, text(withIt)))
-    )
-  );
 }

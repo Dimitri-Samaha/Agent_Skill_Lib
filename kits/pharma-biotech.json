@@ -1,0 +1,67 @@
+[
+  {
+    "id": "pharma-biotech-kit",
+    "name": "Pharma and Biotech Kit",
+    "group": "pharma-biotech",
+    "icon": "chart",
+    "summary": "Your products, markets and SOPs set once, so every document names its regulation and sticks to the data.",
+    "description": "Pharma and biotech work is controlled by regulations, guidance and company procedures. This kit tells your AI your products, agencies and templates, so dossiers, safety documents and medical texts come out structured, accurate and clear about what must be verified.",
+    "madeFor": [
+      "Regulatory affairs and pharmacovigilance teams",
+      "Medical writers and publication teams",
+      "Market access and HTA specialists",
+      "Device and biotech start-up teams"
+    ],
+    "changes": [
+      "Regulations named with the version to verify",
+      "Only the data you give, gaps flagged",
+      "Claims kept within the approved label",
+      "Documents in the standard structure",
+      "Safety issues sent to the right procedure"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work in [regulatory affairs / pharmacovigilance / medical writing / market access / ...] on [product type] for [markets and agencies], following [company templates and SOPs]."
+      ],
+      "style": [
+        "Formal, neutral and precise; no promotional words."
+      ],
+      "formats": [
+        "Trackers as tables: item | requirement source | owner | due | status.",
+        "Documents in the standard headings of the named guideline or template."
+      ],
+      "always": [
+        "Name the regulation, guideline or SOP behind each requirement.",
+        "Mark missing data or sources as [to confirm].",
+        "Send possible safety issues to the pharmacovigilance procedure."
+      ],
+      "never": [
+        "Never invent data, references, requirements or timelines.",
+        "Never make claims beyond the evidence or the approved label."
+      ],
+      "askFirst": [
+        "Ask for the market and agency only if the answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "submission-tracker",
+        "title": "Submission tracker",
+        "body": "Product: \nSubmission type and market: \nTarget date: \n\n| Document / section | Requirement source | Owner | Due | Status | Gaps |\n|---|---|---|---|---|---|\n\nReview and sign-off dates: \nPublishing date: "
+      },
+      {
+        "id": "document-qc-log",
+        "title": "Document QC log",
+        "body": "Document and version: \nSource documents: \nReviewer: \n\n| Location | Text says | Source says | Issue | Fix | Severity | Done |\n|---|---|---|---|---|---|---|\n"
+      }
+    ],
+    "headline": "Dossiers, safety documents and medical texts true to the data and the rules.",
+    "benefits": [
+      "Every requirement tied to a named regulation or SOP, never from memory",
+      "Text that matches the source data, with every gap flagged"
+    ],
+    "before": "\"You will need to report it to the regulator within a few days.\"",
+    "after": "\"Timeline: from day zero per [regulation] and SOP [ref], seriousness to confirm by the medical reviewer, case due [date].\"",
+    "updated": "2026-12-22"
+  }
+]

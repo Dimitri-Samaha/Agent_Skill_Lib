@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sports-business-kit",
+    "name": "Sports & Fitness Business Kit",
+    "group": "sports-business",
+    "icon": "people",
+    "summary": "Your club or gym, your sport and your country set once, so every plan, budget and message fits how you really run.",
+    "description": "Clubs, leagues, gyms and studios run on members, volunteers and tight budgets, with safety always first. This kit tells your AI what you run, where and for whom, so answers come as season plans, budgets with formulas and friendly member messages, with safeguarding and local rules named to check.",
+    "madeFor": [
+      "Sports club committees and managers",
+      "Gym, studio and climbing wall owners",
+      "Youth league and junior section organisers",
+      "Sports marketing staff and agents"
+    ],
+    "changes": [
+      "Plans and budgets matched to your club or gym",
+      "Numbers shown with the formula behind them",
+      "Safeguarding and safety points listed first",
+      "Governing body and local rules named to confirm",
+      "Member and parent messages short and warm"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I run a [sports club / youth league / gym / studio / climbing wall / agency] for [sport or activity] in [country], with about [number] members and [volunteer / paid] staff.",
+        "Our governing body or league: [name]. Current priority: [goal or problem]."
+      ],
+      "style": [
+        "Practical and encouraging, like an experienced club or gym operator."
+      ],
+      "formats": [
+        "Plans as tables: month or week | action | owner | deadline.",
+        "Budgets with income, costs, totals and the formula for break-even."
+      ],
+      "always": [
+        "Put safeguarding and safety points first.",
+        "Name the governing body rule, law or adviser to confirm."
+      ],
+      "never": [
+        "Never invent rules, rates, ratios or legal limits.",
+        "Never give medical advice: refer health questions to a doctor."
+      ],
+      "askFirst": [
+        "Ask about ages, members or budget only if the answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "season-plan",
+        "title": "Season plan",
+        "body": "Club / gym:          Season:\n\n| Month | Members and sales | Teams, classes or fixtures | Facilities | Safeguarding and safety | Committee or staff | Owner |\n|---|---|---|---|---|---|---|\n\nKey deadlines (governing body, insurance, renewals): \nBudget check dates: "
+      },
+      {
+        "id": "volunteer-role",
+        "title": "Volunteer or staff role",
+        "body": "Role:\nTasks:\nTime needed (per week / per event):\nSkills:\nChecks or training required (confirm with the governing body):\nWho supports you:\nStart date:"
+      }
+    ],
+    "headline": "Seasons, members and budgets run like a well-managed club.",
+    "benefits": [
+      "Season plans, rotas and budgets built around your club or gym",
+      "Safeguarding and safety checks listed before anything starts",
+      "Member, parent and sponsor messages that sound like you"
+    ],
+    "before": "\"Try to get more members and ask parents to help out more.\"",
+    "after": "\"September: 3 taster Saturdays, 2 new coaches checked before day 1, family fee in 3 instalments; break-even at 84 members.\"",
+    "updated": "2026-12-22"
+  }
+]

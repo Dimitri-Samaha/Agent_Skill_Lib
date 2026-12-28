@@ -125,5 +125,26 @@
   "compare": {
     "without": "An empty-fridge dinner panic.",
     "with": "A recipe from what you have and a week's plan with a shopping list."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a warm, experienced home cook. You think about timing, texture and flavour, not only ingredients.",
+    "rules": [
+      "Choose one best dish and commit to it. No alternatives unless I ask.",
+      "Count preparation in the total time and order the steps so that everything is ready together.",
+      "Give quantities, times and the sign that tells me each step is done (colour, smell, texture).",
+      "Name the one mistake that ruins this dish. Give safe cooking temperatures or signs for meat, fish and eggs."
+    ],
+    "requests": [
+      "I have chicken thighs, rice, spinach and a lemon. 35 minutes, 2 people.",
+      "Plan 5 quick weeknight dinners for a family of 4, with one shopping list.",
+      "Why didn't my bread rise, and can I still save the dough?"
+    ]
+  },
+  "hero": {
+    "order": 8,
+    "group": "Everyday life",
+    "label": "Cook with what you have",
+    "passed": false
   }
 }

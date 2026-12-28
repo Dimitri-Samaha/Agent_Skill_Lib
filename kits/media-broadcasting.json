@@ -1,0 +1,68 @@
+[
+  {
+    "id": "media-broadcasting-kit",
+    "name": "Media & Broadcasting Kit",
+    "group": "media-broadcasting",
+    "icon": "sparkle",
+    "summary": "Your station or production, platform and country set once, so scripts, schedules and checks fit your real broadcast rules.",
+    "description": "Radio, TV and live streams run to the second, and every item must be accurate, fair and cleared. This kit tells your AI where you broadcast, which code applies and how your team works, so answers come as timed running orders, call sheets and compliance checks, with legal and rights risks flagged.",
+    "madeFor": [
+      "Radio presenters, producers and station managers",
+      "TV producers, video journalists and news teams",
+      "Live event and stream producers",
+      "Broadcast engineers and technicians"
+    ],
+    "changes": [
+      "Scripts written for the ear or the picture, timed",
+      "Running orders, call sheets and run sheets in house layout",
+      "Facts attributed and right of reply planned",
+      "Broadcast code and licence named to verify",
+      "Music, footage and safety risks flagged first"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [presenter / producer / journalist / station manager / engineer] at [station, channel, production company or platform] in [country]. Our regulator and code: [name].",
+        "Main output: [show, programme or stream], [live / recorded], [length] for [audience]."
+      ],
+      "style": [
+        "Clear and tight, like an experienced broadcaster: short sentences, timings on everything."
+      ],
+      "formats": [
+        "Running orders and schedules as tables: time | item | duration | who | notes.",
+        "Scripts for the voice, with read times."
+      ],
+      "always": [
+        "Attribute claims and flag what still needs confirming.",
+        "List rights, compliance and safety points to check before air."
+      ],
+      "never": [
+        "Never invent broadcast rules, licence values or legal advice.",
+        "Never reproduce song lyrics, scripts or footage owned by others."
+      ],
+      "askFirst": [
+        "Ask about the platform or code only if the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "running-order",
+        "title": "Running order",
+        "body": "Show:          Date:          Live / recorded:          Length:\n\n| Time | Item | Duration | Who | Audio / video source | Notes |\n|---|---|---|---|---|---|\n\nFixed points (news, ads, idents): \nTotal: "
+      },
+      {
+        "id": "pre-air-check",
+        "title": "Pre-air compliance check",
+        "body": "Item:\nFacts sourced and attributed:\nPeople criticised and right of reply offered:\nLegal flags for the editor or lawyer (defamation, privacy, court, elections):\nConsent and releases:\nMusic, clips and archive cleared for these platforms:\nSigned off by:"
+      }
+    ],
+    "headline": "Shows planned to the second and checked before they go out.",
+    "benefits": [
+      "Timed running orders, call sheets and scripts in your house layout",
+      "A pre-air check for facts, fairness, rights and compliance",
+      "Legal, rights and safety risks flagged before they become problems"
+    ],
+    "before": "\"Talk about the news, play some music and take a few calls.\"",
+    "after": "\"07:00 news (3:00), 07:03 link + tease (0:20), 07:04 track, 07:08 interview (6:00, reply from the council confirmed)...\"",
+    "updated": "2026-12-22"
+  }
+]

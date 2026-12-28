@@ -1,0 +1,67 @@
+[
+  {
+    "id": "emergency-safety-kit",
+    "name": "Emergency Services and Safety Kit",
+    "group": "emergency-safety",
+    "icon": "heart",
+    "headline": "Reports, handovers and training notes that stand up after a long shift.",
+    "summary": "Your service, your role and your formats set once: clear reports, handovers, drills and debriefs.",
+    "description": "Fire, ambulance, rescue and security teams write a lot after the hard part is done. This kit tells your AI your service, role and formats so it writes factual reports, structured handovers and training material, and always points back to your protocols.",
+    "madeFor": [
+      "Firefighters and fire safety officers",
+      "Paramedics, EMTs and dispatchers",
+      "Security officers and event teams",
+      "Emergency planners and trainers"
+    ],
+    "changes": [
+      "Reports written as facts with times, not opinions",
+      "Handovers in the structure your service uses",
+      "Protocols and orders named, never replaced",
+      "Training and exam notes ready to revise",
+      "Wellbeing support offered after hard incidents"
+    ],
+    "benefits": [
+      "Incident reports and handovers in your service's format",
+      "Drills, checklists and study notes ready in minutes",
+      "Always points to your protocols, never invents them"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [firefighter / paramedic / dispatcher / security officer / planner] in [country, service] and use [report system or format]."
+      ],
+      "style": [
+        "Short, plain and factual; checklists I can use under pressure."
+      ],
+      "formats": [
+        "Reports: date, time, location, what I saw, what I did, who I told, outcome.",
+        "Handovers in [ATMIST / SBAR / our format]."
+      ],
+      "always": [
+        "Name the protocol, order or person that decides.",
+        "Remove names and personal details before I share anything."
+      ],
+      "never": [
+        "Never give real-time clinical doses or replace medical direction.",
+        "Never suggest tactics against people or ways around safety rules."
+      ],
+      "askFirst": [
+        "Ask for my service's format only if the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "incident-report",
+        "title": "Factual incident report",
+        "body": "Date and time: \nLocation: \nCalled by / reason: \nWhat I saw (facts only): \nWhat I did and when: \nWho I informed and when: \nHanded over to: \nOutcome: \nFollow-up needed: "
+      },
+      {
+        "id": "hot-debrief",
+        "title": "Short team debrief",
+        "body": "What was planned: \nWhat happened: \nWhat went well (keep): \nWhat to change: \nActions, owner, date: \nHow is everyone doing? Support offered: "
+      }
+    ],
+    "before": "\"I arrived and the situation was bad, we did what we could and then left.\"",
+    "after": "\"14:32 arrived. 14:34 two casualties found, one conscious. 14:41 handed over to crew 2 (ATMIST). Supervisor informed 14:50.\"",
+    "updated": "2026-12-22"
+  }
+]

@@ -59,6 +59,20 @@ SKILLS = [
         ],
     },
     {
+        "id": "maths-teacher",
+        "name": "Maths Teacher",
+        "domain": "education",
+        "icon": "book",
+        "parent": "teacher",
+        "kit": "education-kit",
+        "madeFor": ["Maths teachers"],
+        "summary": "MOCK: a specialised version of Teacher, for maths lessons.",
+        "description": "MOCK: a specialised skill (it has a parent), made for testing the website.",
+        "examples": ["Plan a lesson on fractions"],
+        "modules": ["Maths lessons"],
+        "editions": ["simple"],
+    },
+    {
         "id": "restaurant",
         "name": "Restaurant",
         "domain": "food",
@@ -221,6 +235,7 @@ def build_kits():
         z.writestr("education-kit-kit/rules.txt", KIT_RULES)
         z.writestr("education-kit-kit/HOW-TO-USE.txt", MOCK_NOTE)
         z.writestr("education-kit-kit/personalize-prompt.txt", MOCK_NOTE)
+    (base / "education-kit-kit-personalize-prompt.txt").write_text(MOCK_NOTE + "\n\nAsk me 5 short questions, then write my rules.", encoding="utf-8")
     return [
         {
             "id": "education-kit",
@@ -241,8 +256,37 @@ def build_kits():
             "skills": ["teacher"],
             "download": {"type": "zip", "path": "kits/education-kit/education-kit-kit.zip", "sizeBytes": zip_path.stat().st_size},
             "rules": {"type": "text", "path": "kits/education-kit/education-kit-kit-rules.txt", "chars": len(KIT_RULES)},
+            "personalize": {"type": "text", "path": "kits/education-kit/education-kit-kit-personalize-prompt.txt", "chars": 80},
         }
     ]
+
+
+LIGHT_FIELDS = ["id", "name", "domain", "icon", "summary", "madeFor", "tags", "parent", "kit"]
+
+
+def write_light_files(catalog):
+    """The light files of CONTRACT.md 11: catalog-index.json, meta.json and skills/<id>/page.json."""
+    light = []
+    for skill in catalog["skills"]:
+        page = f"skills/{skill['id']}/page.json"
+        (ROOT / page).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / page).write_text(json.dumps(skill, indent=2, ensure_ascii=False), encoding="utf-8")
+        entry = {k: skill[k] for k in LIGHT_FIELDS if k in skill}
+        if skill.get("notice"):
+            entry["notice"] = True
+        entry["editions"] = list(skill["editions"])
+        entry["page"] = page
+        light.append(entry)
+    index = {k: v for k, v in catalog.items() if k != "skills"}
+    index["skills"] = light
+    (ROOT / "catalog-index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
+    meta = {
+        "schemaVersion": catalog["schemaVersion"],
+        "generatedAt": catalog["generatedAt"],
+        "lastUpdated": catalog["lastUpdated"],
+        "counts": {k: len(catalog[k]) for k in ("skills", "domains", "kits", "guides")},
+    }
+    (ROOT / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
 def main():
@@ -266,6 +310,7 @@ def main():
         "guides": [],
     }
     (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_light_files(catalog)
     print(f"Mock dist written to {ROOT}")
 
 

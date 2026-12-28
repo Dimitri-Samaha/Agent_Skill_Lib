@@ -108,16 +108,18 @@ export function openDownloadDialog(skill, { preset = {}, onDelivered } = {}) {
     if (!app || !target || !target.path) return;
 
     const url = dataUrl(target.path);
-    startDownload(url);
+    // "fileName" (CONTRACT.md 12): several ways of using an AI share one file; save it under the right name.
+    const name = target.fileName || fileName(target.path);
+    startDownload(url, name);
 
     const parts = [];
     if (target.type === "chatgpt-project") {
-      parts.push(downloadStarted(url, target.sizeBytes, "It holds the 3 files you need."));
+      parts.push(downloadStarted(url, name, target.sizeBytes, "It holds the 3 files you need."));
       if (target.instructions) parts.push(textPanel(target.instructions, "Your short text for the Project", "You'll paste it into the Project's instructions (see the steps below). It's also in the zip, in instructions.txt."));
     } else if (target.type === "text") {
-      parts.push(downloadStarted(url, target.sizeBytes), textPanel(target.path, "Your text", "Copy it, then follow the steps below."));
+      parts.push(downloadStarted(url, name, target.sizeBytes), textPanel(target.path, "Your text", "Copy it, then follow the steps below."));
     } else {
-      parts.push(downloadStarted(url, target.sizeBytes));
+      parts.push(downloadStarted(url, name, target.sizeBytes));
     }
 
     const steps = h("div", { class: "dialog-tutorial" }, h("p", { class: "muted" }, "Loading the steps…"));
@@ -160,17 +162,17 @@ export function openDownloadDialog(skill, { preset = {}, onDelivered } = {}) {
     onDelivered?.({ appId: state.appId, variantId: state.variantId, editionId: state.editionId });
   }
 
-  function downloadStarted(url, sizeBytes, extra) {
+  function downloadStarted(url, name, sizeBytes, extra) {
     const size = sizeBytes ? ` (${formatSize(sizeBytes)})` : "";
     return h(
       "div",
       { class: "notice notice-ok", role: "status" },
-      h("p", {}, h("strong", {}, "Your download has started: "), `${fileName(url)}${size}. `, extra || ""),
+      h("p", {}, h("strong", {}, "Your download has started: "), `${name}${size}. `, extra || ""),
       h(
         "p",
         { class: "small" },
         "It goes to your Downloads folder. Didn't start? ",
-        h("a", { href: url, download: fileName(url) }, "Download it again"),
+        h("a", { href: url, download: name }, "Download it again"),
         "."
       )
     );

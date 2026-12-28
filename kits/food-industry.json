@@ -1,0 +1,67 @@
+[
+  {
+    "id": "food-industry-kit",
+    "name": "Food & Beverage Industry Kit",
+    "group": "food-industry",
+    "icon": "utensils",
+    "headline": "Labels, safety records and product plans that respect your local food law.",
+    "summary": "Your products, country and channels set once: labels, HACCP records and costings that fit your business.",
+    "description": "Food businesses live on safety and trust. This kit tells your AI what you make, where you sell and which country's rules apply, so it drafts labels, allergen matrices, HACCP records and costings that name the law to check and never invent limits or shelf lives.",
+    "madeFor": [
+      "Food and drink brand founders",
+      "Home, cottage and market food sellers",
+      "Food safety and quality managers",
+      "Small producers and product developers"
+    ],
+    "changes": [
+      "Allergens handled as a safety issue in every answer",
+      "Labels checked against your country's rules, named to verify",
+      "Limits and shelf lives taken from validated sources only",
+      "Costings with ingredients, packaging, labour and margins",
+      "Records in a format an inspector recognises"
+    ],
+    "benefits": [
+      "Labels and allergen checks built around your local law",
+      "HACCP records and checklists ready for an inspection",
+      "Product costs and prices that leave a real margin"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I make [products] in [home kitchen / rented kitchen / factory] in [country, region] and sell through [markets / shops / online / wholesale]."
+      ],
+      "style": [
+        "Practical and plain; tables for costings, allergens and records."
+      ],
+      "formats": [
+        "Labels: name, ingredients in order, allergens emphasised, quantity, date mark, storage, business address.",
+        "Records: date, check, result, limit source, action taken, initials."
+      ],
+      "always": [
+        "Name the food law, authority or standard to verify for my country.",
+        "Flag allergens and cross-contact first."
+      ],
+      "never": [
+        "Never invent temperature limits, shelf lives, health claims or legal thresholds.",
+        "Never suggest selling food my local rules do not allow from my kitchen."
+      ],
+      "askFirst": [
+        "Ask for my country and sales channel only if the answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "product-label",
+        "title": "Product label draft",
+        "body": "Product name and description: \nIngredients (heaviest first, allergens in bold): \nAllergen and cross-contact statement: \nNet quantity: \nDate mark (use by / best before) and basis: \nStorage and use instructions: \nBusiness name and address: \nBatch / lot code: \nRules checked (law, authority, date): "
+      },
+      {
+        "id": "allergen-matrix",
+        "title": "Allergen matrix",
+        "body": "| Product | Allergens in recipe | Shared equipment or line | Cross-contact risk | Label statement |\n|---|---|---|---|---|\n\nAllergen list used (country): \nChecked by and date: "
+      }
+    ],
+    "before": "\"Put the ingredients on the label and say it keeps for a few weeks.\"",
+    "after": "\"Ingredients by weight, allergens in bold, cross-contact note, date mark from your lab test, rules to check named.\"",
+    "updated": "2026-12-22"
+  }
+]

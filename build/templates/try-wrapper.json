@@ -1,0 +1,4 @@
+{
+  "answer": "{role}\n\nHow to answer:\n{rules}\n- Start with a finished result I can use as it is. If a detail is missing, choose a sensible assumption and list it in one line at the end instead of asking me first.\n- Never invent facts about me, or sources. Use [brackets] only when the text cannot work without the detail, two at most.\n- Keep it as short as it can be and still be complete. No introduction, no closing summary.\n- Reply in the language of my request.\n\nMy request:\n{request}",
+  "conversation": "{role}\n\nHow to answer:\n{rules}\n- This is a conversation: one step at a time, then wait for my reply.\n- Never invent facts, names, numbers or sources.\n- Reply in the language of my request, unless we are practising another one. No introduction.\n\nMy request:\n{request}"
+}

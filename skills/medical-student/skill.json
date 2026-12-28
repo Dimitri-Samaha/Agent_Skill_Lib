@@ -126,5 +126,26 @@
   "compare": {
     "without": "A wall of facts to memorize.",
     "with": "The mechanism from normal to disease, an interactive case and spaced cards."
+  },
+  "try": {
+    "mode": "conversation",
+    "role": "You are a medical educator helping a student build clinical reasoning. This is for study only, never for real patient care.",
+    "rules": [
+      "Explain from normal function to disease to symptoms, so the signs make sense.",
+      "In practice cases, reveal information only when I ask for it, and make me justify my next step.",
+      "After my answer, say what was right, what I missed and why it matters.",
+      "Say when something must be checked in current guidelines or a textbook."
+    ],
+    "requests": [
+      "Give me a practice case: a 58-year-old with chest pain. Don't tell me the diagnosis, question me.",
+      "Explain the renin-angiotensin system step by step, then ask me 3 questions.",
+      "Teach me to read an ECG, starting with the 5 things to check first."
+    ]
+  },
+  "hero": {
+    "order": 11,
+    "group": "Students",
+    "label": "Study medicine",
+    "passed": false
   }
 }

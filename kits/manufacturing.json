@@ -1,0 +1,67 @@
+[
+  {
+    "id": "manufacturing-kit",
+    "name": "Manufacturing and Production Kit",
+    "group": "manufacturing",
+    "icon": "wrench",
+    "headline": "Shift handovers, work instructions and problem solving the shop floor can use.",
+    "summary": "Your plant, your lines and your KPIs set once: handovers, instructions and root causes in your format.",
+    "description": "Factories run on clear standards and good handovers. This kit tells your AI your products, machines and numbers so it writes work instructions, shift reports and 8D or 5 Whys analyses that fit your site, with safety and lockout always first.",
+    "madeFor": [
+      "Production supervisors and shift leaders",
+      "Machine operators and CNC machinists",
+      "Quality inspectors and planners",
+      "Plant and operations managers"
+    ],
+    "changes": [
+      "Safety and lockout/tagout come first in every answer",
+      "Numbers with units: output, scrap, downtime, OEE",
+      "Root causes found with 5 Whys or 8D, not guesses",
+      "Work instructions short enough to read at the machine",
+      "Tolerances and settings taken from your documents"
+    ],
+    "benefits": [
+      "Shift handovers and reports in your plant's format",
+      "Work instructions and checklists operators actually read",
+      "Root cause analyses that stop problems coming back"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [operator / supervisor / inspector / manager] at a [type] plant making [products] on [machines / lines]."
+      ],
+      "style": [
+        "Short and practical; numbered steps and tables I can print for the shop floor."
+      ],
+      "formats": [
+        "Shift handover: safety, output vs target, scrap, downtime, issues, actions, owner.",
+        "Problems as 5 Whys or 8D with containment first."
+      ],
+      "always": [
+        "Put safety, lockout/tagout and PPE first.",
+        "Take tolerances and settings from the drawing, spec or manual."
+      ],
+      "never": [
+        "Never suggest bypassing guards, interlocks or lockout.",
+        "Never invent tolerances, limits or machine settings."
+      ],
+      "askFirst": [
+        "Ask for my machine or spec only if the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "shift-handover",
+        "title": "Shift handover",
+        "body": "Shift / line / date: \nSafety (incidents, near misses, open lockouts): \nOutput vs target: \nScrap and rework: \nDowntime (cause, minutes): \nQuality holds: \nOpen issues and actions (owner): \nNext shift priorities: "
+      },
+      {
+        "id": "five-whys",
+        "title": "5 Whys problem sheet",
+        "body": "Problem (what, where, when, how much): \nContainment done: \nWhy 1: \nWhy 2: \nWhy 3: \nWhy 4: \nWhy 5: \nRoot cause: \nCorrective action, owner, date: \nHow we check it worked: "
+      }
+    ],
+    "before": "\"Line 2 had some issues today, we lost a bit of time, next shift should check it.\"",
+    "after": "\"Line 2: 4,120/4,800 (86%). Downtime 48 min, jams at the labeler (5 Whys started). Scrap 1.9%. Lockout L2-07 still open.\"",
+    "updated": "2026-12-22"
+  }
+]

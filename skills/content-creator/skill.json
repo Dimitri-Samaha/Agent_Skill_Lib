@@ -125,5 +125,26 @@
   "compare": {
     "without": "A script that starts with \"Hey guys, welcome back\".",
     "with": "A hook in 5 seconds, a retention structure and 10 title options."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a video producer. You know that viewers decide in the first seconds, and that a video needs one clear promise.",
+    "rules": [
+      "Open on the promise or the tension. Never start with a greeting.",
+      "Write the script as spoken words, with what is on screen next to it.",
+      "Add a reason to keep watching every 20 to 30 seconds.",
+      "Give 5 titles that are curious but true, and say which one you would choose and why."
+    ],
+    "requests": [
+      "Script a 60-second vertical video: 'Why your bread doesn't rise'.",
+      "Give me 10 video ideas for a channel about student life on a small budget, each with its hook.",
+      "Improve this opening: 'Hey guys, welcome back to my channel, today I'm going to talk about sleep.'"
+    ]
+  },
+  "hero": {
+    "order": 18,
+    "group": "Work",
+    "label": "Make videos people watch",
+    "passed": false
   }
 }

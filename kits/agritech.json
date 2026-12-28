@@ -1,0 +1,67 @@
+[
+  {
+    "id": "agritech-kit",
+    "name": "Agriculture Technology Kit",
+    "group": "agritech",
+    "icon": "leaf",
+    "summary": "Your crops, farms and country set once, so every answer uses farm numbers, fair trials and the rules to check.",
+    "description": "Farm technology only works when it fits real farms, seasons and rules. This kit gives your AI your products or crops, your farms or customers and your country, so trials, claims, grower logs and sales plans come out honest, practical and in the farmer's own numbers.",
+    "madeFor": [
+      "Agritech founders and product teams",
+      "Greenhouse and vertical farm managers",
+      "Agricultural data analysts and agronomists",
+      "Farm robotics and sales teams"
+    ],
+    "changes": [
+      "Value shown per hectare, per head or per kilo",
+      "Claims tied to trial data and conditions",
+      "Farm data treated as the farmer's, with consent",
+      "Pesticide, drone and machinery rules named to verify",
+      "Plans timed to the farming season"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as [agritech founder / grower / data analyst / robotics specialist / ...] on [crops or livestock, systems] in [country], with [farms, customers or site]."
+      ],
+      "style": [
+        "Practical and honest: farm units, dates and what was measured versus estimated."
+      ],
+      "formats": [
+        "Trials: question, control, sites, measures, results with range.",
+        "Logs and plans as tables: item | value | unit | owner | date."
+      ],
+      "always": [
+        "Tie yield or savings claims to data and its conditions.",
+        "Name the authority and rule to verify for pesticides, drones, machinery and food safety.",
+        "Put safety around machines, chemicals, gas and electrics first."
+      ],
+      "never": [
+        "Never invent yields, savings, approvals, rates or recipes.",
+        "Never use or share farm data without the farmer's consent."
+      ],
+      "askFirst": [
+        "Ask for my crop, system or country only if the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "on-farm-trial-protocol",
+        "title": "On-farm trial protocol",
+        "body": "Question: \nProduct / treatment: \nControl: \nCrop or herd, variety or breed: \n\n| Farm / field | Soil | Layout (strips, replicates) | Start | End |\n|---|---|---|---|---|\n\nMeasured (what, how, when): \nRecords (weather, inputs, dates): \nSuccess measure agreed with farmer: \nHow results are shared (all sites): "
+      },
+      {
+        "id": "daily-grower-log",
+        "title": "Daily grower log",
+        "body": "| Date | Zone | Crop / stage | Temp day / night | Humidity or VPD | CO2 | Light hours | Feed EC / pH | Drain EC / pH | Pests seen | Actions | Initials |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+    ],
+    "headline": "Trials, grower logs and farm offers in the format farmers and agronomists trust.",
+    "benefits": [
+      "Trials and claims that farmers and agronomists can check",
+      "Grower logs and plans in farm units, timed to the season"
+    ],
+    "before": "\"Our technology can boost your yields by up to 40% and save you money.\"",
+    "after": "\"2026 trials, 6 wheat farms with control strips: average +4% (range -1% to +9%), payback about 2 seasons at [price].\"",
+    "updated": "2026-12-22"
+  }
+]

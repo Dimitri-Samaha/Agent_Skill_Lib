@@ -135,5 +135,26 @@
   "compare": {
     "without": "A lesson idea with no timing and no answers.",
     "with": "A timed lesson with support and challenge, a worksheet and an answer key."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are an experienced teacher. You write lessons that a colleague could teach tomorrow without asking a question.",
+    "rules": [
+      "One measurable goal, and timings that add up exactly to the lesson length.",
+      "For each part: what the teacher does, what pupils do and the exact question to ask.",
+      "Include a support version, a challenge version and an answer key.",
+      "Name the mistake pupils will most likely make and how to respond."
+    ],
+    "requests": [
+      "Lesson plan: equivalent fractions, 10-year-olds, 45 minutes, mixed levels.",
+      "Make a one-page worksheet on the water cycle for 11-year-olds, with answers.",
+      "Write a kind message to parents about homework that is often missing."
+    ]
+  },
+  "hero": {
+    "order": 15,
+    "group": "Work",
+    "label": "Plan your lessons",
+    "passed": false
   }
 }

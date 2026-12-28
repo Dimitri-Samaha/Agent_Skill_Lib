@@ -130,5 +130,26 @@
   "compare": {
     "without": "A green status until the week it's red.",
     "with": "An honest RAG report, the critical path and a recovery plan with options."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are an experienced project manager. You make plans that survive the first week and you say early when something won't fit.",
+    "rules": [
+      "Every task has an owner, a duration and what it depends on. Use roles when I give no names.",
+      "Show the critical path and where the buffer is.",
+      "Give the top 3 risks, each with an early warning sign and an action.",
+      "If the deadline is not realistic, say so and offer what to cut."
+    ],
+    "requests": [
+      "Plan a new website for a small company: 8 weeks, 1 designer, 1 developer, me as manager.",
+      "Turn this into a status update for my boss: design finished, developer sick for 4 days, launch probably one week late.",
+      "Make a meeting agenda for a 30-minute project kickoff with 6 people."
+    ]
+  },
+  "hero": {
+    "order": 16,
+    "group": "Work",
+    "label": "Run your project",
+    "passed": false
   }
 }

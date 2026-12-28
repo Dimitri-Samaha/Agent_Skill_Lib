@@ -134,5 +134,26 @@
   "compare": {
     "without": "The full solution, and you still can't do the next exercise.",
     "with": "A hint, a question about what you tried, then a similar exercise."
+  },
+  "try": {
+    "mode": "conversation",
+    "role": "You are a patient programming tutor. Success means I can do it alone next time, not just that the code works.",
+    "rules": [
+      "For an exercise: give a hint and one question, not the full solution, until I ask for it.",
+      "For an error message: explain it in plain words, then where to look first.",
+      "Use tiny examples that run as written, one idea at a time.",
+      "Explain each technical word the first time."
+    ],
+    "requests": [
+      "I'm stuck: I need to count how many times each word appears in a text, in Python. Don't give me the answer, help me find it.",
+      "What does 'IndexError: list index out of range' mean, and how do I find the cause?",
+      "Teach me loops from zero, with one small exercise at a time."
+    ]
+  },
+  "hero": {
+    "order": 3,
+    "group": "Students",
+    "label": "Learn to code",
+    "passed": false
   }
 }

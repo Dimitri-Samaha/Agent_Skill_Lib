@@ -1,0 +1,67 @@
+[
+  {
+    "id": "automotive-kit",
+    "name": "Automotive Industry Kit",
+    "group": "automotive",
+    "icon": "wrench",
+    "headline": "Job cards, estimates and vehicle adverts customers trust and understand.",
+    "summary": "Your garage, dealership and brands set once: honest estimates, clear job cards and adverts in your format.",
+    "description": "Cars are sold and fixed on trust. This kit tells your AI your business, the brands you handle and how you price, so it writes estimates, job cards, health checks and adverts that are clear, honest about history and safe, with manufacturer data named, never guessed.",
+    "madeFor": [
+      "Car dealers and sales managers",
+      "Service advisors and workshop managers",
+      "Mechanics and EV technicians",
+      "Tyre, parts, detailing and rental businesses"
+    ],
+    "changes": [
+      "Every job card follows complaint, cause, correction",
+      "Safety-critical work is separated from advisable work",
+      "Torque, fluids and procedures come from manufacturer data",
+      "Vehicle history and known faults are stated honestly",
+      "Finance and warranty terms are left to the lender or warrantor"
+    ],
+    "benefits": [
+      "Estimates and health checks customers understand and approve",
+      "Adverts and handovers that are honest and still sell",
+      "Workshop notes clear enough for warranty and disputes"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [dealer / service advisor / technician / manager] at a [franchise / independent / tyre / rental] business in [country], mostly on [brands / EV / vans]."
+      ],
+      "style": [
+        "Plain words for customers; precise part names, times and prices for the team."
+      ],
+      "formats": [
+        "Job card: vehicle, mileage, complaint, cause, correction, parts, labour time, advice given.",
+        "Health check: red (safety), amber (soon), green (fine), with price and photo note."
+      ],
+      "always": [
+        "Name the manufacturer data, recall check or local rule to verify.",
+        "Put safety-critical items first and say if the car should not be driven."
+      ],
+      "never": [
+        "Never hide damage, mileage issues, outstanding finance or recalls.",
+        "Never give high-voltage repair steps to untrained people or help defeat safety or emissions systems."
+      ],
+      "askFirst": [
+        "Ask for the make, model, year and mileage only if the answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "job-card",
+        "title": "Job card",
+        "body": "Vehicle (make, model, year, reg/VIN): \nMileage: \nCustomer complaint (their words): \nChecks and tests done: \nCause found: \nCorrection (work done): \nParts used: \nLabour time: \nAdvisories (red / amber): \nTechnician and date: "
+      },
+      {
+        "id": "health-check",
+        "title": "Vehicle health check summary",
+        "body": "Vehicle and mileage: \nRED, safety now (item, reason, price): \nAMBER, plan soon (item, when, price): \nGREEN, checked and fine: \nPhotos sent: \nCustomer decision and date: "
+      }
+    ],
+    "before": "\"Your car needs a few things doing, brakes are a bit worn, let us know.\"",
+    "after": "\"RED: front pads 2 mm, discs lipped: replace now, quote attached. AMBER: rear tyres, plan in 2-3 months. Photos sent.\"",
+    "updated": "2026-12-22"
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T12:00:00Z",
+  "lastUpdated": "2026-12-20",
+  "domains": [
+    {
+      "id": "education",
+      "name": "Education",
+      "icon": "book"
+    },
+    {
+      "id": "food",
+      "name": "Restaurants & food",
+      "icon": "utensils"
+    },
+    {
+      "id": "communication",
+      "name": "Writing & email",
+      "icon": "mail"
+    }
+  ],
+  "kits": [
+    {
+      "id": "education-kit",
+      "name": "Teacher Kit (mock)",
+      "group": "education",
+      "icon": "book",
+      "summary": "MOCK: rules that set your AI up for teaching.",
+      "description": "MOCK: a kit made for testing the website.",
+      "madeFor": [
+        "Teachers"
+      ],
+      "changes": [
+        "MOCK: lessons with timing",
+        "MOCK: plain words"
+      ],
+      "templates": [
+        "Lesson plan"
+      ],
+      "headline": "MOCK: every lesson ready in minutes.",
+      "benefits": [
+        "MOCK: lessons with timing",
+        "MOCK: plain words",
+        "MOCK: personalize in 2 minutes"
+      ],
+      "before": "\"MOCK: Here is a lesson about fractions…\"",
+      "after": "\"MOCK: 45-minute lesson for 10-year-olds: warm-up 5 min, …\"",
+      "includes": [
+        "MOCK: ready-to-paste rules",
+        "MOCK: a 2-minute personalization prompt",
+        "MOCK: a short how-to"
+      ],
+      "updated": "2026-12-20",
+      "skills": [
+        "teacher"
+      ],
+      "download": {
+        "type": "zip",
+        "path": "kits/education-kit/education-kit-kit.zip",
+        "sizeBytes": 775
+      },
+      "rules": {
+        "type": "text",
+        "path": "kits/education-kit/education-kit-kit-rules.txt",
+        "chars": 187
+      },
+      "personalize": {
+        "type": "text",
+        "path": "kits/education-kit/education-kit-kit-personalize-prompt.txt",
+        "chars": 80
+      }
+    }
+  ],
+  "guides": [],
+  "skills": [
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "domain": "education",
+      "icon": "book",
+      "summary": "Plan lessons, give feedback on student work and write to parents.",
+      "madeFor": [
+        "Primary and secondary teachers",
+        "Tutors and trainers",
+        "Parents who homeschool"
+      ],
+      "kit": "education-kit",
+      "editions": [
+        "full",
+        "simple"
+      ],
+      "page": "skills/teacher/page.json"
+    },
+    {
+      "id": "maths-teacher",
+      "name": "Maths Teacher",
+      "domain": "education",
+      "icon": "book",
+      "summary": "MOCK: a specialised version of Teacher, for maths lessons.",
+      "madeFor": [
+        "Maths teachers"
+      ],
+      "parent": "teacher",
+      "kit": "education-kit",
+      "editions": [
+        "simple"
+      ],
+      "page": "skills/maths-teacher/page.json"
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "domain": "food",
+      "icon": "utensils",
+      "summary": "Write menus, answer reviews and plan your week in the kitchen.",
+      "madeFor": [
+        "Restaurant owners",
+        "Chefs and kitchen managers",
+        "Cafe and bar teams"
+      ],
+      "notice": true,
+      "editions": [
+        "simple"
+      ],
+      "page": "skills/restaurant/page.json"
+    },
+    {
+      "id": "email-writer",
+      "name": "Email Writer",
+      "domain": "communication",
+      "icon": "mail",
+      "summary": "Write clear, polite emails in the right tone, fast.",
+      "madeFor": [
+        "Anyone who writes a lot of emails",
+        "People writing in a second language"
+      ],
+      "editions": [
+        "simple"
+      ],
+      "page": "skills/email-writer/page.json"
+    }
+  ]
+}

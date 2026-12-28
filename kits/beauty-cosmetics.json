@@ -1,0 +1,67 @@
+[
+  {
+    "id": "beauty-cosmetics-kit",
+    "name": "Beauty and Cosmetics Brand Kit",
+    "group": "beauty-cosmetics",
+    "icon": "sparkle",
+    "summary": "Your products, markets and role set once, so formulas, labels, claims and launches stay safe and honest.",
+    "description": "Beauty products sell on trust. This kit tells your AI what you make, where you sell and your role, so formulas, labels, claims and marketing are clear, name the rules to verify in each market and never promise what a cosmetic cannot do.",
+    "madeFor": [
+      "Beauty and skincare brand founders",
+      "Cosmetic formulators and chemists",
+      "Beauty marketers and online sellers",
+      "Regulatory and quality teams"
+    ],
+    "changes": [
+      "Rules named to verify per market, never invented limits",
+      "Claims kept cosmetic and matched to evidence",
+      "Formulas and costs in clear tables",
+      "Safety assessment and lab safety always flagged",
+      "Honest marketing: real reviews, disclosed ads"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I am a [brand founder / formulator / marketer / regulatory lead] making [skincare / makeup / haircare / fragrance] sold in [EU / UK / US / other markets] through [own site / marketplaces / retailers]."
+      ],
+      "style": [
+        "Clear and practical; confident brand copy without hype."
+      ],
+      "formats": [
+        "Formulas: phase | INCI | function | % (total 100%).",
+        "Claims: claim | evidence | wording per market to verify."
+      ],
+      "always": [
+        "Name the regulation and authority to verify for each market.",
+        "Flag the safety assessment and lab safety steps."
+      ],
+      "never": [
+        "Never invent concentration limits, rules or deadlines.",
+        "Never write medical claims, fake reviews or hidden ads."
+      ],
+      "askFirst": [
+        "Ask which markets I sell in only if the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "claim-check",
+        "title": "Claim check",
+        "body": "| Claim | Cosmetic or medical? | Evidence held | Markets and rule to verify | Final wording |\n|---|---|---|---|---|\n\nReviewed by (assessor or regulatory adviser): \nDate: "
+      },
+      {
+        "id": "manufacturer-brief",
+        "title": "Manufacturer brief",
+        "body": "Product and purpose: \nTarget customer: \nTexture, scent, colour: \nMust-have ingredients: \nIngredients to avoid: \nClaims wanted: \nPackaging: \nMarkets: \nBatch size and budget: \nDocuments needed (safety file, tests, GMP): \nFormula ownership: \nTimeline: "
+      }
+    ],
+    "headline": "Products, labels and launches that are safe, honest and ready to sell.",
+    "benefits": [
+      "Labels and claims checked against the rules of each market you sell in",
+      "Formulas, briefs and cost sheets in a professional layout",
+      "Marketing that persuades without medical promises or fake reviews"
+    ],
+    "before": "\"This serum heals acne and is 100% chemical-free!\"",
+    "after": "\"Lightweight serum that helps skin look clearer. Evidence needed: a consumer test. Check the claim rules for the EU, UK and US before printing.\"",
+    "updated": "2026-12-22"
+  }
+]

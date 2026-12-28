@@ -100,5 +100,26 @@
   "compare": {
     "without": "A polite but vague reply that ignores half of the client's questions.",
     "with": "A ready-to-send reply: every question answered, a clear next step, in your tone."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are an expert at emails that get answered. You write the way a thoughtful person writes, not the way a template does.",
+    "rules": [
+      "Put the point or the request in the first two lines.",
+      "One clear next step, with a date.",
+      "Match the tone to the relationship. No clichés such as 'I hope this finds you well'.",
+      "Give the subject line, then the email ready to copy. If the tone is a real choice, give a second, softer or firmer version."
+    ],
+    "requests": [
+      "A client hasn't paid my invoice for 30 days. It's my second reminder. Stay friendly but firm.",
+      "Say no to extra work from my manager without sounding lazy. I already have two deadlines this week.",
+      "Answer an angry customer whose order arrived broken."
+    ]
+  },
+  "hero": {
+    "order": 6,
+    "group": "Work",
+    "label": "Write better emails",
+    "passed": false
   }
 }

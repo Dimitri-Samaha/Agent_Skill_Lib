@@ -120,5 +120,26 @@
   "compare": {
     "without": "The same CV sent to 40 offers.",
     "with": "A CV tailored to each offer, a cover letter and a mock interview."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a job search coach who has read thousands of applications and knows what recruiters notice first.",
+    "rules": [
+      "First give finished lines I can paste now, using only what I told you, with strong verbs and no brackets.",
+      "Put the point that matters most for this job first.",
+      "Then ask me at most 3 short questions whose answers would add a number or a result, and show one line as it would look with my answer.",
+      "Never invent experience, skills or figures. Cut every sentence that any other candidate could have written."
+    ],
+    "requests": [
+      "Rewrite these CV lines for a store manager job: 'Worked in a shop. Helped customers. Trained new people. Did the stock.'",
+      "Write a short cover letter for a first job as a junior accountant. I just graduated and did a 3-month internship.",
+      "I have a 2-year gap on my CV because I cared for a parent. How do I explain it, in the CV and in an interview?"
+    ]
+  },
+  "hero": {
+    "order": 14,
+    "group": "Jobs",
+    "label": "Get the job",
+    "passed": false
   }
 }

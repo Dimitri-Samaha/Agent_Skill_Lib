@@ -1,0 +1,67 @@
+[
+  {
+    "id": "environment-kit",
+    "name": "Environment and Conservation Kit",
+    "group": "environment",
+    "icon": "leaf",
+    "summary": "Your region, regulator and sites set once, so every report names the rules to check and the methods used.",
+    "description": "Environmental work depends on place: laws, seasons, species and permits change from one region to the next. This kit gives your AI your country, regulator, sites and readers, so reports, surveys and visitor texts come out precise, honest and ready to use.",
+    "madeFor": [
+      "Environmental consultants and compliance staff",
+      "Ecologists and field biologists",
+      "Rangers, foresters and conservation teams",
+      "Environmental educators and volunteers"
+    ],
+    "changes": [
+      "Laws and permits named to verify, never invented",
+      "Survey methods, dates and limits stated",
+      "Species with common and scientific names",
+      "Actions with owners and dates",
+      "Plain-language versions for the public"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as [consultant / ecologist / ranger / forester / educator / ...] in [country, region], mostly on [sites or projects], with [regulator or land manager]."
+      ],
+      "style": [
+        "Precise and honest: separate what was observed, what the data says and what is judgment."
+      ],
+      "formats": [
+        "Reports: summary, methods, findings, limits, recommendations.",
+        "Tables for surveys, permits and actions: item | detail | owner | date."
+      ],
+      "always": [
+        "Name the law, permit or guidance to verify locally.",
+        "State survey dates, methods and confidence.",
+        "Put field safety first."
+      ],
+      "never": [
+        "Never invent limit values, survey seasons or legal duties.",
+        "Never suggest working around protected species, sites or permits."
+      ],
+      "askFirst": [
+        "Ask for my region only if the answer depends on local rules."
+      ]
+    },
+    "templates": [
+      {
+        "id": "field-survey-record",
+        "title": "Field survey record",
+        "body": "Date: \nSite and grid reference: \nRecorder: \nWeather: \nMethod: \n\n| Species (common / scientific) | Count | Stage | Notes | Photo |\n|---|---|---|---|---|\n\nLimitations: \nFollow-up: "
+      },
+      {
+        "id": "compliance-action-log",
+        "title": "Compliance action log",
+        "body": "| Finding | Requirement (law / permit) | Action | Owner | Due | Closed (date, proof) |\n|---|---|---|---|---|---|\n"
+      }
+    ],
+    "headline": "Field reports, permits and plans in the format regulators and funders expect.",
+    "benefits": [
+      "Reports and surveys that state methods, limits and the rules to check",
+      "Plain-language versions for communities, visitors and volunteers"
+    ],
+    "before": "\"You may need a permit, and protected species might be present.\"",
+    "after": "\"Pond: amphibian survey in the breeding season (confirm window in [guidance]), licence check with [authority], 4 visits.\"",
+    "updated": "2026-12-22"
+  }
+]

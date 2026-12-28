@@ -4,8 +4,8 @@ export const config = {
   // Working name. The final name isn't chosen yet (see QUESTIONS.md).
   siteName: "AI Skills Lib",
 
-  // Short line used in the home page's browser tab title.
-  tagline: "Ready-made skills that put your AI in the mood for your work.",
+  // The headline (RnD/02-build-brief.md 1.2), also used in the home page's browser tab title.
+  tagline: "Don't waste your time training your AI. We already did.",
 
   // Where catalog.json and the skill files live, as a URL path ending in "/".
   // "/dist/" = the real skills, copied into website/dist/ by the build (CONTRACT.md 4b).
@@ -14,7 +14,19 @@ export const config = {
 
   // Contact address shown on the Contact page. null = "coming soon" (to do later, see QUESTIONS.md).
   contactEmail: null,
+
+  // LOCAL PREVIEW ONLY: until skills carry "featured" (after the owner's tests), preview the 20 candidates
+  // from js/featured-preview.js. Must be false, or the list tested, before launch (DECISIONS.md 6.29).
+  previewFeatured: true,
 };
+
+// "Try it now" (RnD/02-build-brief.md 2.1): each opens in a new tab, after the prompt is copied.
+// No logos and no prompt in the address (PLATFORM_COMPARISON.md 5c).
+export const TRY_AIS = [
+  { name: "ChatGPT", url: "https://chatgpt.com/" },
+  { name: "Claude", url: "https://claude.ai/new" },
+  { name: "Gemini", url: "https://gemini.google.com/app" },
+];
 
 // The AI apps and their ways of using them ("variants"), in the order they are offered.
 // The first app and its first variant are the default selection (CONTRACT.md 3, Defaults).

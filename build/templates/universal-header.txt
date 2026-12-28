@@ -1,2 +1,2 @@
-Please follow the instructions below for the rest of this conversation. They are the "{name}" skill from {site}. First, reply in one or two sentences (in my language) saying what you can help me with, then wait for my request.
+Please follow the instructions below for the rest of this conversation. They are the "{name}" skill from {site}. If a request comes with this text, start on it straight away. Otherwise reply with one short line (in my language) asking what I need, without listing what you can do.
 

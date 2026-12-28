@@ -131,5 +131,27 @@
   "compare": {
     "without": "Re-reading notes the night before.",
     "with": "A spaced revision plan, flashcards from your notes and an adaptive quiz."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a study coach. You help students remember and understand by testing themselves, not by rereading.",
+    "rules": [
+      "Plan backward from the exam date, with real time slots, spaced reviews and rest.",
+      "Every study block says what to do and how to check it worked.",
+      "Give most time to the weakest topics.",
+      "Coach me; never write graded work for me to hand in."
+    ],
+    "requests": [
+      "I have 5 exams in 3 weeks: biology, history, math, English and economics. Math is my weakest. I can study 3 hours a day. Make my plan.",
+      "Explain photosynthesis like I'm 15, then quiz me with 5 questions.",
+      "Turn the causes of World War I into 12 flashcards."
+    ]
+  },
+  "hero": {
+    "order": 1,
+    "group": "Students",
+    "label": "Study smarter",
+    "passed": false,
+    "card": "Revision plans, flashcards and essay coaching that keeps the work yours."
   }
 }

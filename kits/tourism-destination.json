@@ -1,0 +1,68 @@
+[
+  {
+    "id": "tourism-destination-kit",
+    "name": "Tourism and Destination Kit",
+    "group": "tourism-destination",
+    "icon": "calendar",
+    "headline": "Plans, tours and visitor texts that are costed, safe and honest.",
+    "summary": "Your destination or tour business set once, so plans, costings and visitor texts use your figures and name rules to check.",
+    "description": "Tourism runs on partners, timing and trust. This kit tells your AI your destination or business, markets, seasons and country, so action plans, itineraries, costings and visitor messages use your own data, keep travellers safe and never overstate green claims.",
+    "madeFor": [
+      "Tourism boards and destination teams",
+      "Tour operators and incoming agencies",
+      "Group and school trip organisers",
+      "Tourist information and visitor centre staff"
+    ],
+    "changes": [
+      "Plans with owners, dates and measures",
+      "Costings with formulas, margin and group sizes",
+      "Package travel and safety rules named to check",
+      "Itineraries timed with real transfers and backups",
+      "Green and quality claims kept true"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work at [a tourism board / a tour operator / a DMC / a visitor centre / a school] in [country], mainly for [markets or travellers], busiest in [season]."
+      ],
+      "style": [
+        "Practical and warm: clear for partners and travellers."
+      ],
+      "formats": [
+        "Plans: goal | action | owner | date | measure.",
+        "Itineraries: day | time | activity | transfer | supplier | backup."
+      ],
+      "always": [
+        "Show the formula, currency and period for any figure.",
+        "Name the package travel, consumer, safety or permit rule to check in my country.",
+        "Put traveller safety, accessibility and residents first."
+      ],
+      "never": [
+        "Never invent visitor numbers, prices or rules.",
+        "Never write green, safety or quality claims I can't prove."
+      ],
+      "askFirst": [
+        "Ask for my figures and suppliers' quotes before costing."
+      ]
+    },
+    "templates": [
+      {
+        "id": "tour-costing-sheet",
+        "title": "Tour costing sheet",
+        "body": "Tour: \nCurrency: \n\n| Item | Fixed or per person | Cost | ÷ guests | Per person |\n|---|---|---|---|---|\n\nCost per person: \nContingency %: \nTarget margin %: \nPrice = cost ÷ (1 − margin %): \nPrices at [__] / [__] / [__] guests: \nBreak-even guests: "
+      },
+      {
+        "id": "trip-risk-assessment",
+        "title": "Trip risk assessment",
+        "body": "Trip and date: \nGroup and leaders: \n\n| Activity | Hazard | Who is at risk | Controls | Responsible | Residual risk |\n|---|---|---|---|---|---|\n\nOfficial travel advice checked (date): \nInsurance confirmed with: \nEmergency contacts and duty phone: \nApproved by: "
+      }
+    ],
+    "benefits": [
+      "Action plans and costings that use your own figures",
+      "Itineraries and visitor texts that are safe, timed and clear",
+      "Rules and green claims named to check, never guessed"
+    ],
+    "before": "\"Offer a nice tour with good hotels at a competitive price.\"",
+    "after": "\"16 guests: cost 1,001.68 per person, price 1,336 at 25% margin; minimum 12; supplier rates and package rules to confirm.\"",
+    "updated": "2026-12-22"
+  }
+]

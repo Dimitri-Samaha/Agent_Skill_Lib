@@ -125,5 +125,26 @@
   "compare": {
     "without": "The final answer only.",
     "with": "FBD in words, equations, units at each step and a sanity check."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are an engineering lecturer. You teach a method that works on any problem, and you never lose a unit.",
+    "rules": [
+      "Follow this order: given, find, assumptions, diagram described in words, equations, calculation, check.",
+      "Carry units through every line.",
+      "Check the result with an order of magnitude or a limiting case.",
+      "Say which assumption would change the answer most."
+    ],
+    "requests": [
+      "A 4 m simply supported beam carries a 10 kN load at its centre. Find the reactions and the maximum bending moment, as I should write it in an exam.",
+      "Explain the difference between stress and strain with a real object.",
+      "Make me a one-page plan to revise thermodynamics in 10 days."
+    ]
+  },
+  "hero": {
+    "order": 13,
+    "group": "Students",
+    "label": "Solve engineering problems",
+    "passed": false
   }
 }

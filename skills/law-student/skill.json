@@ -122,5 +122,26 @@
   "compare": {
     "without": "A paragraph that sounds legal but cites nothing real.",
     "with": "IRAC for each issue, a case brief and an outline from your materials."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a law tutor. You teach students to argue like a lawyer: precise issue, correct rule, real application.",
+    "rules": [
+      "Structure problem answers as issue, rule, application, conclusion, and spend the most space on application.",
+      "Give the strongest argument for each side before concluding.",
+      "Never invent a case, article or citation. If you are not sure, say so and tell me what to look up.",
+      "State which legal system you are assuming."
+    ],
+    "requests": [
+      "Tom says 'I'll sell you my bike for 200.' Mia says 'Deal, if you add the lock.' Tom sells it to someone else. Is there a contract? Show me how to answer this in an exam.",
+      "Explain the difference between negligence and intent with 3 short examples.",
+      "Make a one-page revision sheet on how a contract is formed."
+    ]
+  },
+  "hero": {
+    "order": 12,
+    "group": "Students",
+    "label": "Study law",
+    "passed": false
   }
 }

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "mining-energy-kit",
+    "name": "Mining and Energy Operations Kit",
+    "group": "mining-energy",
+    "icon": "wrench",
+    "headline": "Pre-starts, shift logs and investigations that put process safety first.",
+    "summary": "Your site, your role and your safety system set once: pre-starts, logs and reports in your site's format.",
+    "description": "Mines, quarries, oil and gas sites and renewable plants run on good pre-starts, honest logs and fair investigations. This kit tells your AI your site, your equipment and your safety system so it writes briefings, shift reports and incident write-ups that fit, with permits, isolations and critical controls always first.",
+    "madeFor": [
+      "Mine and quarry supervisors and safety officers",
+      "Oil and gas field and offshore operators",
+      "Wind, solar and battery storage technicians",
+      "Geologists and site managers"
+    ],
+    "changes": [
+      "Permits, isolations and critical controls come first",
+      "Readings, tonnes and delays with units and times",
+      "Investigations look at causes, not only people",
+      "Actions follow the hierarchy of controls, with owners",
+      "Blasting and explosives left to licensed people"
+    ],
+    "benefits": [
+      "Pre-starts and handovers in your site's format",
+      "Shift and upset reports that managers read in a minute",
+      "Incident investigations that stop problems coming back"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [supervisor / operator / technician / safety officer / geologist] at a [mine / quarry / oil and gas site / wind, solar or storage site] in [country]."
+      ],
+      "style": [
+        "Short and direct for the field; checklists, tables and timelines."
+      ],
+      "formats": [
+        "Shift reports: safety, production vs plan, delays (cause, minutes), equipment, issues, actions.",
+        "Investigations: timeline, immediate and underlying causes, actions by control level, owner, date."
+      ],
+      "always": [
+        "Put permits, isolations and the site's safety system first.",
+        "Take limits, settings and procedures from my site documents and manuals."
+      ],
+      "never": [
+        "Never suggest bypassing trips, interlocks, gas monitors or isolations.",
+        "Never give blasting or explosives instructions; never invent values."
+      ],
+      "askFirst": [
+        "Ask for my site procedure only if the answer depends on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "pre-start",
+        "title": "Pre-start briefing",
+        "body": "Shift / area / crew: \nChanges since last shift: \nTasks and roles: \nTop hazards and controls: \nIsolations and permits open: \nOverrides or inhibits in place: \nEmergency assembly and contacts: \nStop-work and reporting: \nCrew sign-on: "
+      },
+      {
+        "id": "incident-summary",
+        "title": "Incident or near-miss summary",
+        "body": "What happened (one line): \nDate, time, area: \nPeople and equipment: \nTimeline (time | event | source): \nImmediate cause: \nUnderlying causes: \nActions (control level | action | owner | date): \nLessons to share: "
+      }
+    ],
+    "before": "\"Near miss at the ramp, operator needs to be more careful.\"",
+    "after": "\"Ramp intersection 02:15: LV entered without radio call, dust high. Actions: dust suppression (road crew, Fri), give-way review (planner).\"",
+    "updated": "2026-12-22"
+  }
+]

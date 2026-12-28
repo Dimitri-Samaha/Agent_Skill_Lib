@@ -30,13 +30,63 @@
     "icon": "chart"
   },
   {
+    "id": "retail",
+    "name": "Retail",
+    "icon": "money"
+  },
+  {
     "id": "business",
     "name": "Business & Management",
     "icon": "briefcase"
   },
   {
+    "id": "gig-economy",
+    "name": "Gig & Platform Work",
+    "icon": "briefcase"
+  },
+  {
+    "id": "transport-logistics",
+    "name": "Transport & Logistics",
+    "icon": "briefcase"
+  },
+  {
+    "id": "automotive",
+    "name": "Automotive Industry",
+    "icon": "wrench"
+  },
+  {
+    "id": "aviation-maritime",
+    "name": "Aviation & Maritime",
+    "icon": "briefcase"
+  },
+  {
     "id": "engineering",
     "name": "Engineering",
+    "icon": "wrench"
+  },
+  {
+    "id": "space-industry",
+    "name": "Space Industry",
+    "icon": "sparkle"
+  },
+  {
+    "id": "manufacturing",
+    "name": "Manufacturing & Production",
+    "icon": "wrench"
+  },
+  {
+    "id": "printing-packaging",
+    "name": "Printing & Packaging Industry",
+    "icon": "wrench"
+  },
+  {
+    "id": "utilities-telecom",
+    "name": "Utilities & Telecom",
+    "icon": "wrench"
+  },
+  {
+    "id": "mining-energy",
+    "name": "Mining & Energy Operations",
     "icon": "wrench"
   },
   {
@@ -55,8 +105,28 @@
     "icon": "book"
   },
   {
+    "id": "culture-heritage",
+    "name": "Libraries, Museums & Heritage",
+    "icon": "book"
+  },
+  {
     "id": "health",
     "name": "Health & Care Professionals",
+    "icon": "heart"
+  },
+  {
+    "id": "emergency-safety",
+    "name": "Emergency Services & Safety",
+    "icon": "heart"
+  },
+  {
+    "id": "disability-support",
+    "name": "Disability & Inclusion",
+    "icon": "heart"
+  },
+  {
+    "id": "care-homes",
+    "name": "Care Homes & Social Care",
     "icon": "heart"
   },
   {
@@ -70,6 +140,26 @@
     "icon": "sparkle"
   },
   {
+    "id": "performing-arts",
+    "name": "Performing Arts",
+    "icon": "sparkle"
+  },
+  {
+    "id": "media-broadcasting",
+    "name": "Media & Broadcasting",
+    "icon": "sparkle"
+  },
+  {
+    "id": "publishing",
+    "name": "Publishing & Books Industry",
+    "icon": "book"
+  },
+  {
+    "id": "music-industry",
+    "name": "Music Industry",
+    "icon": "sparkle"
+  },
+  {
     "id": "gaming",
     "name": "Gaming",
     "icon": "sparkle"
@@ -77,6 +167,16 @@
   {
     "id": "hospitality",
     "name": "Food & Hospitality",
+    "icon": "utensils"
+  },
+  {
+    "id": "tourism-destination",
+    "name": "Tourism & Destination Management",
+    "icon": "calendar"
+  },
+  {
+    "id": "food-industry",
+    "name": "Food & Beverage Industry",
     "icon": "utensils"
   },
   {
@@ -95,8 +195,38 @@
     "icon": "leaf"
   },
   {
+    "id": "agritech",
+    "name": "Agriculture Technology",
+    "icon": "leaf"
+  },
+  {
+    "id": "pharma-biotech",
+    "name": "Pharma & Biotech Industry",
+    "icon": "chart"
+  },
+  {
+    "id": "environment",
+    "name": "Environment & Conservation",
+    "icon": "leaf"
+  },
+  {
+    "id": "animal-care",
+    "name": "Animal Care & Welfare",
+    "icon": "leaf"
+  },
+  {
     "id": "nonprofit",
     "name": "Nonprofit & Public Service",
+    "icon": "people"
+  },
+  {
+    "id": "faith-community",
+    "name": "Faith & Spiritual Care",
+    "icon": "people"
+  },
+  {
+    "id": "funeral-services",
+    "name": "Funeral & Ceremony Services",
     "icon": "people"
   },
   {
@@ -105,8 +235,18 @@
     "icon": "people"
   },
   {
+    "id": "military-defence",
+    "name": "Military & Defence",
+    "icon": "briefcase"
+  },
+  {
     "id": "real-estate",
     "name": "Real Estate",
+    "icon": "home"
+  },
+  {
+    "id": "real-estate-development",
+    "name": "Real Estate Development",
     "icon": "home"
   },
   {
@@ -120,9 +260,19 @@
     "icon": "home"
   },
   {
+    "id": "beauty-cosmetics",
+    "name": "Beauty & Cosmetics Industry",
+    "icon": "sparkle"
+  },
+  {
     "id": "sports",
     "name": "Sports & Outdoors",
     "icon": "heart"
+  },
+  {
+    "id": "sports-business",
+    "name": "Sports & Fitness Business",
+    "icon": "people"
   },
   {
     "id": "hobbies",

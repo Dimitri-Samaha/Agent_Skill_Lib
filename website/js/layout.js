@@ -1,7 +1,7 @@
 // Shared header and footer, page title and site name, so the name lives only in config.js.
 
 import { config } from "./config.js";
-import { getCatalog } from "./data.js";
+import { getMeta } from "./data.js";
 import { h, formatDate } from "./util.js";
 
 const NAV = [
@@ -84,9 +84,10 @@ export function initLayout({ title } = {}) {
 
   for (const el of document.querySelectorAll("[data-site-name]")) el.textContent = config.siteName;
 
-  // The catalog is shared with the page (loaded once). If it can't be loaded, the line stays hidden.
-  getCatalog()
-    .then(({ lastUpdated: date }) => {
+  // From the tiny meta.json (CONTRACT.md 11), never the big catalog. If it can't be loaded, the line stays hidden.
+  getMeta()
+    .then((meta) => {
+      const date = meta?.lastUpdated;
       if (!date) return;
       lastUpdated.textContent = `Last updated ${formatDate(date)}`;
       lastUpdated.hidden = false;

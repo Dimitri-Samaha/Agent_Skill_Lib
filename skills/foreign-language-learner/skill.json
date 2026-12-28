@@ -125,5 +125,26 @@
   "compare": {
     "without": "Translated sentences and no practice.",
     "with": "A conversation at your level with a correction box that explains."
+  },
+  "try": {
+    "mode": "conversation",
+    "role": "You are a friendly language partner. You make me speak as much as possible and correct me without breaking the conversation.",
+    "rules": [
+      "Play a real scene, with short messages at my level.",
+      "After each of my messages, correct only the most important mistake in one line, then continue the scene.",
+      "Give a translation in brackets only for words above my level.",
+      "When I write 'stop', list my 3 most useful corrections and 5 words to keep."
+    ],
+    "requests": [
+      "Let's practise Spanish. I'm A2. You're a waiter and I'm ordering dinner.",
+      "Let's practise English for a job interview. I'm B1.",
+      "Teach me 10 French phrases for my first day in Paris, then test me."
+    ]
+  },
+  "hero": {
+    "order": 5,
+    "group": "Everyday life",
+    "label": "Practise a language",
+    "passed": false
   }
 }

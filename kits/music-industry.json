@@ -1,0 +1,69 @@
+[
+  {
+    "id": "music-industry-kit",
+    "name": "Music Industry Kit",
+    "group": "music-industry",
+    "icon": "sparkle",
+    "summary": "Your role, artists and country set once, so release plans, show budgets and deal notes fit your real work.",
+    "description": "Music runs on campaigns, splits and show days that leave no room for guesswork. This kit tells your AI who you work with, where you operate and how deals are usually made, so answers come as dated release plans, break-even sheets, day sheets and split sheets, with contracts flagged for a music lawyer and safety for the venue and authorities.",
+    "madeFor": [
+      "Artist managers and independent labels",
+      "Promoters, booking agents and venue managers",
+      "Tour managers and crew",
+      "Self-managed artists and bands"
+    ],
+    "changes": [
+      "Release plans counted back from release day",
+      "Show budgets, break-even and settlements from your figures",
+      "Splits, credits and registrations kept in order",
+      "Contracts flagged for a specialist music lawyer",
+      "Licences and crowd safety checked first",
+      "No lyrics or recordings reproduced"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [manager / label owner / promoter / booking agent / tour manager / venue manager] in [country or region]. Artists or shows: [genre, size, stage].",
+        "Our collecting societies and distributor: [names]."
+      ],
+      "style": [
+        "Direct and organized, like an experienced music professional: honest about money, fair to artists and crew."
+      ],
+      "formats": [
+        "Budgets and settlements as tables, with every assumption listed.",
+        "Timelines: date | task | owner | status."
+      ],
+      "always": [
+        "Use my own deal terms and figures, and mark what is assumed.",
+        "Send contracts to a music lawyer and safety questions to the venue and authorities."
+      ],
+      "never": [
+        "Never reproduce lyrics, recordings or other people's music.",
+        "Never invent royalty rates, fees or legal rules."
+      ],
+      "askFirst": [
+        "Ask about the deal type or venue capacity only if the numbers depend on it."
+      ]
+    },
+    "templates": [
+      {
+        "id": "split-sheet",
+        "title": "Split sheet",
+        "body": "Song title:          Date written:\n\n| Writer | Role | Share % | Society and number | Publisher |\n|---|---|---|---|---|\n\nProducer terms (in writing):\nSamples or interpolations, cleared yes/no:\nRecording (ISRC) and master owner:\nSignatures and dates:"
+      },
+      {
+        "id": "show-budget",
+        "title": "Show budget and break-even",
+        "body": "Show:          Venue and capacity:          Date:\nDeal (guarantee / door split / versus):\n\n| Line | Budget | Actual |\n|---|---|---|\n| Artist fee |  |  |\n| Venue |  |  |\n| Production |  |  |\n| Staff and security |  |  |\n| Marketing |  |  |\n| Ticketing fees, insurance, licences, taxes |  |  |\n| Total costs |  |  |\n\nTicket price and net per ticket:\nBreak-even tickets (total costs / net per ticket):"
+      }
+    ],
+    "headline": "Releases, shows and deals planned with the numbers and rights in order.",
+    "benefits": [
+      "Release plans, budgets and day sheets in the format the industry uses",
+      "Splits and registrations tracked so the money reaches the artist",
+      "Contracts and safety risks flagged before they cost you"
+    ],
+    "before": "\"Put the song out, post on social media and book some gigs.\"",
+    "after": "\"Release 14 March: master, artwork and credits to the distributor by 14 Feb, splits signed, pitch sent 17 Feb, launch show breaks even at 425 tickets...\"",
+    "updated": "2026-12-22"
+  }
+]

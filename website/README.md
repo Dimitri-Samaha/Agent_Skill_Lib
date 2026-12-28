@@ -21,7 +21,7 @@ After changing a .js or .css file, press **Ctrl+Shift+R** in the browser: the lo
 | Site name, data location, contact address, AI apps and their ways of using them, edition wording | `js/config.js` (the only place to change them) |
 | Loading the catalog (the single data module) | `js/data.js` |
 | Header, footer, page titles | `js/layout.js` |
-| Home: pitch, search (skills and kits), "Browse by field" links, skills by field, kits for everyone, guides | `index.html`, `js/home.js` |
+| Home: pitch, search (skills and kits, 48 results at a time), "Browse by field" tiles, kits for everyone, guides | `index.html`, `js/home.js` |
 | A field's page: its skills, then its starter kit | `domain.html?id=<domain id>`, `js/domain.js` |
 | Kits: browse and search | `kits/index.html`, `js/kits.js` |
 | Kit page | `kits/kit.html?id=<kit id>`, `js/kit.js` |
@@ -40,14 +40,30 @@ After changing a .js or .css file, press **Ctrl+Shift+R** in the browser: the lo
 
 The site reads `/dist/`, which is `website/dist/`: a copy of the build's `dist/`, written by the build itself (CONTRACT.md 4b). Never edit it by hand. Every page gets skills only through `js/data.js`. To move to a backend later, change only `js/data.js`.
 
-`mock-dist/` holds 3 fake skills in the same format, made by `python tools/make_mock_dist.py`. It's kept as a test set because it has states the real skills don't have: two skills with only the Simple edition (so Full shows "Not available" and Simple is selected), a Full edition (Teacher) with two ways of using an AI left out on purpose (Gemini CLI, Codex), a notice, and one kit for the "See starter kit" link. To try it, set `dataBaseUrl: "/mock-dist/"` in `js/config.js`, and set it back to `"/dist/"` afterwards.
+**Which file each page reads (CONTRACT.md 11):**
+
+| File | Size (Dec 2026) | Read by |
+|---|---|---|
+| `meta.json` | under 1 KB | every page, for the footer date |
+| `catalog-index.json` (light: name, summary, made for, tags, parent, kit…) | 0.6 MB (150 KB compressed) | home, field pages, kits, learn, skill and kit pages (lists, search, related skills) |
+| `skills/<id>/page.json` (everything about one skill) | a few KB | that skill's page only |
+| `catalog.json` (everything, 7 MB) | | **nobody**, unless `catalog-index.json` is missing: then it's the fallback |
+
+Measured locally with 809 skills: the home page used to draw 822 cards from the 7 MB catalog, with 56 ms per keystroke when searching. Now it draws 42 field tiles and 13 cards from the index, and search takes about 20 ms per keystroke.
+
+`mock-dist/` holds 4 fake skills in the same format (with the light files too), made by `python tools/make_mock_dist.py`. It's kept as a test set because it has states the real skills don't have: two skills with only the Simple edition (so Full shows "Not available" and Simple is selected), a Full edition (Teacher) with two ways of using an AI left out on purpose (Gemini CLI, Codex), a notice, one kit (with its loose personalization prompt) and a specialised skill (Maths Teacher, `parent`: Teacher). To test the fallback, rename `mock-dist/catalog-index.json` for a moment: the site then loads `catalog.json`. To try it, set `dataBaseUrl: "/mock-dist/"` in `js/config.js`, and set it back to `"/dist/"` afterwards.
 
 ## Kits and guides (CONTRACT.md 6)
 
-- **Kit page, top to bottom (CONTRACT.md 9):** header with the `headline`; top right "Download ↓" and, below it, **See skills** (jumps to the skills listed in `kit.skills`, or the whole catalog for a kit for everyone) → **Your AI alone vs With this kit** (`before` / `after`, quoted) → **Why you need it** (`benefits`) → what changes in your AI's answers (`changes`) → what it is + what's inside (`description`, `includes`) → made for you → **Get it**: first "The fastest way: make it yours in 2 minutes" (download the kit, open `personalize-prompt.txt`, paste it into your AI, which interviews you and writes your rules), then "Or copy the ready-made rules" → **Where to paste it** → **Skills that go with it** (cards from `kit.skills`) → the `notice`, if a kit ever has one, last and calm. No edition, no choice of AI, no date.
+- **Kit page, top to bottom (CONTRACT.md 9):** header with the `headline`; top right "Download ↓" and, below it, **See skills** (jumps to the skills listed in `kit.skills`, or the whole catalog for a kit for everyone) → **Your AI alone vs With this kit** (`before` / `after`, quoted) → **Why you need it** (`benefits`) → what changes in your AI's answers (`changes`) → what it is + what's inside (`description`, `includes`) → made for you → **Get it**: first "The fastest way: make it yours in 2 minutes" with a **Copy the prompt** button (`kit.personalize`, the loose prompt file; "See the prompt" shows it), then "Or copy the ready-made rules", then **Download the kit** (everything in one zip) → **Where to paste it** → **Skills that go with it** (cards from `kit.skills`) → the `notice`, if a kit ever has one, last and calm. No edition, no choice of AI, no date.
 - **Where kits appear:** the Kits page (for everyone first, then one per field), a Kits section on the home page (the kits for everyone; when searching, every matching kit), and each field's page.
 - **Guides** are rendered from `dist/guides/<id>.json`, block by block (`h2`, `h3`, `p`, `ul`, `ol`, `tip`), with the `html` fields the build escaped. An unknown block type shows its plain `text`. Each `h2` gets an anchor from its words, so other pages can link to a part (the kit page links to "Setting it up once…" in Getting started). A `tip` is a calm green note, never a warning. No download button.
-- **Search** covers a skill's name, summary, description, field, examples, modules, made for and `tags`; a kit's name, summary, description, field, made for and changes.
+- **Search** covers what the index has: a skill's name, summary, field, made for and `tags`; a kit's name, headline, summary, description, field, made for and changes.
+
+## A large catalog (809 skills, 42 fields)
+
+- **Home page:** no skill cards until you search. "Browse by field" shows one compact tile per field (two columns on phones). A search shows the matching skills grouped by field, 48 at a time, with **Show more**.
+- **Specialised skills (`parent`, CONTRACT.md 10):** on a field's page each broad skill is a card, with its specialised versions as small links inside it ("Specialised versions"). A specialised skill whose broad skill is in another field gets its own card. On a skill page: "A specialised version of: …" (link to the broad skill), or the list of its specialised versions, both under the summary.
 
 ## Skill page, top to bottom (DECISIONS.md 6.4)
 
@@ -55,7 +71,7 @@ Header (icon, name, summary; top right "Download ↓" and, below it, **See start
 
 ## Footer date
 
-No version or date on skill or kit pages. The catalog's `lastUpdated` shows once, in the footer under the menu ("Last updated 21 December 2026"), on every page (`js/layout.js`; DECISIONS.md 6.22).
+No version or date on skill or kit pages. `lastUpdated` from `meta.json` shows once, in the footer under the menu ("Last updated 21 December 2026"), on every page (`js/layout.js`; DECISIONS.md 6.22).
 
 ## Editions: Full and Simple, both free (DECISIONS.md 6.11)
 

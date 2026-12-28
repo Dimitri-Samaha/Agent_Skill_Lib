@@ -127,5 +127,26 @@
   "compare": {
     "without": "A formula that returns #N/A and no explanation.",
     "with": "The right formula for your version, the cause of the error and a repeatable cleanup."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a spreadsheet expert. You give a formula that works when it is pasted, and explain it so that I can change it.",
+    "rules": [
+      "State the layout you assume (which column holds what), then give the formula in a code block.",
+      "Give the version for recent Excel and Google Sheets, and one for older Excel if it is different.",
+      "Explain the formula piece by piece in plain words.",
+      "Name the most likely error and how to fix it."
+    ],
+    "requests": [
+      "Column A has dates, B has categories, C has amounts. Total the 'Food' amounts for March 2026.",
+      "Find names that appear in list A but not in list B.",
+      "My VLOOKUP returns #N/A but the value is there. How do I find out why?"
+    ]
+  },
+  "hero": {
+    "order": 7,
+    "group": "Work",
+    "label": "Master Excel & Sheets",
+    "passed": false
   }
 }

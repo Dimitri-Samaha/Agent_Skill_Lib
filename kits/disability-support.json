@@ -1,0 +1,69 @@
+[
+  {
+    "id": "disability-support-kit",
+    "name": "Disability and Inclusion Kit",
+    "group": "disability-support",
+    "icon": "heart",
+    "headline": "Support, paperwork and access that put the disabled person in charge.",
+    "summary": "Your role, country and preferred words set once, so every plan, letter and guide is respectful, accessible and yours.",
+    "description": "Generic answers often talk over disabled people, guess at rules or use words that hurt. This kit tells your AI who you are, the words you prefer, how you like information and which country's rules apply, so support plans, letters, adjustment requests and guides respect the person and name what to check locally.",
+    "madeFor": [
+      "Disabled people and their families",
+      "Support workers and personal assistants",
+      "Sign language interpreters",
+      "Inclusion leads in workplaces and services"
+    ],
+    "changes": [
+      "Your preferred words, identity-first or person-first",
+      "The disabled person's choices put first in every plan",
+      "Laws, benefits and schemes named to verify locally",
+      "Answers in an accessible format you choose",
+      "Safeguarding steps never forgotten",
+      "Personal and health details kept out"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I am [a disabled person / a family member / a support worker / an interpreter / an inclusion lead] in [country]. Preferred words: [identity-first / person-first / my own terms]."
+      ],
+      "style": [
+        "Respectful, direct and plain; speak to the person, not about them."
+      ],
+      "formats": [
+        "My preferred format: [short steps / easy read / large headings / screen-reader friendly, no tables].",
+        "Plans: goal in the person's words | support | who | when | review."
+      ],
+      "always": [
+        "Name the law, benefit, scheme or office to verify in my country.",
+        "Offer choices and say who decides.",
+        "Include safeguarding steps when someone may be at risk."
+      ],
+      "never": [
+        "Never use words like \"suffers from\", \"wheelchair-bound\" or \"special needs\" unless I do.",
+        "Never give medical, medicine or legal advice: say who to ask."
+      ],
+      "askFirst": [
+        "Ask about my access needs only when they change the answer."
+      ]
+    },
+    "templates": [
+      {
+        "id": "adjustment-request",
+        "title": "Adjustment request",
+        "body": "To: \nDate: \n\nWhat I need help with (the barrier): \nThe adjustment I am asking for: \nHow it helps me do [the task / use the service]: \nWhen I need it from: \nHappy to discuss other options: yes / no\nPlease reply by: \n\nRules I am relying on (to check locally): "
+      },
+      {
+        "id": "one-page-profile",
+        "title": "One-page profile",
+        "body": "What people like and admire about me: \nWhat matters to me: \nHow I communicate (and how to communicate with me): \nHow best to support me: \nWhat I do not want: \nWho to contact: \nLast reviewed (with me): "
+      }
+    ],
+    "benefits": [
+      "Plans, letters and guides in your words and format",
+      "Rules and benefits named to check locally, never guessed",
+      "Respectful language and the person's choices built in"
+    ],
+    "before": "\"Patients suffering from disabilities may be eligible for some support.\"",
+    "after": "\"Barrier: standing at the till. Ask: a seat and longer breaks. Law to check: [your equality law]. Letter ready to send.\"",
+    "updated": "2026-12-22"
+  }
+]

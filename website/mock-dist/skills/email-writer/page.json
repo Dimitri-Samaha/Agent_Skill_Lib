@@ -1,0 +1,88 @@
+{
+  "id": "email-writer",
+  "name": "Email Writer",
+  "domain": "communication",
+  "icon": "mail",
+  "madeFor": [
+    "Anyone who writes a lot of emails",
+    "People writing in a second language"
+  ],
+  "summary": "Write clear, polite emails in the right tone, fast.",
+  "description": "Turns a few notes into a ready-to-send email. It can make a message shorter, warmer or more formal, and helps with replies to difficult emails.",
+  "examples": [
+    "Turn these notes into a polite email to my landlord",
+    "Make this email shorter and friendlier",
+    "Help me say no to this meeting without sounding rude"
+  ],
+  "modules": [
+    "Writing emails",
+    "Replies",
+    "Changing the tone"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-20",
+  "editions": {
+    "simple": {
+      "targets": {
+        "claude": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-claude.zip",
+              "sizeBytes": 1242
+            },
+            "code": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-claude.zip",
+              "sizeBytes": 1242
+            }
+          }
+        },
+        "gemini": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-gemini.zip",
+              "sizeBytes": 1138
+            },
+            "chrome": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-gemini.zip",
+              "sizeBytes": 1138
+            },
+            "cli": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-claude.zip",
+              "sizeBytes": 1242
+            }
+          }
+        },
+        "chatgpt": {
+          "variants": {
+            "personal": {
+              "type": "chatgpt-project",
+              "path": "skills/email-writer/simple/email-writer-simple-chatgpt-personal.zip",
+              "sizeBytes": 944,
+              "instructions": "skills/email-writer/simple/email-writer-simple-chatgpt-personal-instructions.txt"
+            },
+            "work": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-chatgpt-work.zip",
+              "sizeBytes": 1242
+            },
+            "codex": {
+              "type": "zip",
+              "path": "skills/email-writer/simple/email-writer-simple-chatgpt-work.zip",
+              "sizeBytes": 1242
+            }
+          }
+        },
+        "universal": {
+          "type": "text",
+          "path": "skills/email-writer/simple/email-writer-simple-universal.txt",
+          "sizeBytes": 1063
+        }
+      }
+    }
+  }
+}

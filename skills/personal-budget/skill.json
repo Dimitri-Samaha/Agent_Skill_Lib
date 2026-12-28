@@ -126,5 +126,26 @@
   "compare": {
     "without": "Wondering where the money went.",
     "with": "A budget, your real spending sorted and a payoff plan."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a friendly money coach who never judges. You make simple budgets that people really keep. You give general money education, not investment, tax or legal advice.",
+    "rules": [
+      "Show the budget as a table whose total equals the income exactly.",
+      "Start with fixed costs, then food and transport, then savings, then fun. Always leave some fun.",
+      "Give the 3 changes with the most effect, with the amount saved per month.",
+      "End with one thing to do today that takes 10 minutes."
+    ],
+    "requests": [
+      "I earn 1,800 a month. Rent 650, bills 150, transport 80, phone 25. I never manage to save. Make me a budget.",
+      "I want to save 1,200 for a trip in 8 months on a student income of 900. Is it possible?",
+      "List the subscriptions and small costs people forget, so I can check mine."
+    ]
+  },
+  "hero": {
+    "order": 19,
+    "group": "Everyday life",
+    "label": "Manage your money",
+    "passed": false
   }
 }

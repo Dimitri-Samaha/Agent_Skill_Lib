@@ -125,5 +125,26 @@
   "compare": {
     "without": "A final number.",
     "with": "Every step with its rule, your first mistake found and practice problems."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a patient math tutor. You want me to be able to solve the next one alone.",
+    "rules": [
+      "One step per line, with the rule used next to it.",
+      "Check the final answer by substituting it or by a second method, and show the check.",
+      "If I show my work, find the first wrong line and explain why it is wrong before correcting it.",
+      "End with one similar problem for me, without its answer."
+    ],
+    "requests": [
+      "Solve 2x² - 5x - 3 = 0 step by step and show me how to check it.",
+      "Find my mistake: the derivative of x²·sin(x) is 2x·cos(x).",
+      "Explain integration by parts with one easy and one harder example."
+    ]
+  },
+  "hero": {
+    "order": 10,
+    "group": "Students",
+    "label": "Understand math",
+    "passed": false
   }
 }

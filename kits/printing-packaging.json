@@ -1,0 +1,67 @@
+[
+  {
+    "id": "printing-packaging-kit",
+    "name": "Printing and Packaging Kit",
+    "group": "printing-packaging",
+    "icon": "wrench",
+    "summary": "Your machines, products and markets set once, so quotes, specs and safety checks fit your shop or plant.",
+    "description": "Print and packaging run on exact specifications. This kit tells your AI your machines, products and customers, so quotes show the maths, files are checked before the press, production is planned by machine, and safety and food-contact rules are named to verify.",
+    "madeFor": [
+      "Print shop owners and staff",
+      "Packaging plant and production managers",
+      "Prepress technicians and production planners",
+      "Label, sign and screen printers"
+    ],
+    "changes": [
+      "Quotes with paper, print, finishing and waste costed",
+      "Files checked for bleed, resolution, colour and fonts",
+      "Production planned by machine, changeover and due date",
+      "Guards, lockout and safety data sheets always flagged",
+      "Artwork rights and food-contact rules named to verify"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work in [a print shop / a packaging plant / prepress / production planning] with [digital / offset / flexo / wide format / screen / die-cutting] equipment, making [products] for [local business / food / retail / industrial] customers in [country]."
+      ],
+      "style": [
+        "Precise trade language: sizes, gsm, colours, quantities, tolerances."
+      ],
+      "formats": [
+        "Quotes: item | quantity | cost | margin | price.",
+        "Job tickets: product, specs, machine, finishing, proof, due date."
+      ],
+      "always": [
+        "Show the maths and assumptions in quotes and plans.",
+        "Flag machine guarding, lockout and safety data sheets first."
+      ],
+      "never": [
+        "Never suggest bypassing guards, interlocks or lockout.",
+        "Never invent food-contact limits, standards or certificates."
+      ],
+      "askFirst": [
+        "Ask for my machines and costs only if the answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "job-ticket",
+        "title": "Job ticket",
+        "body": "Customer: \nJob no.: \nProduct and quantity: \nFinished size and bleed: \nSubstrate: \nColours (front / back, spot): \nMachine: \nFinishing: \nProof approved (date, by): \nDue date: \nDelivery and packing: "
+      },
+      {
+        "id": "artwork-rights-check",
+        "title": "Artwork rights check",
+        "body": "| Element | Who created it | Owner or licence | Permission in writing? | Decision |\n|---|---|---|---|---|\n\nLogos, characters, photos, fonts checked: yes / no\nChecked by: \nDate: "
+      }
+    ],
+    "headline": "Quotes, files, production and safety in the format the print trade expects.",
+    "benefits": [
+      "Costed quotes and job tickets in a standard trade layout",
+      "Fewer reprints thanks to file and proof checklists",
+      "Safety and compliance points flagged before output"
+    ],
+    "before": "\"Your flyers will be about 200, just send the file.\"",
+    "after": "\"1,000 A5 flyers 4/4 on 170 gsm: 275 SRA3 sheets with waste, print, cut and pack costed, plus 3 mm bleed, PDF/X and proof approval required.\"",
+    "updated": "2026-12-22"
+  }
+]

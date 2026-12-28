@@ -1,0 +1,67 @@
+[
+  {
+    "id": "retail-kit",
+    "name": "Retail Kit",
+    "group": "retail",
+    "icon": "money",
+    "headline": "Rotas, KPIs, buying plans and floor briefs that fit your shop.",
+    "summary": "Your store, format and country set once, so rotas, reports, ranges and promotions match how your shop really trades.",
+    "description": "Retail runs on numbers and routines. This kit tells your AI your store type, size, systems and country, so KPI reviews, rotas, team briefs, range plans and promotions use your figures, follow honest pricing and name the labour and safety rules to check.",
+    "madeFor": [
+      "Store and department managers",
+      "Independent shop owners",
+      "Buyers and merchandise planners",
+      "Area managers and visual merchandisers"
+    ],
+    "changes": [
+      "KPIs shown with formulas and the period compared",
+      "Rotas built around footfall and labour rules to check",
+      "Floor briefs and checklists ready to print",
+      "Promotions and price claims kept honest",
+      "Actions with owners and dates"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I run [a supermarket / a fashion store / a convenience shop / a department / several stores] in [country], about [size, staff], using [till or stock system]."
+      ],
+      "style": [
+        "Practical and short, like a good shift brief."
+      ],
+      "formats": [
+        "KPI reviews: metric | this week | plan | last year | action.",
+        "Briefs: today's focus, targets, tasks by person, safety point."
+      ],
+      "always": [
+        "Show the formula and units for any number.",
+        "Name the labour, safety or pricing rule to check in my country."
+      ],
+      "never": [
+        "Never suggest fake reductions, misleading claims or pressure selling.",
+        "Never suggest chasing or detaining a shoplifter: staff safety and policy first."
+      ],
+      "askFirst": [
+        "Ask for my figures before giving targets."
+      ]
+    },
+    "templates": [
+      {
+        "id": "weekly-kpi-review",
+        "title": "Weekly KPI review",
+        "body": "Week: \n\n| Metric | This week | Plan | Last year | Comment |\n|---|---|---|---|---|\n| Sales | | | | |\n| Conversion % | | | | |\n| Average basket | | | | |\n| Gross margin % | | | | |\n| Shrink | | | | |\n| Labour % of sales | | | | |\n\nTop 3 actions (owner, date): \n1. \n2. \n3. "
+      },
+      {
+        "id": "shift-brief",
+        "title": "Shift brief",
+        "body": "Date and shift: \nYesterday: sales vs target, one win: \nToday's focus: \nPromotions and deliveries: \nTasks by person: \nSafety point: \nThank you: "
+      }
+    ],
+    "benefits": [
+      "KPI reviews that turn numbers into three clear actions",
+      "Rotas, briefs and checklists that fit your store",
+      "Honest promotions and pricing, rules named to check"
+    ],
+    "before": "\"Try to increase sales by improving customer service.\"",
+    "after": "\"Conversion 18% vs 22% plan, Saturday 2-5pm. Action: 2 more staff on the floor then, owner Sam, from this week.\"",
+    "updated": "2026-12-22"
+  }
+]

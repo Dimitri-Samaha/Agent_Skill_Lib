@@ -37,9 +37,9 @@ export function fileName(path) {
   return String(path).split("/").pop();
 }
 
-/** Start a file download without leaving the page. */
-export function startDownload(url) {
-  const a = h("a", { href: url, download: fileName(url), hidden: true });
+/** Start a file download without leaving the page. name: the file name to save as (catalog "fileName"). */
+export function startDownload(url, name = fileName(url)) {
+  const a = h("a", { href: url, download: name, hidden: true });
   document.body.append(a);
   a.click();
   a.remove();

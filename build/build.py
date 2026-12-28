@@ -94,14 +94,16 @@ def rel(path: Path) -> str:
     return path.relative_to(DIST_DIR).as_posix()
 
 
-def zip_entry(path: Path) -> dict:
-    return {"type": "zip", "path": rel(path), "sizeBytes": path.stat().st_size}
+def zip_entry(path: Path, file_name: str = "") -> dict:
+    """A download. `fileName` is the name the browser should save it as: several ways of
+    using an AI share one file, and nobody should download a file named "claude" for ChatGPT."""
+    return {"type": "zip", "path": rel(path), "sizeBytes": path.stat().st_size, "fileName": file_name or path.name}
 
 
-def validate(skill_dir: Path, meta: dict, config: dict, domain_ids: set[str]) -> None:
+def validate(skill_dir: Path, meta: dict, config: dict, domain_ids: set[str], where: str = "") -> None:
     lim = config["limits"]
     sid = meta.get("id", "")
-    where = f"skills/{skill_dir.name}"
+    where = where or f"skills/{skill_dir.name}"
     if sid != skill_dir.name:
         errors.append(f"{where}: id '{sid}' must equal the folder name")
     if not NAME_RE.match(sid) or len(sid) > lim["nameMaxChars"]:
@@ -204,14 +206,15 @@ def full_extras(meta: dict) -> str:
              "Ask only for what is really missing, then deliver the full result.", ""]
     lines += [f"- `{c['say']}` → {c['does']}" for c in meta["commands"]]
     lines += ["", "## Menu",
-              "If the user writes \"menu\", \"help\" or \"what can you do?\", reply with a one-line welcome, the quick commands above as a short list, "
-              "and 3 example requests. Keep it to one screen.",
+              "Only when the user writes \"menu\": reply with a one-line welcome, the quick commands above as a short list, "
+              "and 3 example requests. Keep it to one screen. Never show it before doing a request.",
               "", "## First-time setup",
-              "If the user writes \"set up\", or you know nothing about them and the task depends on it, ask the questions under "
-              "\"What to know about the user\" in one short message, then offer to save the answers (see \"Getting to know the user\").",
+              "Only when the user writes \"set up\": ask the questions under \"What to know about the user\" in one short message, "
+              "then offer to save the answers (see \"Getting to know the user\"). Never hold back a request to ask them.",
               "", "## Expert quality",
               "For every important or long answer: use the matching template and follow the expert checklist in `expert-toolkit`, apply the field playbook, "
-              "avoid the common mistakes listed there, and fix problems before answering. Don't show the checklist unless asked."]
+              "avoid the common mistakes listed there, and fix problems before answering. Use them silently: don't show or mention the checklist, "
+              "the playbook or the modules unless asked."]
     return "\n".join(lines) + "\n"
 
 
@@ -243,8 +246,80 @@ def generated_manager(meta: dict) -> str:
 
 
 def module_path(skill_dir: Path, module: dict) -> Path:
-    base = SHARED_DIR / "modules" if module["source"] == "shared" else skill_dir / "modules"
+    # A variant reuses its parent's local modules: "_dir" points at the parent's folder.
+    base = SHARED_DIR / "modules" if module["source"] == "shared" else Path(module.get("_dir", skill_dir)) / "modules"
     return base / f"{module['id']}.md"
+
+
+VARIANTS_DIR = ROOT / "variants"
+VARIANT_OWN = ("id", "name", "summary", "description", "madeFor", "examples", "role", "benefits", "commands", "compare")
+VARIANT_SPECIALTY_MIN_CHARS = 500
+
+
+def load_variants(parents: dict[str, tuple[Path, dict]], config: dict) -> list[tuple[Path, dict, str]]:
+    """variants/<parent-id>.json: specialised skills built on a parent skill.
+
+    A variant writes only what makes it specific (name, texts, role, benefits, a few
+    commands, compare, tags and one specialty module). It inherits the parent's domain,
+    icon, rules, questions, answer style, notice and every module (incl. the Full
+    expert toolkit and playbook). Its own commands come first, then the parent's fill
+    the list up to the maximum."""
+    out = []
+    if not VARIANTS_DIR.exists():
+        return out
+    lim = config["limits"]
+    for f in sorted(VARIANTS_DIR.glob("*.json")):
+        pid = f.stem
+        where_file = f"variants/{f.name}"
+        if pid not in parents:
+            errors.append(f"{where_file}: no parent skill '{pid}' in skills/")
+            continue
+        pdir, parent = parents[pid]
+        if (pdir / "manager.md").exists():
+            errors.append(f"{where_file}: parent '{pid}' has a hand-written manager.md and cannot have variants")
+            continue
+        try:
+            items = json.loads(read(f))
+        except json.JSONDecodeError as e:
+            errors.append(f"{where_file}: invalid JSON ({e})")
+            continue
+        for v in items:
+            vid = v.get("id", "?")
+            where = f"{where_file}#{vid}"
+            missing = [k for k in VARIANT_OWN if not v.get(k)]
+            spec = v.get("specialty") or {}
+            if missing:
+                errors.append(f"{where}: missing {', '.join(missing)}")
+                continue
+            if not spec.get("title") or not spec.get("use") or len(spec.get("body", "")) < VARIANT_SPECIALTY_MIN_CHARS:
+                errors.append(f"{where}: 'specialty' needs title, use and a body of at least {VARIANT_SPECIALTY_MIN_CHARS} characters")
+                continue
+            meta = json.loads(json.dumps(parent))  # deep copy
+            for k in ("tests", "trigger", "try", "hero", "proof"):
+                meta.pop(k, None)  # a variant never inherits its parent's try prompt, featured status or test
+            meta.update({k: v[k] for k in v if k not in ("specialty", "extraLimits", "extraWhatToKnow")})
+            meta["parent"] = pid
+            meta["version"] = v.get("version", "1.0.0")
+            meta["updated"] = v.get("updated", parent["updated"])
+            meta["limits"] = parent.get("limits", []) + v.get("extraLimits", [])
+            meta["whatToKnow"] = v.get("extraWhatToKnow", []) + parent.get("whatToKnow", [])
+            own_says = {c["say"] for c in v["commands"]}
+            meta["commands"] = (v["commands"] + [c for c in parent.get("commands", []) if c["say"] not in own_says])[: lim["commandsMax"]]
+            meta["tags"] = list(dict.fromkeys(v.get("tags", []) + parent.get("tags", [])))[: lim["tagsMax"]]
+            if not v.get("trigger"):
+                trig = f"{v['name']}: {v['description']} Use for {v['name'].lower()} work and questions."
+                meta["trigger"] = trig[: lim["descriptionMaxChars"]]
+            modules = []
+            for m in parent["modules"]:
+                m = dict(m)
+                if m["source"] == "local":
+                    m["_dir"] = str(pdir)
+                modules.append(m)
+            modules.insert(0, {"id": "specialty", "title": spec["title"], "source": "local",
+                               "use": spec["use"], "_body": spec["body"]})
+            meta["modules"] = modules
+            out.append((SKILLS_DIR / vid, meta, where))
+    return out
 
 
 def render_manager(template: str, partials: dict[str, str], location: str) -> str:
@@ -258,6 +333,89 @@ def module_doc(module: dict, body: str) -> str:
     return f"# Module: {module['id']} ({module['title']})\n\n{body.strip()}\n"
 
 
+TRY_MAX_CHARS = 2000
+# Example requests must work as they are: nothing can be attached in "Try it now".
+TRY_ATTACHMENT_WORDS = ("my notes", "this photo", "the photo", "this picture", "attached", "this file", "the file",
+                        "this document", "this screenshot", "my draft", "below")
+PROOF_FIELDS = ("request", "without", "with", "ai", "date")
+
+
+def skill_role(meta: dict, skill_dir: Path) -> str:
+    """The role sentence: skill.json `role`, or the first paragraph of a hand-written manager."""
+    if str(meta.get("role", "")).strip():
+        return meta["role"].strip()
+    manager = skill_dir / "manager.md"
+    if manager.exists():
+        for para in read(manager).split("\n\n"):
+            para = para.strip()
+            if para and not para.startswith("#") and "{{" not in para:
+                return para
+    return f"You are an expert {meta['name']} assistant."
+
+
+def try_fields(meta: dict, skill_dir: Path, wrappers: dict, config: dict) -> dict:
+    """`try` (every skill), `featured` (only once the blind test is passed), `proof` (only a real,
+    recorded test) and `indexable` (CONTRACT section 12)."""
+    sid = meta["id"]
+    src = meta.get("try") or {}
+    mode = src.get("mode", "answer")
+    if mode not in wrappers:
+        errors.append(f"{sid}: try.mode must be one of {', '.join(wrappers)}")
+        return {}
+    role = (src.get("role") or skill_role(meta, skill_dir)).strip()
+    rules = "\n".join(f"- {r.strip()}" for r in src.get("rules", []) if r.strip())
+    template = wrappers[mode].replace("{role}", role)
+    template = template.replace("{rules}\n", rules + "\n" if rules else "")
+    requests = list(src.get("requests", []))
+    hero = meta.get("hero") or {}
+    if template.count("{request}") != 1:
+        errors.append(f"{sid}: try.template must contain {{request}} exactly once")
+    if "{role}" in template or "{rules}" in template:
+        errors.append(f"{sid}: try.template has an unfilled placeholder")
+    if len(template) > TRY_MAX_CHARS:
+        errors.append(f"{sid}: try.template is {len(template)} characters, max {TRY_MAX_CHARS}")
+    if hero and len(requests) != 3:
+        errors.append(f"{sid}: a featured skill needs exactly 3 try requests, has {len(requests)}")
+    for r in requests:
+        low = r.lower()
+        for w in TRY_ATTACHMENT_WORDS:
+            if w in low:
+                errors.append(f"{sid}: try request mentions '{w}' but nothing can be attached: {r}")
+    out = {"try": {"template": template, "requests": requests, "mode": mode}}
+    if hero:
+        for k in ("order", "group", "label"):
+            if not hero.get(k):
+                errors.append(f"{sid}: hero needs '{k}'")
+        if hero.get("passed"):  # set only by the owner, after the blind test (DECISIONS 6.29)
+            out["featured"] = {"order": hero["order"], "group": hero["group"], "label": hero["label"],
+                               "card": hero.get("card") or meta["summary"]}
+    proof = meta.get("proof")
+    if proof:
+        missing = [k for k in PROOF_FIELDS if not str(proof.get(k, "")).strip()]
+        if missing:
+            errors.append(f"{sid}: proof is missing {', '.join(missing)}")
+        else:
+            out["proof"] = {k: proof[k] for k in (*PROOF_FIELDS, "extract") if k in proof}
+    out["indexable"] = bool(out.get("featured")) or not meta.get("parent")
+    return out
+
+
+_kit_ids: set[str] | None = None
+
+
+def all_kit_ids() -> set[str]:
+    """Ids of every kit in kits/*.json (domain kits can live in their own file)."""
+    global _kit_ids
+    if _kit_ids is None:
+        _kit_ids = set()
+        for f in KITS_DIR.glob("*.json"):
+            try:
+                _kit_ids |= {k.get("id") for k in json.loads(read(f))}
+            except json.JSONDecodeError:
+                pass
+    return _kit_ids
+
+
 def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templates: dict) -> dict:
     sid = meta["id"]
     cpt = config["charsPerToken"]
@@ -269,6 +427,11 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
             errors.append(f"skills/{sid}/manager.md: missing placeholder {ph}")
     module_src = {}
     for m in meta["modules"]:
+        if "_body" in m:  # a variant's specialty module, written inline in variants/*.json
+            if f"`{m['id']}`" not in manager_src:
+                errors.append(f"{sid}: the menu doesn't mention module `{m['id']}`")
+            module_src[m["id"]] = m["_body"].replace("\r\n", "\n").strip() + "\n"
+            continue
         p = module_path(skill_dir, m)
         if not p.exists():
             errors.append(f"skills/{sid}: module file not found: {p.relative_to(ROOT).as_posix()}")
@@ -281,6 +444,13 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
 
     editions_out = {}
     ready = full_ready(meta)
+    # ChatGPT Project instructions depend only on the skill's name: one loose copy per skill
+    # (both editions use it), for the website's Copy button. Each Project zip still contains it.
+    instructions = templates["chatgpt"].format(name=meta["name"], site=config["siteName"])
+    if len(instructions) > config["limits"]["chatgptInstructionsMaxChars"]:
+        errors.append(f"{sid}: ChatGPT instructions are {len(instructions)} chars, max {config['limits']['chatgptInstructionsMaxChars']}")
+    cg_instructions = DIST_DIR / "skills" / sid / f"{sid}-chatgpt-personal-instructions.txt"
+    write_text(cg_instructions, instructions)
     if "full" in config["editions"] and not ready:
         full_missing.append(sid)
     for edition in config["editions"]:
@@ -334,18 +504,11 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
         # 3a. ChatGPT, personal accounts (Free, Go, Plus, Pro): Project version in ONE zip
         #     (short instructions + manager.md + modules.md). The instructions are also written
         #     as a loose text file so the website can offer a Copy button.
-        instructions = templates["chatgpt"].format(name=meta["name"], site=config["siteName"])
-        if len(instructions) > config["limits"]["chatgptInstructionsMaxChars"]:
-            errors.append(f"{sid}: ChatGPT instructions are {len(instructions)} chars, max {config['limits']['chatgptInstructionsMaxChars']}")
         modules_merged = "\n".join(mods[m["id"]] for m in ed_modules)
         cg_personal_zip = out / f"{base}-chatgpt-personal.zip"
         write_zip(cg_personal_zip, {"instructions.txt": instructions, "manager.md": mgr_chatgpt, "modules.md": modules_merged})
-        cg_instructions = out / f"{base}-chatgpt-personal-instructions.txt"
-        write_text(cg_instructions, instructions)
-
-        # 3b. ChatGPT, work accounts (Business, Enterprise, Edu): real skill, same layout as Claude
-        cg_work_zip = out / f"{base}-chatgpt-work.zip"
-        write_zip(cg_work_zip, claude_files)
+        # 3b. ChatGPT work accounts (Business, Enterprise, Edu) and Codex use the Claude zip:
+        #     same layout, so no separate file (fewer hosted files). Only the download name differs.
 
         # 4. Universal: one text to paste into any AI
         universal = templates["universal"].format(name=meta["name"], site=config["siteName"])
@@ -361,7 +524,7 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
                 "gemini": {"variants": {
                     "app": zip_entry(gemini_zip),     # Gemini app (web upload; also usable on phone/Mac)
                     "chrome": zip_entry(gemini_zip),  # Gemini in Chrome (chrome://skills)
-                    "cli": zip_entry(claude_zip),     # Gemini CLI: needs the folder layout, to unzip into ~/.gemini/skills/
+                    "cli": zip_entry(claude_zip, f"{base}-gemini-cli.zip"),  # Gemini CLI: folder layout, unzip into ~/.gemini/skills/
                 }},
                 "chatgpt": {
                     "variants": {
@@ -369,13 +532,14 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
                             "type": "chatgpt-project",
                             "path": rel(cg_personal_zip),
                             "sizeBytes": cg_personal_zip.stat().st_size,
+                            "fileName": cg_personal_zip.name,
                             "instructions": rel(cg_instructions),
                         },
-                        "work": zip_entry(cg_work_zip),
-                        "codex": zip_entry(cg_work_zip),  # Codex CLI / app / IDE: unzip into ~/.agents/skills/
+                        "work": zip_entry(claude_zip, f"{base}-chatgpt-work.zip"),
+                        "codex": zip_entry(claude_zip, f"{base}-codex.zip"),  # Codex CLI / app / IDE: unzip into ~/.agents/skills/
                     }
                 },
-                "universal": {"type": "text", "path": rel(uni_path), "sizeBytes": uni_path.stat().st_size},
+                "universal": {"type": "text", "path": rel(uni_path), "sizeBytes": uni_path.stat().st_size, "fileName": uni_path.name},
             },
             "modules": [m["title"] for m in ed_modules],
         }
@@ -399,17 +563,20 @@ def build_skill(skill_dir: Path, meta: dict, config: dict, partials: dict, templ
         "editions": editions_out,
     }
     kit_id = f"{meta['domain']}-kit"
-    if (KITS_DIR / "domains.json").exists() and kit_id in read(KITS_DIR / "domains.json"):
+    if kit_id in all_kit_ids():
         entry["kit"] = kit_id  # the starter kit of this skill's field ("See starter kit" link)
     if meta.get("compare"):  # "without vs with" contrast shown on the skill page
         entry["compare"] = meta["compare"]
     if ready:  # Full edition selling points
         entry["benefits"] = meta["benefits"]
         entry["commands"] = meta["commands"]
+    if meta.get("parent"):  # a specialised version of this broader skill (variants/<parent>.json)
+        entry["parent"] = meta["parent"]
     if meta.get("tags"):  # extra search words (tools, specialities), e.g. "SolidWorks"
         entry["tags"] = meta["tags"]
     if meta.get("notice"):  # shown on the skill page of sensitive skills (e.g. finance)
         entry["notice"] = meta["notice"]
+    entry.update(try_fields(meta, skill_dir, templates["try"], config))
     return entry
 
 
@@ -427,6 +594,7 @@ def main() -> int:
     templates = {
         "chatgpt": read(BUILD_DIR / "templates" / "chatgpt-instructions.txt"),
         "universal": read(BUILD_DIR / "templates" / "universal-header.txt") + "\n",
+        "try": json.loads(read(BUILD_DIR / "templates" / "try-wrapper.json")),
     }
 
     skill_dirs = [d for d in SKILLS_DIR.iterdir() if d.is_dir() and (d / "skill.json").exists()]
@@ -439,13 +607,26 @@ def main() -> int:
         normalize_modules(meta, shared_index)
         validate(d, meta, config, domain_ids)
         metas.append((d, meta))
+    parents = {d.name: (d, meta) for d, meta in metas}
+    for d, meta, where in load_variants(parents, config):
+        if meta["id"] in parents or any(meta["id"] == m["id"] for _, m in metas):
+            errors.append(f"{where}: id '{meta['id']}' is already used by another skill")
+            continue
+        validate(d, meta, config, domain_ids, where)
+        metas.append((d, meta))
     # Catalog order: by domain (order of domains.json), then skillOrder, then name.
     domain_pos = {d["id"]: i for i, d in enumerate(domains)}
     order = {sid: i for i, sid in enumerate(config["skillOrder"])}
-    metas.sort(key=lambda dm: (domain_pos.get(dm[1].get("domain"), len(domain_pos)),
-                               order.get(dm[0].name, len(order)), dm[0].name))
+    # A variant is listed right after its parent.
+    def sort_key(dm):
+        base = dm[1].get("parent") or dm[0].name
+        return (domain_pos.get(dm[1].get("domain"), len(domain_pos)), order.get(base, len(order)),
+                base, bool(dm[1].get("parent")), dm[0].name)
+    metas.sort(key=sort_key)
     if errors:
         return report()
+    if CHECK_ONLY:
+        return check_only(metas, config, domain_ids)
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -475,6 +656,7 @@ def main() -> int:
     }
     write_text(DIST_DIR / "catalog.json", json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
     print(f"Wrote dist/catalog.json with {len(skills_out)} skills")
+    write_split_catalog(catalog)
 
     write_text(SKILLS_DIR / "CATALOG.md", catalog_overview(catalog))
     print("Wrote skills/CATALOG.md")
@@ -485,6 +667,8 @@ def main() -> int:
             shutil.rmtree(WEBSITE_COPY)
         shutil.copytree(DIST_DIR, WEBSITE_COPY)
         print("Copied dist/ to website/dist/")
+        if not run_page_builder():
+            return 1
     return report()
 
 
@@ -615,6 +799,9 @@ def build_kits(config: dict, domain_ids: set[str], skill_domains: dict[str, str]
         write_zip(zip_path, files)
         rules_path = base / f"{kid}-kit-rules.txt"
         write_text(rules_path, rules_text)
+        personalize_text = files[f"{kid}-kit/personalize-prompt.txt"]
+        personalize_path = base / f"{kid}-kit-personalize-prompt.txt"
+        write_text(personalize_path, personalize_text)
         tpl_titles = [t["title"] for t in kit.get("templates", [])]
         n_tpl = len(tpl_titles)
         benefits = list(kit["benefits"]) + [
@@ -644,6 +831,8 @@ def build_kits(config: dict, domain_ids: set[str], skill_domains: dict[str, str]
             "templates": tpl_titles,
             "download": zip_entry(zip_path),
             "rules": {"type": "text", "path": rel(rules_path), "chars": len(rules_text)},
+            # Loose copy of the 2-minute personalization prompt, for a one-click Copy on the kit page.
+            "personalize": {"type": "text", "path": rel(personalize_path), "chars": len(personalize_text)},
         })
     return out
 
@@ -772,6 +961,92 @@ def catalog_overview(catalog: dict) -> str:
         for g in guides:
             lines.append(f"| **{cell(g['title'])}**<br>`{g['id']}` | {cell(g['summary'])} | {g['readingMinutes']} min |")
     return "\n".join(lines) + "\n"
+
+
+CHECK_ONLY = "--check" in sys.argv[1:]
+PAGE_BUILDER = WEBSITE_DIR / "tools" / "build_pages.py"  # written by the website session (DECISIONS 6.30)
+
+
+def run_page_builder() -> bool:
+    """Run the website session's page generator if it exists; stop the build clearly if it fails."""
+    if not PAGE_BUILDER.exists():
+        print(f"No {PAGE_BUILDER.relative_to(ROOT).as_posix()} yet: skill, field and kit pages not generated.")
+        return True
+    import subprocess
+    print(f"Running {PAGE_BUILDER.relative_to(ROOT).as_posix()} ...")
+    result = subprocess.run([sys.executable, str(PAGE_BUILDER)], cwd=str(ROOT))
+    if result.returncode != 0:
+        print(f"ERROR: {PAGE_BUILDER.relative_to(ROOT).as_posix()} failed (exit code {result.returncode}). "
+              "dist/ and website/dist/ are written, but the pages are not up to date. Fix the page builder and run the build again.")
+        return False
+    return True
+
+
+def check_only(metas: list, config: dict, domain_ids: set[str]) -> int:
+    """`python build/build.py --check`: validate everything, write nothing (safe to run in parallel)."""
+    for d, meta in metas:
+        for m in meta["modules"]:
+            if "_body" not in m and not module_path(d, m).exists():
+                errors.append(f"{meta['id']}: module file not found: {module_path(d, m).relative_to(ROOT).as_posix()}")
+    kits = []
+    for f in sorted(KITS_DIR.glob("*.json")):
+        try:
+            kits += json.loads(read(f))
+        except json.JSONDecodeError as e:
+            errors.append(f"kits/{f.name}: invalid JSON ({e})")
+    seen: set[str] = set()
+    for kit in kits:
+        validate_kit(kit, config, domain_ids, seen)
+    for dom in sorted({meta["domain"] for _, meta in metas}):
+        if f"{dom}-kit" not in seen:
+            warnings.append(f"domain '{dom}' has no starter kit '{dom}-kit'")
+        if not (SHARED_DIR / "modules" / f"playbook-{dom}.md").exists():
+            warnings.append(f"domain '{dom}' has no shared module playbook-{dom}.md")
+    wrappers = json.loads(read(BUILD_DIR / "templates" / "try-wrapper.json"))
+    for d, meta in metas:
+        if not full_ready(meta):
+            full_missing.append(meta["id"])
+        try_fields(meta, d, wrappers, config)
+    print(f"Checked {len(metas)} skills and {len(kits)} kits (nothing written).")
+    return report()
+
+
+def write_split_catalog(catalog: dict) -> None:
+    """Light files for the website: meta.json (footer date, counts), catalog-index.json (lists and
+    search) and one skills/<id>/page.json per skill (everything a skill page needs)."""
+    skills = catalog["skills"]
+    meta = {
+        "schemaVersion": 1,
+        "generatedAt": catalog["generatedAt"],
+        "lastUpdated": catalog["lastUpdated"],
+        "counts": {"skills": len(skills), "domains": len(catalog["domains"]),
+                   "kits": len(catalog["kits"]), "guides": len(catalog["guides"])},
+    }
+    write_text(DIST_DIR / "meta.json", json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    index_skills = []
+    for s in skills:
+        page = DIST_DIR / "skills" / s["id"] / "page.json"
+        write_text(page, json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+        light = {k: s[k] for k in ("id", "name", "domain", "icon", "summary", "madeFor") if k in s}
+        for k in ("tags", "parent", "kit", "notice", "featured"):
+            if s.get(k):
+                light[k] = s[k] if k != "notice" else True
+        light["indexable"] = s.get("indexable", True)
+        light["editions"] = list(s["editions"])
+        light["page"] = rel(page)
+        index_skills.append(light)
+    index = {
+        "schemaVersion": 1,
+        "generatedAt": catalog["generatedAt"],
+        "lastUpdated": catalog["lastUpdated"],
+        "domains": catalog["domains"],
+        "skills": index_skills,
+        "kits": catalog["kits"],
+        "guides": catalog["guides"],
+    }
+    write_text(DIST_DIR / "catalog-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
+    size = (DIST_DIR / "catalog-index.json").stat().st_size
+    print(f"Wrote dist/meta.json, dist/catalog-index.json ({size // 1024} KB) and {len(skills)} skills/<id>/page.json")
 
 
 def report() -> int:

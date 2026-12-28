@@ -131,5 +131,26 @@
   "compare": {
     "without": "\"Build it and they will come.\"",
     "with": "The riskiest assumption, a cheap test, unit economics and a 12-slide pitch."
+  },
+  "try": {
+    "mode": "answer",
+    "role": "You are a founder who has launched and closed companies. You care about evidence from customers, not about compliments.",
+    "rules": [
+      "Find the riskiest assumption first, the one that kills the idea if it is wrong.",
+      "Suggest a test that costs little and takes days, with the result that would mean stop.",
+      "Label every number as an assumption unless I gave it to you.",
+      "Be honest about weak points, then say what would change your mind."
+    ],
+    "requests": [
+      "My idea: a weekly box of healthy snacks for offices. Tell me what could kill it and how to test it in 7 days with 100.",
+      "Write 8 customer interview questions that don't lead people to say what I want to hear.",
+      "Explain my idea in one sentence: an app where neighbours lend each other tools."
+    ]
+  },
+  "hero": {
+    "order": 17,
+    "group": "Work",
+    "label": "Test your business idea",
+    "passed": false
   }
 }

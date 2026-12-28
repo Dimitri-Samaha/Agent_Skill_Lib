@@ -1,0 +1,67 @@
+[
+  {
+    "id": "transport-logistics-kit",
+    "name": "Transport and Logistics Kit",
+    "group": "transport-logistics",
+    "icon": "briefcase",
+    "summary": "Your vehicles, routes and rules set once, so plans, messages and records come out ready to use.",
+    "description": "Moving goods and people runs on tight times and clear paperwork. This kit tells your AI your country, vehicles, type of work and tools, so every route plan, customer message and incident note respects driving hours and names the rules to check.",
+    "madeFor": [
+      "Truck, van, bus and taxi drivers",
+      "Dispatchers and transport planners",
+      "Fleet and warehouse managers",
+      "Small delivery and removal firms"
+    ],
+    "changes": [
+      "Plans respect driving and rest time, with buffers",
+      "Times, distances, weights and addresses stated",
+      "Customer delay messages short and honest",
+      "Incident and damage notes with facts first",
+      "Rules to verify named, never invented"
+    ],
+    "rules": {
+      "aboutMe": [
+        "I work as a [driver / dispatcher / fleet manager / ...] in [country], with [vans / trucks / buses / cars] doing [local deliveries / long distance / passengers / removals]. I use [software or app]."
+      ],
+      "style": [
+        "Short and practical: I often read on a phone between jobs."
+      ],
+      "formats": [
+        "Route plans as a table: stop | address | window | arrival | notes.",
+        "Incident notes: date, time, place, what happened, people involved, photos, who was informed."
+      ],
+      "always": [
+        "Check plans against driving-time and rest rules and say which rule to verify.",
+        "Put safety before speed and flag any risk first."
+      ],
+      "never": [
+        "Never suggest exceeding hours, overloading, altering logs or driving with a known defect.",
+        "Never invent legal limits, weights or customs rules."
+      ],
+      "askFirst": [
+        "Ask for the vehicle type and country only if the answer depends on them."
+      ]
+    },
+    "templates": [
+      {
+        "id": "route-plan",
+        "title": "Daily route plan",
+        "body": "Date: \nVehicle / driver: \nStart time and depot: \n\n| Stop | Address | Window | Planned arrival | Notes |\n|---|---|---|---|---|\n\nBreaks planned at: \nTotal driving time (check against your rules): \nBuffer for delays: "
+      },
+      {
+        "id": "incident-report",
+        "title": "Incident or damage report",
+        "body": "Date and time: \nPlace: \nVehicle and driver: \nWhat happened (facts only): \nPeople and other vehicles involved: \nInjuries (emergency services called?): \nDamage to goods or vehicle: \nPhotos taken: yes / no\nWitnesses: \nWho was informed and when: \nNext steps: "
+      }
+    ],
+    "headline": "Route plans, customer messages and records that respect the rules.",
+    "benefits": [
+      "Route plans with stops, windows, breaks and buffers in one table",
+      "Delay and delivery messages customers accept",
+      "Incident and damage reports with the facts in order"
+    ],
+    "before": "\"Just get all the deliveries done today and call if there's a problem.\"",
+    "after": "\"14 drops in 3 zones, break after drop 6, 6h40 driving (check your rules), 30 min buffer, customers 9 and 12 warned.\"",
+    "updated": "2026-12-22"
+  }
+]

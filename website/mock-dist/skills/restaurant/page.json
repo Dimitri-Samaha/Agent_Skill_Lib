@@ -1,0 +1,91 @@
+{
+  "id": "restaurant",
+  "name": "Restaurant",
+  "domain": "food",
+  "icon": "utensils",
+  "madeFor": [
+    "Restaurant owners",
+    "Chefs and kitchen managers",
+    "Cafe and bar teams"
+  ],
+  "notice": "MOCK NOTICE: shown on sensitive skills. This one is only here to test the notice box.",
+  "summary": "Write menus, answer reviews and plan your week in the kitchen.",
+  "description": "Helps restaurant owners and managers write menu descriptions, reply to online reviews and plan staff, stock and specials for the week.",
+  "examples": [
+    "Write a short, tasty description for our new mushroom risotto",
+    "Reply politely to this 2-star review about slow service",
+    "Plan next week's specials using what's left in stock"
+  ],
+  "modules": [
+    "Menu writing",
+    "Review replies",
+    "Weekly planning",
+    "Email writing"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-20",
+  "editions": {
+    "simple": {
+      "targets": {
+        "claude": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-claude.zip",
+              "sizeBytes": 1500
+            },
+            "code": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-claude.zip",
+              "sizeBytes": 1500
+            }
+          }
+        },
+        "gemini": {
+          "variants": {
+            "app": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-gemini.zip",
+              "sizeBytes": 1390
+            },
+            "chrome": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-gemini.zip",
+              "sizeBytes": 1390
+            },
+            "cli": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-claude.zip",
+              "sizeBytes": 1500
+            }
+          }
+        },
+        "chatgpt": {
+          "variants": {
+            "personal": {
+              "type": "chatgpt-project",
+              "path": "skills/restaurant/simple/restaurant-simple-chatgpt-personal.zip",
+              "sizeBytes": 948,
+              "instructions": "skills/restaurant/simple/restaurant-simple-chatgpt-personal-instructions.txt"
+            },
+            "work": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-chatgpt-work.zip",
+              "sizeBytes": 1500
+            },
+            "codex": {
+              "type": "zip",
+              "path": "skills/restaurant/simple/restaurant-simple-chatgpt-work.zip",
+              "sizeBytes": 1500
+            }
+          }
+        },
+        "universal": {
+          "type": "text",
+          "path": "skills/restaurant/simple/restaurant-simple-universal.txt",
+          "sizeBytes": 1245
+        }
+      }
+    }
+  }
+}
